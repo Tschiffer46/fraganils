@@ -21,3 +21,4 @@ Inget går ut på riktigt förrän du klickat Merge, och varje tidigare version 
 - `.github/workflows/`: bygg- och publiceringsflödet (Thomas)
 - `server/`: serverinställningar (Thomas)
 - `docs/LASMIG-v1.md`: beskrivningen som följde med version 1
+
