@@ -1,0 +1,4 @@
+# Apache – för qvistig.se: skicka allt vidare till samma sida på fraganils.se (permanent, 301).
+# Sökvägarna är desamma, så gamla länkar och sökträffar hamnar rätt.
+RewriteEngine On
+RewriteRule ^(.*)$ https://fraganils.se/$1 [R=301,L]

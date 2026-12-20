@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}{% if path != "/" %} | Qvistig{% endif %}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="author" content="{{ site.author }}">
+<meta property="og:type" content="{% block ogtype %}website{% endblock %}">
+<meta property="og:site_name" content="Qvistig">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="sv_SE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ r }}static/site.css">
+<link rel="icon" href="{{ r }}static/qvist.svg" type="image/svg+xml">
+{% if ld %}<script type="application/ld+json">{{ ld|safe }}</script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#innehall">Hoppa till innehållet</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="{{ r }}" aria-label="Qvistig, startsida">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 33 V 12"/><path d="M18 22 C 12 20, 9 15, 8 9"/><path d="M18 17 C 23 15, 26 10, 27 5"/><path d="M18 27 C 23 26, 27 23, 29 19"/></svg>
+      <span>Qvistig</span>
+    </a>
+    <nav class="nav" aria-label="Huvudmeny">
+      <a href="{{ r }}ortnamn/">Ortnamn</a>
+      <a href="{{ r }}limerickar/">Limerickar</a>
+      <a href="{{ r }}fundror/">Fundror</a>
+      <a href="{{ r }}mini-fakta/">Mini-fakta</a>
+      <a href="{{ r }}om-nils/">Om Nils</a>
+      <a class="pill" href="{{ r }}fraga/">Fråga Nils</a>
+    </nav>
+  </div>
+</header>
+<main id="innehall">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Qvistig – av {{ site.author }}, Järfälla</span>
+    <span><a href="{{ r }}ortnamn-i-sverige/">Ortnamn i Sverige</a> · <a href="{{ r }}hjarnretare/">Hjärnretare</a> · <a href="{{ r }}bakom-namnet/">Bakom namnet</a> · <a href="{{ r }}fraga/">Mejla Nils</a></span>
+  </div>
+</footer>
+<script src="{{ r }}static/sok.js" defer></script>
+</body>
+</html>

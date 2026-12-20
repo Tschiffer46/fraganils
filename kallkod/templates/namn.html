@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block ogtype %}article{% endblock %}
+{% block main %}
+<article class="wrap narrow name-page">
+  <nav class="crumbs" aria-label="Brödsmulor"><a href="{{ r }}">Qvistig</a> / <a href="{{ r }}ortnamn/">Ortnamn</a> / {{ n.name }}</nav>
+
+  {% if asked %}
+  <div class="asked">
+    <span>{{ asked.asked_by }} frågade{% if asked.date %}, {{ asked.date[:4] }}{% endif %}</span>
+    <p>Vad betyder {{ n.name }}?</p>
+  </div>
+  {% endif %}
+
+  <h1>{% if not asked %}<span class="h1-pre">Vad betyder</span> {% endif %}{{ n.name }}{% if not asked %}?{% endif %}</h1>
+  {% if n.region or n.aliases %}<p class="sub">{% if n.region %}{{ n.region }}{% endif %}{% if n.aliases %}{% if n.region %} · {% endif %}även {{ n.aliases|join(", ") }}{% endif %}</p>{% endif %}
+
+  {% if n.kort %}
+  <div class="short"><p class="eyebrow dark">Kort sagt</p><p>{{ n.kort }}</p></div>
+  {% endif %}
+
+  <div class="answerer">
+    <img src="{{ r }}static/nils.jpg" alt="" width="52" height="52">
+    <div><strong>Nils svarar</strong><span>Qvistig</span></div>
+  </div>
+
+  {% for s in secs %}
+  <section class="answer">
+    <p class="answer-text">{{ s.html|safe }}</p>
+    {% if s.sources %}<p class="src">Källa: {{ s.sources|join("; ") }}</p>{% endif %}
+    {% if loop.length > 1 %}<p class="src">Ur: {{ s.source_page }}{% if s.asked_by %} · fråga från {{ s.asked_by }}{% endif %}{% if s.date %}, {{ s.date }}{% endif %}</p>{% endif %}
+  </section>
+  {% endfor %}
+
+  {% if timeline %}
+  <section class="timeline-sec">
+    <h2>Namnet genom historien</h2>
+    <p class="hint">Skrivningarna i grönt, det som hände i riket omkring i grått.</p>
+    <ol class="timeline">
+      {% for i in timeline %}
+      {% if i.kind == "form" %}
+      <li class="t-form"><span class="t-year">{{ i.label }}</span><span class="t-name">{{ i.form }}</span></li>
+      {% elif i.kind == "event" %}
+      <li class="t-event{% if i.key %} t-key{% endif %}"><span class="t-year">{{ i.label }}</span> · {{ i.text }}</li>
+      {% else %}
+      <li class="t-today"><span class="t-year">i dag</span><span class="t-name">{{ i.form }}</span></li>
+      {% endif %}
+      {% endfor %}
+    </ol>
+  </section>
+  {% elif n.old_forms %}
+  <section class="forms">
+    <h2>Äldre skrivningar</h2>
+    <p>{% for f in n.old_forms %}<span class="chip"><em>{{ f.form }}</em> {{ f.year }}</span> {% endfor %}</p>
+  </section>
+  {% endif %}
+
+  <div class="cta">
+    <a class="btn btn-ghost" href="{{ r }}fraga/?namn={{ n.name|urlencode }}&amp;typ=kommentar">Kommentera eller kom med din egen teori</a>
+    <a class="btn" href="{{ r }}fraga/">Fråga Nils om ett annat ortnamn</a>
+  </div>
+
+  <aside class="cite">
+    <h2>Så hänvisar du hit</h2>
+    <p>Hörnqvist, Nils. ”Vad betyder {{ n.name }}?” Qvistig. {{ canonical }}</p>
+  </aside>
+
+  {% if related %}
+  <nav class="related" aria-label="Fler ortnamn">
+    <h2>Fler namn på {{ n.name[0] }}</h2>
+    <p>{% for m in related %}<a href="{{ r }}ortnamn/{{ m.slug }}/">{{ m.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </nav>
+  {% endif %}
+</article>
+{% endblock %}

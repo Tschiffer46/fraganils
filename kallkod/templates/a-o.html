@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="wrap">
+  <h1>Ortnamn A–Ö</h1>
+  <p class="lede">{{ count }} svenska ortnamn förklarade av Nils. Sök, eller bläddra på bokstav.</p>
+  <form class="search" action="./" method="get" role="search" data-search>
+    <label class="sr" for="q">Sök ortnamn</label>
+    <input id="q" name="q" type="search" placeholder="Skriv ett namn, t.ex. Kävlinge" autocomplete="off" data-search-input>
+    <button type="submit">Sök</button>
+    <ul class="hits" data-search-hits hidden></ul>
+  </form>
+  <nav class="letters" aria-label="Bokstäver">
+    {% for L in letter_order %}<a href="#bokstav-{{ L }}">{{ L }}</a>{% endfor %}
+  </nav>
+  {% for L in letter_order %}
+  <section class="letter" id="bokstav-{{ L }}">
+    <h2>{{ L }}</h2>
+    <ul class="names">
+      {% for n in letters[L] %}<li><a href="{{ r }}ortnamn/{{ n.slug }}/">{{ n.name }}</a>{% if n.region %} <span>{{ n.region }}</span>{% endif %}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</section>
+{% endblock %}

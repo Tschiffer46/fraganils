@@ -1,0 +1,54 @@
+# fraganils.se – instruktioner för Claude
+
+Det här är webbplatsen **Fråga Nils / Qvistig** (https://fraganils.se) med Nils Hörnqvists ortnamnsförklaringar, limerickar, fundror, mini-fakta och hjärnretare.
+Den som jobbar med dig är oftast **Martin**. Han är ny på GitHub och programmering, så skriv enkel svenska och förklara vad du gör utan facktermer.
+Servern, domänerna och publiceringsflödet sköts av **Thomas** (@Tschiffer46).
+
+## Så här jobbar du – alltid
+
+1. **Arbeta aldrig direkt på `main`.** Skapa en ny gren för varje ändring, med ett kort beskrivande namn, t.ex. `ny-limerick-ystad` eller `byt-bild-om-nils`.
+2. Gör ändringen, bygg och kontrollera (se nedan), och committa med ett tydligt meddelande på svenska.
+3. **Öppna en pull request mot `main`.** Skriv i beskrivningen på svenska: vad som ändrats, varför och var på sidan det syns, med länk till rätt sida på https://preview.fraganils.se.
+4. Tala om för Martin att han ska öppna pull requesten, vänta tills kontrollerna är gröna, titta på förhandsvisningen och sedan klicka **Merge pull request**. Merga aldrig själv.
+5. Om Martin vill ha fler ändringar i samma sak: fortsätt på **samma gren** så att samma pull request uppdateras. Öppna inte en ny.
+
+## Rör inte
+
+- `.github/` (publiceringsflödet), `server/`, `scripts/` och den här filen. De ägs av Thomas. Om något där behöver ändras, säg det till Martin och be honom kontakta Thomas.
+- Repot är **publikt**. Lägg aldrig in lösenord, nycklar, e-postadresser eller telefonnummer i repot, inte heller Nils egna. Formulärets e-postadress sätts av Thomas som en hemlig inställning (FRAGA_EPOST) vid bygget.
+
+## Hur webbplatsen är byggd
+
+Sajten är statisk. Den byggs av `kallkod/build.py` från innehåll och mallar till mappen `kallkod/dist/`, som **inte** checkas in. GitHub bygger den själv.
+
+| Vad | Var |
+| --- | --- |
+| Ortnamn (förklaringar, äldre former, frågor och svar) | `kallkod/content/ortnamn.json` |
+| Långa texter: limerickar, fundror, mini-fakta, bakom namnet, hjärnretare, ortnamn i Sverige | `kallkod/content/*.txt` och `mini_fakta.json` |
+| Sidtitlar, utvald limerick/fundra, beskrivningar | `kallkod/content/site.json` |
+| Historiska händelser i tidslinjen | `kallkod/content/historia.json` |
+| Sidmallar (HTML) | `kallkod/templates/` |
+| Utseende (färger, typsnitt, layout) | `kallkod/static/site.css` |
+| Bilder | `kallkod/static/` |
+
+Bygg och kontrollera alltid innan du committar:
+
+```
+pip install -r kallkod/requirements.txt
+python3 -I kallkod/build.py
+python3 -I scripts/kontrollera.py
+```
+
+Båda måste gå igenom utan fel. Annars blir pull requesten röd.
+
+## Regler för innehållet
+
+- **Nils texter återges ordagrant.** Rätta inte stavning eller formuleringar i hans texter om inte Martin uttryckligen ber om det.
+- Personer som ställt frågor visas bara med förnamn. Byggskriptet sköter det, men skriv aldrig in efternamn själv.
+- **Bilder:** förminska till högst 1600 px på längsta sidan och under 600 kB (JPEG, kvalitet ca 80) innan du lägger in dem i `kallkod/static/`. Använd filnamn med små bokstäver, utan å/ä/ö och mellanslag, t.ex. `nils-ystad-1972.jpg`. Skriv alltid en bildtext och en alt-text. Fråga Martin vem som tagit bilden om det är oklart.
+- Alla interna länkar ska vara relativa, som i befintliga mallar.
+- Ändra inte adresserna (sökvägarna) till befintliga sidor. Gamla länkar från qvistig.se måste fortsätta fungera.
+
+## Inte än
+
+Formuläret på `/fraga/` öppnar besökarens e-postprogram (`data-mode="mailto"`). Mottagning på servern, inloggning för Nils och AI-assistenten är "fas 2" (se `docs/LASMIG-v1.md`) och görs tillsammans med Thomas.

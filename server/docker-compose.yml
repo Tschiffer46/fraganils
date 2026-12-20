@@ -1,0 +1,20 @@
+# Läggs på web-hosting-prod i /opt/fraganils/ tillsammans med nginx.conf.
+# Starta: docker compose up -d
+# Containern måste ligga i samma Docker-nätverk som Nginx Proxy Manager.
+services:
+  fraganils:
+    image: nginx:1.27-alpine
+    container_name: fraganils
+    restart: unless-stopped
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /srv/fraganils/prod:/srv/prod:ro
+      - /srv/fraganils/preview:/srv/preview:ro
+    networks:
+      - npm
+    mem_limit: 64m
+
+networks:
+  npm:
+    external: true
+    name: REPLACE_WITH_NPM_NETWORK   # kolla med: docker network ls

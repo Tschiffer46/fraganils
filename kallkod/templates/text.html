@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="wrap narrow textpage">
+  <h1>{{ title }}</h1>
+  {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+  <p class="byline">Av {{ site.author }}</p>
+  {% if kind == "limericks" %}
+  <div class="limericks">
+    {% for item in items %}<p class="verse"><span class="num">{{ item.num }}.</span>{{ item.text }}</p>{% endfor %}
+  </div>
+  {% elif kind == "facts" %}
+  </article>
+  <section class="wrap facts">
+    {% for f in items %}
+    <article class="fact{% if f.cat == 'allvar' %} sober{% endif %}" id="fakta-{{ loop.index }}">
+      {% if f.cat != 'allvar' %}<div class="fact-art"><img src="{{ r }}static/fakta/{{ f.cat }}.svg" alt="" width="120" height="90" loading="lazy"></div>{% endif %}
+      <div class="fact-body">
+        <h2>{{ f.title }}</h2>
+        <p class="pre">{{ f.text }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  <article class="wrap narrow textpage">
+  {% else %}
+  {% for b in blocks %}
+  {% if b.h %}<h2>{{ b.h }}</h2>{% else %}<p class="pre">{{ b.p }}</p>{% endif %}
+  {% endfor %}
+  {% endif %}
+</article>
+{% endblock %}

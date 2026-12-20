@@ -1,0 +1,7011 @@
+[
+ {
+  "name": "Åbysäcken",
+  "slug": "abysacken",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "okänd",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅBYSÄCKEN finns inte i mina källor, men jag vågar mig på gissningen att namnet är relativt nytt och syftar på att skogsområdet upplevdes som att åka in i en 'mörk säck',dvs innan spåret fick belysning.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ackan",
+  "slug": "ackan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'går till Acksjön (smal vik)'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ägnö",
+  "slug": "agno",
+  "aliases": [],
+  "region": "Tyresö kommun",
+  "old_forms": [
+   {
+    "form": "Ægnøø",
+    "year": "1416"
+   },
+   {
+    "form": "Ägnöö",
+    "year": "1476"
+   },
+   {
+    "form": "Engö",
+    "year": "ca 1700"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "OLLE SANDKVIST",
+    "date": "2020-09-19",
+    "text": "ÄGNÖ,Tyresö kn (Ægnøø 1416,Ägnöö 1476,Engö ca 1700,Engnö d:o,Ägnö).Ortnamnet ska tolkas som 'äng-ö' där genom omkastning av bokstäver, 'ng' blir 'gn' (s.k. metates) den nuvarande formen har bildats,liten skillnad i uttal. (Jfr med 'lugn' som uttalas 'lungn').Exempel på metates: Anders av Andreas,stölvar för stövlar (barnspråk),Birgitta från Bridget,Klingre för kringla (ort i Y-län).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Åhus",
+  "slug": "ahus",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅHUS eg.´a-os´´, åmynning.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Akalla",
+  "slug": "akalla",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "AKALLA, ´å-karlarnas by´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Alfta",
+  "slug": "alfta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ALFTA, ´alpt´=svan(sjön).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Älmhult",
+  "slug": "almhult",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÄLMHULT. ´älme´= alm, ´hult´=skogsdunge.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Älta",
+  "slug": "alta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÄLTA,´alpt=svan(sjön)´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Alvastra",
+  "slug": "alvastra",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ALVASTRA,´´ål-fiskeplats´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Älvkarleby",
+  "slug": "alvkarleby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÄLVKARLEBY,´älvkarlarnas by´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Älvsborg",
+  "slug": "alvsborg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÄLVSBORG är ´älv-os-borg´, dvs´ borgen vid älvmynningen´ .",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Älvsnabben",
+  "slug": "alvsnabben",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÄLVSNABBEN är 'älle-s-nabben' dvs 'al-udden'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Åmål",
+  "slug": "amal",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "ÖMORD",
+    "year": "1312"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅMÅL, 'ÖMORD 1312, jfr ÖDMÅRDEN nedan.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Åminne",
+  "slug": "aminne",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅMINNE är ´å-mynning´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ånimmen",
+  "slug": "animmen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "nem",
+    "year": "1325"
+   },
+   {
+    "form": "ödhnem",
+    "year": "ca 1450"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅNIMMEN (Dalsl.),('oðnem 1325,ödhnem ca 1450) kan härledas från ett germanskt 'nehmen'=ta,fatta' i överförd betydelse 'tar bra fisk','nät som tar bra fisk' (NIMMA,'dra not', Rietz). NIMMEN (Blek.) beskrivs som 'torskgrund utanför Längö,i Sörmland finns en sjö Nimmen 'förr gott fiske i denna sjö'. Förleden är 'ut'=utanför byns marker,avlägsen,utmark'. Betyder ung.' utmarkssjön där man får bra med fisk'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ånimskog",
+  "slug": "animskog",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "ödhnemaskogh",
+    "year": "1438"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅNIMSKOG,'ödhnemaskogh' 1438,är 'skogen vid (sjön) ÅNIMMEN.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Anten",
+  "slug": "anten",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' alptr' =svansjön",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Arboga",
+  "slug": "arboga",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ARBOGA är ´å-böjen´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Arbrå",
+  "slug": "arbra",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Ørboradh",
+    "year": "1314"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ARBRÅ, Ørboradh 1314,'ör=grus-strand','rad=administrativt område',dvs 'örbornas trakt'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Årjäng",
+  "slug": "arjang",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅRJÄNG,´gångvägen vid ån´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Årsta",
+  "slug": "arsta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅRSTA är ´ar-os´, å-mynning",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ärtingen",
+  "slug": "artingen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÄRTINGEN, 'svansjön'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Askim",
+  "slug": "askim",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ASKIM är ´ask-hem`, (trädet).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Äspered",
+  "slug": "aspered",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÄSPERED , ´röjningen (betet) i aspskogen´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Assberg",
+  "slug": "assberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ASSBERG är´ås-berg´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Åsunden",
+  "slug": "asunden",
+  "aliases": [],
+  "region": "Kinds härad, Västergötland",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "Ken Fisk",
+    "date": null,
+    "text": "ÅSUNDEN, Kinds hd, Vg. är 'ås' och 'und'= sjö, dvs ÅS-SJÖN.",
+    "sources": []
+   },
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅSUNDEN, ´ås-und´, ås-sjön.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Åtvidaberg",
+  "slug": "atvidaberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÅTVIDABERG,(OTHWITZBERGH, 1458) 'berget i utskogen, långt från byn, avlägset'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Avlösa",
+  "slug": "avlosa",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "AFFLÖSE",
+    "year": "1560"
+   },
+   {
+    "form": "AFWELÖSSE",
+    "year": "1647"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Birgitta Andersson",
+    "date": "2015-10-27",
+    "text": "AVLÖSA (AFFLÖSE 1560,AFWELÖSSE 1647) är förvikingatida och har ett fornnordiskt 'AVA', (genetivt 'AVE') med betydelsen 'grund vik,bukt' kanske 'uppgrundad mark'.Efterleden är 'lösa'='glänta,äng' (se huvudtexten).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Baltak",
+  "slug": "baltak",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "BALTAKA sokn",
+    "year": "1395"
+   },
+   {
+    "form": "BALTAGHA sokn",
+    "year": "1397"
+   },
+   {
+    "form": "SUNTAGH",
+    "year": "1397"
+   },
+   {
+    "form": "SUNTAK",
+    "year": "1474"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2016-04-20",
+    "text": "BALTAK (BALTAKA sokn 1395,BALTAGHA sokn 1397) och SUNTAK (SUNTAGH 1397,SUNTAK 1474) har som slutled en kortform av fornsvenska INTAK, INTAG som betecknat 'inhägnad och odlad jord i utmark' (SAOB). (Jfr uttrycket 'fritt taga land'=bryta mark för odling.) INTAKAN finns som ortnamn i VG. Förleden är mansnamnen BALTE resp. SUNTE (ett SUNTETORP finns i VG), förslagen 'sund' och 'sunn'=syd förekommer. VÄTTAK har förleden 'vät'=vatten,fukt,sjö,myr. FRÅGA från Tor Asbjörnsen",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Båstad",
+  "slug": "bastad",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BÅSTAD är ´båtplats´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Båven",
+  "slug": "baven",
+  "aliases": [],
+  "region": "sjö i Sörmland",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Mats Gärling",
+    "date": "2022-09-13",
+    "text": "BÅVEN,sjö i Sörmland, har som förled ett i nordisk dialekt förekommande ord 'bagr,båg' med betydelsen 'besvärlig,farlig,hindersam' om hårda väderförhållanden med blåst och stora vågor (Sv.Ortn.Lex.). Jag anser att tolkningen 'svårtillgänglig, besvärlig att nå' om naturförhållandena vid sjön när namnet uppstod kan motiveras. Kanske 'sjön i urskogen'?'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Berga By",
+  "slug": "berga-by",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BERGA BY dvs. ' byn vid berget'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bergsyfserna",
+  "slug": "bergsyfserna",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Maria Johansson",
+    "date": "2020-09-03",
+    "text": "BERGSYFSERNA,(Steningssund) har 'berg' som förled och pluralis av 'yfse'=takfot,urskjutande del av tak,takkant'. Namnet avser 'stup,branter,överhängande bergkanter'.Naturnamnet är kanske ursprungligare. Jfr dialektalt 'öfsadropp'=takdropp.(Rietz:Sv.Dialektlexikon.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Blasieholmen",
+  "slug": "blasieholmen",
+  "aliases": [],
+  "region": "Stockholm",
+  "old_forms": [
+   {
+    "form": "Stockholms tänkeböcker",
+    "year": "1592"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "S-holm",
+    "date": "2020-09-16",
+    "text": "BLASIEHOLMEN Stockholm har namn efter en Blasius DUNDEJ som ägde (del av?) holmen vid slutet av 1500-talet, noterad som förmögen köpman.Källa :Stockholms tänkeböcker 1592, del 7-8.",
+    "sources": [
+     "Stockholms tänkeböcker 1592, del 7-8."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Blecket",
+  "slug": "blecket",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Anna",
+    "date": "2021-09-22",
+    "text": "BLECKET (Dalarna,Norrbotten,Ångermanland) har bestämd form av ett fornsvenskt ord 'blik' med betydelsen 'glans,glänsande,ljus' och avse öppen plats t.ex. sjö,tjärn eller glänta,öppen plats i skog. I senare fallet avses 'röjning i skog för odling eller bete,utäng' kanske senare fäbod/torp.(Att lokalen ligger på en platå har inte varit namngivande.) Källa:t.ex. T.Bucht:Ortn.i V-norrl.IV,1972.",
+    "sources": [
+     "t.ex. T.Bucht:Ortn.i V-norrl.IV,1972."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Bleken",
+  "slug": "bleken",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' blek,ljus (botten?)'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Boden",
+  "slug": "boden",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BODEN.´(fä)bodar´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bögilt",
+  "slug": "bogilt",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BÖGILT, ´bok-hult´, dvs bokdungen(-skogen).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bograngen",
+  "slug": "bograngen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Lukas",
+    "date": "2020-06-08",
+    "text": "BOGRANGEN ort i Värmland,har namn efter sjön. I förleden finns ett fornsvenskt 'bugr,bugi' med betydelsen 'båge,böj,krök' och en efterled 'ang'= smal,trång (vik). Sjön är långsmal och s-formad.Ett elliptiskt -en är en förkortning av 'sjön'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Böksjön",
+  "slug": "boksjon",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' böke=bokskog'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Boliden",
+  "slug": "boliden",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BOLIDEN.´(fä)bodar+lid(sluttning)´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bollnäs",
+  "slug": "bollnas",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BOLLNÄS, ´det stora näset´, som i ´bålgeting´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bolmen",
+  "slug": "bolmen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' stor-sjön'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Borås",
+  "slug": "boras",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BORÅS,´bodarna på åsen´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bösta",
+  "slug": "bosta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Böstadth",
+    "year": "1539"
+   },
+   {
+    "form": "Dieknebölett",
+    "year": "1609"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Bror Jonsson",
+    "date": "2015-02-07",
+    "text": "BÖSTA (Böstadth 1539) har förleden 'bö'=by.Ortnamnet betyder 'by-ställe', och avser troligen en nyetablering av en övergiven ödeby som lämnats pga missväxt,digerdöden,brand,inga arvtagare el.likn.(Jfr BYSTAN !!) (Källa:J.Sahlgren,NoB 30,sid.47) DJÄKNEBÖLE (Dieknebölett 1609) innehåller mansbinamnet eller yrkestiteln DJÄKEN,som sannolikt utbildats i en trivialskola och kunde assistera prästen vid gudstjänster (jfr diakon).",
+    "sources": [
+     "J.Sahlgren,NoB 30,sid.47"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Brå",
+  "slug": "bra",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "MONICA",
+    "date": "2017-08-23",
+    "text": "BRÅ i ortnamn är ett ord 'bråd'='hastig,snabb,tvärt' och syfta på 'brant,stup,hastig djupändring', t.ex. 'bråddjup'. BRÅBO härad innehåller invånarbeteckningen 'bråboar', 'de som bor vid branten',liksom BRÅVALLA kan tolkas som 'bråboarnas slåtteräng'.BRÅVIKEN är brant i norra delen,'bråddjup'.(Tolkningen 'glänsa',glittra' finns men är mindre trolig,min åsikt.) Hit hör oxå BRÅD DÖD,BRÅDSKA, BRÅTT(OM),BRÅDMOGEN. (BALDERSBRÅ ,'Balders ögonhår' är en litterär förvanskning (från Eddan) av ett 'ballar-brå',='boll-hår' av att växtens blomfäste liknats vid en boll och dess strå syns som är hårliknande. Orden 'påbrå','brås på ngn' avser 'släktskap till beteende eller utseende,arv'.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bräcke",
+  "slug": "bracke",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BRÄCKE,´backe, ås, sluttning´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bränn-Ekeby",
+  "slug": "brann-ekeby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "början på",
+    "year": "1600-tal"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Torsten Hansson",
+    "date": "2018-07-16",
+    "text": "BRÄNN-EKEBY, namnet förekommer redan på 1500-talet (ev.tidigare), i början på 1600-talet startar en inflyttad vallon, de Besche, ett järnbruk bl.a. för kanontillverkning.Första ledet tokar jag som 'bränna' (subst), genom svedjeeld avverkat skogsområde för att få åkermark (ev. kanske oxå gn skogsbrand). Ortnamnet betyder 'EKEBY vid BRÄNNAN',som preciserat vilket Ekeby av många som finns i landet. (Liknande lägesindikatorer är Skogs-,Stolp-,Uppsala- m.fl.) En folklig tolkning har varit 'Bränn-icke-by',med anknyning till den ryska flottans härjningar på 1700-talet. Fråga från Marcus Sjöström 180816 ################🙂¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤🙂+++++++++++++++++++🙂&&&&&&&&&&& KRYLBO har som slutled 'bo'=fäbod(ar).Förleden kan härledas till ett danskt dialektord 'kryle'= 'skjul,bod,mindre hus' och 'sted hvor flere gårde el.huse ligger taet samlede'. Lador,stall,stior,ysteri m.m. kan ha ingått. (SOL har förleden som ett mansbinamn med betydelsen 'den puckelryggige'.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bränntjälen",
+  "slug": "branntjalen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Nils Rikssson",
+    "date": "2016-05-10",
+    "text": "BRÄNNTJÄLEN (Vb) har som slutled norrl. dialekt 'tjäl,käl' ='försumpad mark i granskog','svedjeland'; ortnamnet betyder avbränd skogsmark för röjning till nyodling el.hage. (Ev.kanske 'naturlig' skogsbrand som utnyttjades)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Brunflo",
+  "slug": "brunflo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BRUNFLO. ´brunn´+´flo´= mosse, fuktig mark.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Bua",
+  "slug": "bua",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BUA, ´(fiske)bodar`.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Byxelkrok",
+  "slug": "byxelkrok",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "BYXELKROK, ´byskogs-krok´, viken (bukten) vid Byskog.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Danske Svenssons Väg",
+  "slug": "danske-svenssons-vag",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "dvs före",
+    "year": "1658"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Helene Brandi",
+    "date": "2022-01-19",
+    "text": "DANSKE SVENSSONS VÄG tyx vara ett singulärt 'ortnamn' och med mycket lokal anknytning,dess historia har jag inte funnit. DANSKE VÄGEN finns som ortnamn i Nödinge sn och i Örgryte sn i Vg.De har varit namn på skogsvägar i gränsområdet mot Danmark när Halland,Blekinge och Skåne var danskt,dvs före 1658 då Sverige i freden i Roskilde erhöll dessa områden. (Ändelsen -e syftar på följande maskulina substantiv,-a på ett feminint)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Degerfors",
+  "slug": "degerfors",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "DEGERFORS, ´diger´=stor, + fors.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Degersjön",
+  "slug": "degersjon",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' stor-sjön' (diger)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Dellen",
+  "slug": "dellen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' delad' dvs med två utbuktningar",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Delsbo",
+  "slug": "delsbo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "DELSBO,´bygden vid Dellen (=den delade sjön)´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Dingle",
+  "slug": "dingle",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' slingra' (å-namn)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Dorotea",
+  "slug": "dorotea",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "DOROTEA, efter GIV Adolfs hustru,se VILHELMINA.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Drottningholm",
+  "slug": "drottningholm",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "DROTTNINGHOLM efter Johan IIIs hustru Katarina Jagellonica.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ekoln",
+  "slug": "ekoln",
+  "aliases": [],
+  "region": "vik i Mälaren",
+  "old_forms": [
+   {
+    "form": "SKETLANDA",
+    "year": "1539"
+   },
+   {
+    "form": "SKOTLANDA",
+    "year": "1540"
+   },
+   {
+    "form": "SKOTTLANDA",
+    "year": "1542"
+   },
+   {
+    "form": "SCHATTLANDA",
+    "year": "1572"
+   },
+   {
+    "form": "SKOTTLANNA",
+    "year": "1701"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Lillvor Ivarsson",
+    "date": null,
+    "text": "EKOLN,vik i Mälaren, har som förled ett indoeuropeiskt ord 'æc' (i fornsvenskan 'ag,ak') med betydelsen 'spets,udd,nål' och i adjektivisk form 'æcul'=spetsig.Genom ellips (underförstådd ändelse,t.ex. 'vik-EN) har EKOLN bildats.Viken är långsmal.(Jfr franska språket 'accule'=inre del av vik. Även EKULSVIK utanför Nynäshamn,med samma etymologi.) (SOL har tolkningen 'upprörd sjö'.) Fråga från Gunde 200307 ++++++++++++++++++🙂¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤🙂&&&&&&&&&&&&&&&&&&&🙂######### SKOTTLANDA (Vrml), SKETLANDA 1539,SKOTLANDA 1540,SKOTTLANDA 1542,SCHATTLANDA 1572,SKOTTLANNA 1701 har som förled 'skott' med betydelsen 'ngt utskjutande' om udde,näs,utskjutande del av bergknalle,stenigt (uppstickande) skär. Efterleden ar 'land'=markområde, äng,åker (ev.gångväg).(Jfr med ÅRE-skutan, utskott,blomskott, skott utskjuts ur gevärspipa.) I Norge finns motsvarande namn med samma betydelse som ovan. (Källa:Ortnamnen i Värmland,även O.Rygh:De norske gaardsnavne.)",
+    "sources": [
+     "Ortnamnen i Värmland,även"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Eldgarnsö",
+  "slug": "eldgarnso",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Ellgarn",
+    "year": "1651"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Olle Sandkvist",
+    "date": "2020-04-28",
+    "text": "ELDGARNSÖ (Ellgarn 1651) har förleden 'älle'=bestånd av al',(jfr ELDRIS under 'Luriga ortnamn' i huvudtexten).Efterleden är 'garn'=långsmal vik,(-garn finns behandlat nedan i denna spalt). Ön har namnats efter läget vid viken.Namnet betyder ALVIKS-ön.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Eldris",
+  "slug": "eldris",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ELDRIS ,(Vasaloppsetappmål) är ÄLLE-RIS, ´al-skogen´.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ELDRIS är egentligen ' älle-ris' med 'älle'=al-dunge och 'ris'=lövskog.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ellös",
+  "slug": "ellos",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ELLÖS ´vårdkasen på bergknallen´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Emån",
+  "slug": "eman",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "EMÅN , gammalt å-namn ´EMB`=vatten(drag),å.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' ampn',= vatten(drag)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Eslöv",
+  "slug": "eslov",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ESLÖV, ´es´= ås(bo), ´löv`=kvarleva, arv.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Essingen",
+  "slug": "essingen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ESSINGEN,´bostället på Åsön (gammalt namn på Södermalm)´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Essunga",
+  "slug": "essunga",
+  "aliases": [],
+  "region": "Västergötland",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Gunde",
+    "date": "2020-03-13",
+    "text": "ESSUNGA,VG-län har som förled 'ås' och som efterled en ändelse 'ung' med betydelsen 'plats, äga,boställe'. Namnet betyder alltså ' boplatsen,ägan på åsen','ås-boende'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Evertsberg",
+  "slug": "evertsberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "EVERTSBERG är en förvanskning av ÄVEDSBERGH (1539) och betyder ungefär ' berget i utskogen', 'ut-skogsberg'.Substantivet UTVED=UTSKOG har betydelsen 'skog bortom byn,avlägset'.Den gamla betydelsen har fallit ur bruk och associerats med ett modernare ÖVID, EVA,EVERT och även ARVID.Ortnamnet är ett naturnamn, inte ett ägonamn. (Jfr ÅTVIDABERG)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fanbyn",
+  "slug": "fanbyn",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "FANBYN, ´forn-byn´, ödeby.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Färila",
+  "slug": "farila",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "FÄRILA, 'fär-helda'= får-hage,jfr Färöarna och Fårö.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Farsta",
+  "slug": "farsta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Farlasta",
+    "year": "1384"
+   },
+   {
+    "form": "Farlista",
+    "year": "1441"
+   },
+   {
+    "form": "Faresta",
+    "year": "1447"
+   },
+   {
+    "form": "Farsta",
+    "year": "1488"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Olle Sandqvist",
+    "date": null,
+    "text": "FARSTA (Farlasta 1384,Farlista 1441,Faresta 1447,Farsta 1488) har en kortform av ett gammalt mansnamn FARULF ('färd+ulv') eller FARALD ('färd + kraft') som förled. Slutleden är 'sta(d)' = boplats,ställe. Inom landet finns ett 40-tal. HARÖ ,Värmdö har som förled 'har,hara' som betyder stengrund, klippblock, stenig strand.Ett finns i Gryts Skärgård ,gryt= stenblock. Jfr HARSTENA som betyder 'klippö'. Folkligt har denna tolkats som' klipphäll där rävar lurar på harar'!!",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fastebol",
+  "slug": "fastebol",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "FASTEBOL, ´Fastes boställe (gård)´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Film",
+  "slug": "film",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "FILM är ´fol-hem´dvs ung.´ hästgården´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Finnfara",
+  "slug": "finnfara",
+  "aliases": [],
+  "region": "Hälsingland",
+  "old_forms": [
+   {
+    "form": "Finarfwe",
+    "year": "1445"
+   },
+   {
+    "form": "Finnefärne",
+    "year": "1470"
+   },
+   {
+    "form": "Finnfara",
+    "year": "1470"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "SLÄKTFORSKARE",
+    "date": null,
+    "text": "FINNFARA,Hälsingland (Finarfwe 1445,Finnefärne 1470,Finnfara 1470) har slutleden 'arfwe'=arv och förleden är folkbeteckningen 'finne'. Namnet betyder ung.'torpet som ärvts efter en finne' , arvingen var troligen äldste sonen. Nuvarande Finland var fram till 1800-talets början svenskt territorium. På 1500-talet organiserades en aktiv inflyttning österifrån,incitamentet var fri jord och skattebefrielse ett antal år.Kronan ville på så sätt öka skatteintäkterna (krig var kostsamt , dessutom krävdes soldater).(Se även under 'arve(t)' i huvudtexten.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fittja",
+  "slug": "fittja",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "FITTJA betyder ´fuktig strandäng´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fjätälven",
+  "slug": "fjatalven",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'fjät=stig,väg'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Flerohopp",
+  "slug": "flerohopp",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "FLEROHOPP efter grundarna av järnbruket: FLEetwood, ROthlieb, HOPPenstedt.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fly",
+  "slug": "fly",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Birgit Lundgren",
+    "date": "2016-12-05",
+    "text": "FLY är ett naturnamn och avser 'kärr, sumpig mosse, torvmosse, vattensjuk myr' o.likn. Jfr med uttrycket 'gungfly'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Foskan",
+  "slug": "foskan",
+  "aliases": [],
+  "region": "å i Dalarna",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2022-05-19",
+    "text": "FOSKAN , å i Dalarna har som förled ett fornnordiskt ord 'fausk' med betydelsen 'vittrat träd,drivved,förtorkat strandved (ilandflutet träd efter vårfloden).Ordet finns i nordiska ordböcker (Norge,Island) och svenska dialektlexikon (1,2,3).).Finns oxå i gårds-och bynamn (FAUSKE,FÖSKE namnade efter platsen där 'fausk' hämtats som bränsle eller byggmaterial FOSKROS har samma förled 'fausk-r-os' ,där efterleden 'os' betyder 'mynning och '-r-' anger genetiv, FOSKAS MYNNING ,finns en uppteckning 'fösker-os-ån'. 1.C.J.Lenström:Ordbok öfver Helsingdialecten ,1841. 2.K.Sidenbladh:Allmogespråket i N:a Ångermanland,1867. 3.Rietz:Svenskt Dialektlexikon.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'fausk'=strandved,murket trä'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fraggen",
+  "slug": "fraggen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'fradga,skum', om forsar",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Freden",
+  "slug": "freden",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' vacker'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fredrika",
+  "slug": "fredrika",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "FREDRIKA efter GIV Adolfs hustru, se VILHELMINA.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Frödinge",
+  "slug": "frodinge",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Eva Svensson",
+    "date": "2014-04-30",
+    "text": "FRÖDINGE anses innehålla ordet 'frod' med betydelsen frodig mark,bördig, rik avkastning,bra bete, efter germanska 'frothr'.Med tanke på efterleden -inge/-unge är det den troligaste tolkningen. Tyska Frosch=groda har etymologin 'froskr'= hoppa,skutta.( I V-botten finns lustigt nog dialektalt 'frog'= frodig, saftig !)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Frölunda",
+  "slug": "frolunda",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "FRÖLUNDA, ´Fröjas helgedom´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fryken",
+  "slug": "fryken",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' igenfrusen', vinterväg?",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fulan",
+  "slug": "fulan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' fal=gulfärgad (myrvatten?)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Fullen",
+  "slug": "fullen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' översvämmad (om våren?)'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Funningen",
+  "slug": "funningen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Ken",
+    "date": "2014-04-28",
+    "text": "FUNNINGEN är ett sjönamn som innehåller ånamnet FUNDA 'den snabba, strida, forsrika' och ortnamnet kan tolkas som 'sjön där den strida ån mynnar'. En älv Funda finns i Norge. Jämför även med MÄSSLINGEN under Luriga ortnamn. Flera FUNNINGEN finns i Småland.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gåsfittan",
+  "slug": "gasfittan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "anonym",
+    "date": "2020-08-18",
+    "text": "GÅSFITTAN, holme i Blekinge,har som förled fågelnamnet 'gås' och som efterled bestämd form av 'fit'=låglänt strandäng (SAOB).Associationen till 'kvinnligt könsorgan' (SAOL) har gjort att namnets slutled har omtolkats som 'fot,fjät,fet' i pryda munnar. Betydelsen är ' gåsbetet på strandängen'.Jfr även med FITTJA (Stockholm).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gåvastbo",
+  "slug": "gavastbo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "GUDHVASTABODHA",
+    "year": "1300-tal"
+   },
+   {
+    "form": "UBBLIXBO skrevs OBLIGXBODA",
+    "year": "1557"
+   },
+   {
+    "form": "OBLIDZBODA",
+    "year": "1572"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Anna Lena Lind",
+    "date": "2014-09-24",
+    "text": "GÅVASTBO (GUDHVASTABODHA 1300-talet) har mansnamnet GUDFAST som förled och som efterled -boda som betyder fä-,fiske- eller jaktbodar. UBBLIXBO skrevs OBLIGXBODA 1557, OBLIDZBODA 1572 och tycks ha mansbinamnet OBLID som förled. Namnet finns dokumenterat som OBLIT 1312 och en släkting Laurentio OBLIDSSON 1355. Namnet betyder ung.'ovänlig,tvär,ev.olycklig' och har med tiden blivit ett etablerat förnamn utan den ursprungliga betydelsen.Efterleden är som ovan. SKÄRPLINGE har förleden SKARP som i ortnamnssammanhang betyder 'torr mark,obrukbar jord,stenig mark el.dyl.'. Slutleden -inge har lett till i-omljud.(-inge finns i huvudtexten.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gävjan",
+  "slug": "gavjan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' gäv,givmild,fiskrik'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gävle",
+  "slug": "gavle",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GÄVLE, ´gavel-ån´, med branta stränder.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' gavel, brant jordvall'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gersfall",
+  "slug": "gersfall",
+  "aliases": [],
+  "region": "Kalmar län",
+  "old_forms": [
+   {
+    "form": "Mulsiøø",
+    "year": "1481"
+   },
+   {
+    "form": "Mulsettre",
+    "year": "1542"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Lennart",
+    "date": "2021-05-22",
+    "text": "GERSFALL,Kalmar län, har som slutled 'fall', genom f'ällning av träd skapad åker/äng'. Förleden 'gers' är ett indogermanskt ord med betydelse 'ungskog,buskage,snår'.(Källa:G.Köbler,Indogermanisches Wörterbuch,2014) Fråga från Ludvig 20210524 ^^^^^^^^^^^^^^^^🙂^*********************🙂+++++++++++++++++++++🙂##############🙂 MULLSJÖ (Mulsiøø 1481,finns ett flertal i landet) är en s.k. redukt (förkortad,sammandraget) med förleden 'mulbete', (SAOB), betesmark för 'muldjur' (häst,ko,get) på en utäng eller säter. Slutleden '-sjö finns i Mulseryd,dvs 'röjningen,åkern vid Mul(betes)sjön'. Liknande är MULBETESUDDEN,Molnsätra (Mulsettre 1542).SOL anser 'dunkel'.",
+    "sources": [
+     "G.Köbler,Indogermanisches Wörterbuch,2014"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Gesunda",
+  "slug": "gesunda",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "ESUNDHA",
+    "year": "1663"
+   },
+   {
+    "form": "JESUNDA",
+    "year": "1747"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Claes Lagerlund",
+    "date": "2016-03-07",
+    "text": "GESUNDA (ESUND, ESUNDHA 1663,JESUNDA 1747,JESUNDFJÄRDEN) har förleden ES='ås' och efterleden UND=' vatten(samling), sjö', Betydelsen är 'ås-sjö, bergs-sjö' och avser namnet på viken mellan berget och SOLLERÖN som setts som en avknoppad del av Siljan. Namnet har sedan övertagits av fäboden/byn.Begynnelsebokstaven J(G) dyker upp först på 1700-talet och är ett inflytande från Sollerö-målet.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gillberga",
+  "slug": "gillberga",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GILLBERGA, 'gil=klyfta, öppning',passage mellan bergssidor.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Glan",
+  "slug": "glan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' klar, glänsande'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Glommen",
+  "slug": "glommen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' larm,oväsen', om bränningar",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gopshus",
+  "slug": "gopshus",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GOPSHUS är en förvanskning av ' GOPAS OS', där GOPA betyder 'skrika,brusa,forsa' och är namnet på en å. OS='mynning' jämför AROS=' åmynning'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Görväln",
+  "slug": "gorvaln",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GÖRVÄLN, 'viken/sjön vid sandudden'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Götene",
+  "slug": "gotene",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Elisa",
+    "date": "2018-04-17",
+    "text": "GÖTENE (Vg) har ett gammalt ord (c.a. 500 e.v.t.) '-vin' ='äng,bete' och förleden '(ut)gjuta' om 'vatten(drag)' el.dylikt ,Vänern?.Genom i-omljud blev GOT-VINI till GÖTVIN som dialektalt övergick till GÖTENE.(Mer under '-vin' i huvudtexten.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Granlo",
+  "slug": "granlo",
+  "aliases": [],
+  "region": "i Sundsvall",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Hans Fr",
+    "date": "2013-10-31",
+    "text": "GRANLO i Sundsvall har slutledet 'lo' med betydelsen 'strandäng,glänta,öppen plats'.Ortnamnet betyder ungefär 'ängen omgiven av granskog'.Jämför med OSLO med 'os'=mynning'och 'lo'=strandäng'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gränna",
+  "slug": "granna",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Lars Göran Nilsson",
+    "date": "2013-08-04",
+    "text": "GRÄNNA.Ortnamnet har förklarats som 'grannelag,bygd'.Denna tolkning har jag valt bort som mindre trolig av följande skäl: 1. Tidiga skrivningar har GRÄNA och GRÄNNE (även GRANA.fel?) 2.Ett flertal (minst 3) GRÄNNE finns i VG bl.a. i BOLLEBYGD och avser en bebyggelse på röjd skogsmark,naturnamnet har överförts till bosättningen.GRÄNE finns på ett flertal platser med samma tolkning.(I Järfälla finns GRANSKOG som namn på ett torp i skogen.) 3.I närheten finns KOLGRÄNNA 'granskogen där man kolar trä'.Jämför KOLMÅRDEN. 4.Staden grundades av Per Brahe som donerat skogsmark för platsens expansion och hade namnet BRAHE-GRÄNNA som jag tolkar som 'skogsmarken på Brahes ägor'. (Svar på inlägg av Lennart Lindberg) 130807 MASTHUGGET kan ha varit ett 'hygge' där man fällt träd för att göra skeppsmaster.När skogen sinat eller verksamheten expanderat genom ökad efterfrågan har man hämtat timret från inlandet för att kunna fortsätta verksamheten.Platsen var stapelhamn för export av master och fartygsplank.Ortnamnet kan ha varit etablerat redan i det första skedet. (Ett MASTHUGGET ('mastträd-skogen') finns oxå i HJÄRTUM.)",
+    "sources": []
+   },
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GRÄNNA, 'gräne', '(gran)skogen'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gråtnäs",
+  "slug": "gratnas",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": null,
+    "text": "GRÅTNÄS (Ångermanland,Gästrikland m.fl.) har som förled ett fornnordiskt ord 'grjot' med betydelsen 'stenhög,stenrös,stenig mark,stenblock o.likn. Folketymologiskt har namnet associerats till platser där det gråtits över drunknade människor eller husdjur.Samma etymologi har GRÄTNÄS,GRÄTTNÄS,GRÖTÖ,GRÖDINGE,GRÖTINGEN (sjö,stenig botten eller strand).Hit hör oxå GRYT (skärgård, och rävGRYT). (I överförd bemärkelse kan folk 'gröta ihop sig' till en oordnad samling.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gräv",
+  "slug": "grav",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GRÄV,´sänka, (fångst)grop´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Grecken",
+  "slug": "grecken",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' stenig'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Grevie",
+  "slug": "grevie",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GREVIE, ´grav-hög´, bronsåldersgravar.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Grillby",
+  "slug": "grillby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Per-Erik",
+    "date": "2013-03-21",
+    "text": "GRILLBY (Knivsta) innehåller ordet 'gryt', stenig mark,mager jord,stenigt bete'. Kreaturen fick beta på den sämre jorden,den bättre jorden reseverades för säd.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Grimeton",
+  "slug": "grimeton",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Grimetwnae",
+    "year": "1231"
+   },
+   {
+    "form": "Grymaetun",
+    "year": "1231"
+   },
+   {
+    "form": "Grymmatwna",
+    "year": "1421"
+   },
+   {
+    "form": "Gremmeton",
+    "year": "1621"
+   },
+   {
+    "form": "Radiostationen invigdes",
+    "year": "1924"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Bia Svedberg",
+    "date": "2015-05-26",
+    "text": "GRIMETON (Grimetwnae 1231,Grymaetun 1231,Grymmatwna 1421,Gremmeton 1621) har troligen ett gammaldanskt mansnamn som förled (Grimarr,Grimi, Gremer alt.Grimme),en kortform av Grimulf el.likn.Ett förväntat genetiv-a har försvunnit eller uttalats som -e-. Efterleden är 'tun'=inhägnad boplats. Radiostationen invigdes 1924 och blev världsarv 2004.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Grindsjön",
+  "slug": "grindsjon",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' grus,sand'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gripsholm",
+  "slug": "gripsholm",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GRIPSHOLM efter drotsen Bo Jonsson Grip.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gröcken",
+  "slug": "grocken",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' stenig'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Grötö",
+  "slug": "groto",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GRÖTÖ, 'stenig mark,större skär.'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Grövlan",
+  "slug": "grovlan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GRÖVLAN, ´gruvl´= ån med grovt grus,stenigt ställe.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' grova stenar',",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Grums",
+  "slug": "grums",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Grums hereth",
+    "year": "1447"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2022-03-07",
+    "text": "GRUMS (Grums hereth 1447,Vrml) finns som ortnamn på flera platser i landet ( Norrbotten, Uppland,Värmland,Sörmland,Västergötland,Småland,Halland). Namnet har tolkats som 'vild,rasande' om 'upprörd sjö/fors men har troligen betydelsen 'grums,grumlig' om sjö eller vattendrag uppblandat med sand eller lera.('Härad' var en administrativ distrikrtsindelning som avskaffades 1971). Källa:Ortn.i Värmlands län,del V,1926. Meijerbergs Arkiv För Svensk Ordforskning,1937.",
+    "sources": [
+     "Ortn.i Värmlands län,del V,1926. Meijerbergs Arkiv"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Grycken",
+  "slug": "grycken",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GRYCKEN,´stenig sjö´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gryten",
+  "slug": "gryten",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' stenig', jfr rävgryt",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Guttan",
+  "slug": "guttan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' utgjuta,framspringa', vatten",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Gysinge",
+  "slug": "gysinge",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "GYSINGE :´stället med forsar`, jför ´geisir´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Habblarp",
+  "slug": "habblarp",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HABBLARP är ´Hagbards torp´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Häggdånger",
+  "slug": "haggdanger",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HÄGGDÅNGER,'hage,inhägnad'+'ånger'=vik.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Häglared",
+  "slug": "haglared",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Helgered",
+    "year": "1542"
+   },
+   {
+    "form": "Helgaridt",
+    "year": "1551"
+   },
+   {
+    "form": "Hälgaredh",
+    "year": "1582"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Kenneth",
+    "date": "2017-07-03",
+    "text": "HÄGLARED har mansnamnet Hegle som förled,finns en Heglasson i materialet. Jfr även med namnet på den norske skidskytten Emil Hegle Svendsen (och hans föräldrar). HÄLJARED ,Helgered 1542,Helgaridt 1551,Hälgaredh 1582 har mansnamnet Helge som förled. Uttalas 'j'. Efterleden i båda fallen är '-red' med betydelsen 'röjd mark' för betesmark eller nyodling.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hajom",
+  "slug": "hajom",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HAJOM är ´hag-hem´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hallingen",
+  "slug": "hallingen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' (strand-)hällar'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hammarby",
+  "slug": "hammarby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HAMMARBY, ´hammar= klippa, berg, dvs ´byn på berget´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Härjån",
+  "slug": "harjan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' haria'=stenig,grusig",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Härna",
+  "slug": "harna",
+  "aliases": [],
+  "region": "Västergötland",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "BKF",
+    "date": "2020-09-01",
+    "text": "HÄRNA,VG, betyder 'skalle,huvudskål' besläktad med 'hjärna,hjässa' och är ett liknelseord för kulle,bergknalle,höjd'.(Rietz:Sv.Dialektlexikon).",
+    "sources": []
+   },
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "Ken Fisk",
+    "date": null,
+    "text": "HÄRNA, Ås hd, Vg: Namnet är en biform till hjärna i betydelsen ' huvud, skalle' om höjd eller kulle. Kyrkan ligger på en liten höjd.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hårsfjärden",
+  "slug": "harsfjarden",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HÅRSFJÄRDEN,´hästbetet vid vattnet´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hästholmen",
+  "slug": "hastholmen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "Teres",
+    "date": null,
+    "text": "HÄSTHOLMEN är ett ganska vanligt ortnamn i Sverige, fler än 50,från Haparanda till Ystad,från Stockholm till Västkusten. I Värmland finns 5-6 stycken bl.a. vid SÄFFLE. Holmarna utnyttjades som sommarbete för hästar, som fraktades ut med eka eller små pråmar. Ortnamnen speglar ett jordbrukssamhälle där hästen var den tidens traktor.På 50-talet avvecklades denna biologiska dragkraft i takt med mekaniseringen av jord- bruket.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hästmahult",
+  "slug": "hastmahult",
+  "aliases": [],
+  "region": "Möre härad, Småland",
+  "old_forms": [
+   {
+    "form": "Hestmadehwllt",
+    "year": "1536"
+   },
+   {
+    "form": "Häsmult",
+    "year": "1800"
+   },
+   {
+    "form": "Häsmahult",
+    "year": "1800"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Nils-Olov Freij",
+    "date": "2020-08-24",
+    "text": "HÄSTMAHULT,Möre hd,Småland (Hestmadehwllt 1536,Häsmult 1800tal,Häsmahult 1800tal) har 'häst' som förled och tyx av uppteckningen 1536 ha 'mad'=strandäng vid vatten,sank ängsmark, som mellanled.Ett HÄSTMAD (ö i Ljungby kn),granne med Hästhagen finns i Kronobergs län. Namnet kan vara ett s.k. appellativ,begreppsord motsvarande 'hästbete på sankmark'.Slutleden är 'hult'=skogsdunge,mindre skogsområde (hult=ty.holz=trä(d)), inte odlingsbart,oftast boplats.En rimlig tolkning kan vara:(Gården på) Hultet på (vid) hästbetet,hästhagen vid vattnet.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Håtö",
+  "slug": "hato",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "hatøø",
+    "year": "1505"
+   },
+   {
+    "form": "håtøø",
+    "year": "1638"
+   },
+   {
+    "form": "Aathø",
+    "year": "1391"
+   },
+   {
+    "form": "Aadhöö",
+    "year": "1466"
+   },
+   {
+    "form": "Aadhö",
+    "year": "1404"
+   },
+   {
+    "form": "Åådöö",
+    "year": "1483"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Petra",
+    "date": null,
+    "text": "HÅTÖ,(Norrtälje) uppgrundad ö pga landhöjningen(5-10m/1000 år),nu fastland med bebyggelse.(hathöö1422,hatøø 1505,håtøø 1638). Roslagsmålet har egenheten att uttala H'Österman för Österman,men 'an' för han,dvs i vissa fall uttalas ett extra h-ljud,i andra fall undertrycks samma ljud.(Exempel finns i Albert Engströms berättelser på roslagsmål). En jämförande studie med liknande ortnamn (utan h-tillskott) visar att förleden 'åt' finns i bl.a. ortnamnet Åtvidaberg (ut-skogs-berg),'ath,at,ad,ot,åt',även i blekingska Odö,'od,utt'. Ortnamnet är ett s.k. appellativ (begreppsord) för UTÖ,'land utanför kust'. Ett 50-tal finns som ortnamn.Ådö i Srml ( Aathø 1391,Aadhöö 1466),samt Ådö i Uppl.(Aadhö 1404,Åådöö 1483) har samma etymologi.(I Norge Utøya)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Håv",
+  "slug": "hav",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "HÅV",
+    "year": "1500-tal"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2017-05-31",
+    "text": "HÅV (1500-talet HOF,HOFF,senare HOV) finns på ett tiotal platser i Sverige,från Jämtland till VäGö, men tyx saknas inom 'danska' områden: Halland,Skåne,Blekinge. Namnet betyder 'inhägnad öppen plats,gårdsplan,större tomt' och i utvidgad betydelse 'större egendom, herrgård'.(Att namnet skulle betyda 'samlingsplats för asadyrkan,offerplats' finns i litteraturen,men är mig veterligt inte helt belagt,'spekulation' enligt vissa.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Heby",
+  "slug": "heby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HEBY, 'hed-by'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hedekas",
+  "slug": "hedekas",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Olle S",
+    "date": "2020-04-09",
+    "text": "HEDEKAS,Munkdals kn,har ortnamnet HEDE ('hed') som förled.Slutledet 'kas' betyder 'hög av fällda träd och ris efter röjning', som brändes för att skapa åkermark,askan gav näring till marken. En glidning till 'avröjt område,svedjeland,åkermark' gjorde att namnet fastnade. I Västernrl finns KASAMARK med denna betydelse.(Jfr även med 'vårdkas,bränning av en 'kas' på ett berg för att varna för anfall (vård=vakt).Varningslinjer för att sända dessa meddelanden har funnits,vårt valborgsfirande är kanhända en rest av detta signalsystem.Åker man runt med bil på sista april ser man ett flertal eldar på berg.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Heen",
+  "slug": "heen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' hed(sjön)'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hegled",
+  "slug": "hegled",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HEGLED (Z-län) är 'hag-lid' =sluttande hage(mot Storsjön). Ortnamnet via i-omljud.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Henaren",
+  "slug": "henaren",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' hed(sjön)'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Henset",
+  "slug": "henset",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Hensed",
+    "year": "1651"
+   },
+   {
+    "form": "Hensitt",
+    "year": "1652"
+   },
+   {
+    "form": "Henset",
+    "year": "1712"
+   },
+   {
+    "form": "Omsidt",
+    "year": "1606"
+   },
+   {
+    "form": "Omsed",
+    "year": "1692"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Gisela O",
+    "date": "2017-09-19",
+    "text": "HENSET (Hensed 1651,Hensitt 1652,Henset 1712) har genetiv av mansnamnet Henning (eller möjligen Hithin) som förled, efterleden är 'ryd' (röjning i skog).(Källa:G. Hallberg,Skånes ortnamn,Ser. A,vol.4.(2000).) OMSET (Omsidt 1606,Omsed 1692) har som förled genetiv av mansnamnet Orm och slutled 'ryd' (röjning i skog). (Källa: som ovan.) (Jfr med ortnamnet OMBENNING i V-manland,'Amunds (hytto)byggnad.)",
+    "sources": [
+     "G. Hallberg,Skånes ortnamn,Ser. A,vol.4.(2000",
+     "som ovan."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Herrbeta",
+  "slug": "herrbeta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HERRBETA,´stenig betesmark´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hisingen",
+  "slug": "hisingen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "HISINGEN skrevs Hissing",
+    "year": "1550"
+   },
+   {
+    "form": "Hijssingen",
+    "year": "1551"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "KEN",
+    "date": "2013-12-18",
+    "text": "HISINGEN skrevs Hissing 1550,Hijssingen 1551 har förled med betydelsen 'hjässa' fornsvenska 'hiesse,jesse',danskt/norskt 'isse' och avser i ortnamnssammanhang 'berg,bergig ås, bergknalle, upphöjning'. Ortnamnet betyder ung. 'den bergiga ön, ön med det flacka berget' el.likn. Etymologin är den samma som för ESSINGEN ('tidigare HESSINGEN', så hos Bellman, Fredmans Epistel nr 48). Öarna är markant bergiga. (Tolkningen ' den från fastlandet (genom de två älvarmarna) avskurna ön ' är mindre trolig, ALLA öar är avskurna från fastland,detta är definitionen på öar! Detta förhållande kan inte ha varit det särskiljande.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hoka",
+  "slug": "hoka",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Ole",
+    "date": null,
+    "text": "HOKA kommer ur ett germanskt 'hok' som betyder 'krok,hörn,näs,udde' och släkt med 'hake,haka'='ngt utskjutande' och syftar på udde(ar) i Björkesjön. Finns ett flertal ortnamn i Danmark med 'huk' med samma betydelse,troligtvis har orten fått sitt namn under den danska tiden (före 1658). Finns även som 'hoek' på holländska. Namnen Bengtshoka,Per-Nilshoka och Jeppeshoka (Jakob-) tyx avse gårdar på olika uddar (näs) i sjön eftersom de ligger en bit från varandra.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hökberg",
+  "slug": "hokberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HÖKBERG har namnats efter förekomst av vildfågel.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hol",
+  "slug": "hol",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Ingrid Hagstrand",
+    "date": "2015-07-18",
+    "text": "HOL är ett dialektord ('brukat i Dalarna') för '(rund) skogbevuxen kulle,backe,liten höjd'. (Från fornnordiskan.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Höljes",
+  "slug": "holjes",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HÖLJES,'hölja'=djuphåla i vattendrag,'os'=mynning.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hölö",
+  "slug": "holo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HÖLÖ, ung.´ kullarna´. med många kullar.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Honungstorp",
+  "slug": "honungstorp",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HONUNGSTORP, Holmgers torp",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Höstsätern",
+  "slug": "hostsatern",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HÖSTSÄTERN, 'höst=urspr.skörd,höbärgning', 'säter=utäng'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hultsfred",
+  "slug": "hultsfred",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HULTSFRED kommer ur ´hul-se-red´, dvs röjningen vid ´hul-sjön´där ´hul=hål´, en sänka i naturen. Sjön heter HULINGEN.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Husum",
+  "slug": "husum",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HUSUM, ´gårdarna, byn´, (dativ pluralis).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Hyngelsböle",
+  "slug": "hyngelsbole",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "HYNGELSBÖLE,' Hol(m)gers nyodling,-bygge'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Iste",
+  "slug": "iste",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Helge Arola",
+    "date": "2017-01-24",
+    "text": "ISTE innehåller dialektordet 'ist', på normalsvenska 'öst(er)' och kan syfta på en fäbod ISTEBO eller en by ISTA BY och avse ett läge öst om Orsjön eller relativt en fast bosättning med utmark på platsen. ISTESJÖN har namnats efter byn. (Jfr ISTRUM (R-län) och ÖSBY i Stockholm).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ivö",
+  "slug": "ivo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Jfiö",
+    "year": "1300"
+   },
+   {
+    "form": "Iffwö",
+    "year": "1693"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2015-06-02",
+    "text": "IVÖ (Jfiö 1300,Iffö,1624, Iffwö 1693) har förleden 'iwe'=bestånd (dunge) av idegran', fornnordiskt 'yrr', '*idhe',eng.'iw'. Sjön har namnats efter platsen för dungen el.skogen, och ön efter sjön. (Trädet ansågs ha magiska egenskaper, barren gav en dekokt med narkotiska effekter och användes som medicinalväxt och vid rituella sammankomster. Trädet användes som material för pilbågar, mkt böjligt och segt. Den 14e runan i runalfabetet kallades för 'ihwar' med betydelsen idegran.Mansnamnet Ivar betyder 'bågskytt'.) Fråga från George W. Bush (!?)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Järfälla",
+  "slug": "jarfalla",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "JÄRFÄLLA, '(på) den lilla kullen' (vid kyrkan).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Jät",
+  "slug": "jat",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "B.Bergkvist",
+    "date": "2013-08-14",
+    "text": "JÄT tros innehålla ett fornsvenskt ord som betyder 'betesplats, kreaturshage'. Orten är alltså 'bosättningen vid hagen'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Jönåker",
+  "slug": "jonaker",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'åker vid JUNA',se ovan",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Jönköping",
+  "slug": "jonkoping",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "JENEKÖPUNG",
+    "year": "1441"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": "L.Lindberg",
+    "date": "2013-09-28",
+    "text": "JÖNKÖPING,'marknadsplatsen vid JUN(A)'. JUNABÄCK var en 'gränsstation' mellan Småland och Vä-Gö där den nyvalde kungen vid Mora stenar på sin eriksgata bytte eskort och gisslan på väg till landskapstinget för att få sina befogenheter befästa.Namnet måste avse denna övergångsplats,kanske en bro över bäcken, och förhållanden där som utpekade platsen med ett område där säsongsvisa marknader hölls. Tolkningen 'iun'=beständig,'den ständiga aldrig sinande bäcken' har ifrågasatts ('dunkelt,gåta','en lärd fornspråksform', Sv.Etym.Ordb.(kanske från latinets Juniperus,en),SOL:'har föreslagits innehålla..'). Bland tidiga skrivningar finns INNÆKÖPINGH (ene!) 1400-talet, JENECOPIE,JENEKÖPUNG 1441, JENECOPUNG,1499,som styrker att förleden är ett JEN-,JENE- som SAOB anger som uttalsformer för en(trädet) resp.ene(skog,dunge). Namnet kan i så fall vara en parallell till ENKÖPING, som har skrivningen ENECOPIA 1358 'handelsplatsen vid (bron över) ENA 'ån vid vilken det växer en' (SOL).Ett flertal platser i Sverige och Danmark har förleden JEN med syftning på en-dunge,-skog. Så finns t.ex. både JENBÄCKEN och ENBÄCKEN,JENÅSEN och ENÅSEN, JENBERGET och ENBERGET m.fl. (JÖNÅKER tolkar jag som JENÅKER med 'kusinen' ENÅKER.)",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' handelsplatsen vid JUNA'= idegrans-ån.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Jörlanda",
+  "slug": "jorlanda",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "JÖRLANDA, ´stigen (vägen) vid vattnet (ån)´.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LJOR,stig längs vattnet'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Jularbo",
+  "slug": "jularbo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "JULARBO är ´Hiule-arva-bo´,dvs arvegården efter Hiule.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Julita",
+  "slug": "julita",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "JULITA, ´häst-hagen(ängen)´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kallhäll",
+  "slug": "kallhall",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KALLHÄLL,´kalv-hagarna´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kalmar",
+  "slug": "kalmar",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KALMAR från ´kalm´= stenigt skär, brytande grund.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kälvesta",
+  "slug": "kalvesta",
+  "aliases": [],
+  "region": "Spånga kommun, Stockholm",
+  "old_forms": [
+   {
+    "form": "Thielfwistom",
+    "year": "1440"
+   },
+   {
+    "form": "Tyælffuistom",
+    "year": "1444"
+   },
+   {
+    "form": "Tielffwista",
+    "year": "1483"
+   },
+   {
+    "form": "Kälffwesta",
+    "year": "1547"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Spångabo",
+    "date": "2020-10-30",
+    "text": "KÄLVESTA ,Spånga kn,Stockholm (Thielfwistom 1440,Tyælffuistom 1444,Tielffwista 1483, Kälffwesta 1547) har som förled mansnamnet TJALVE (finns bl.a. i isländska Eddan, idag i Sverige finns 9 personer med namnet) och slutled 'sta(d)'= ställe,boplats,äga. Genom s.k. i-omljud,vokalkombinationen a-i övergår till ä-i (bildat före år 800) har ortnamnet fått sin form. Finns nu som namn på en idrottsförening i Norrköping.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Käringberget",
+  "slug": "karingberget",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Anders Knutsson",
+    "date": null,
+    "text": "KÄRINGBERGET,finns över 50 i landet,jämnt fördelade geografiskt. Förleden är 'röse,stenkummel,träställning', ett liknelsenamn för 'gammal gumma,käring' (kunde på avstånd likna en gumma med fotsid klädnad). Vissa berg utmärktes som referenspunkter/orienteringslinjer,rikt-/siktlinjer,kanske med upphängda eldkorgar för navigering i besvärliga sjöleder,vårdkasar för signalmeddelanden om ofärd.Att bränning av 'häxor' förekommit på vissa kan inte vara namngivande.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kastlösa",
+  "slug": "kastlosa",
+  "aliases": [],
+  "region": "Öland",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Tom Jacobsen",
+    "date": "2022-10-03",
+    "text": "KASTLÖSA, Öland, har som förled ordet 'kast' med betydelsen 'rishög,hop av trädavfall o.dyl. (Jfr 'vedkast=stapel av ved) efter röjning i skog,efterleden 'lösa' har betydelsen 'glänta,öppning i skogsmark,betesmark'. Ordet har med 'ljus' att göra.(Jfr huvudtexten 'lösa') Källa:SAOL,SOL).",
+    "sources": [
+     "SAOL,SOL"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Kastmyra",
+  "slug": "kastmyra",
+  "aliases": [
+   "Kassmyra",
+   "Kastet"
+  ],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "torp",
+    "year": "1570"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2021-09-01",
+    "text": "KASTMYRA,KASSMYRA,KASTET 1.KASTMYRA,KASSMYRA,finns ett flertal i mellansverige,har som slutled 'myr'=våtmark. Förleden 'kast,kass (där t-ljudet försvagats)' betyder 'något uppkastat,hög (sten.jord,träd)',efter utdikning eller röjning för åkermark eller bete. (Jfr KASTLÖSA,'lösa= äng eller bete i skog (glänta)').KASSMYRA i Botkyrka aktuell 'sophög'! 2.KASTET,bestämd form av 'kast' avser 'notkast,fiskevad', plats där vaden 'kastades' i vattnet eller drogs under isen. Ortnamnet finns oftast på sjö-eller havsnära lokaler. Källa:SAOB (kast) Inlägg av QVISTIG 210916 wwwwwwwwwwwwwwwwwww🙂🙂🙂WWWWWWWWWWW🙂wwwwwwwwwwwww🙂 RÖGLE ('Jep skredher i Røggel',1478,torp 1570) betyder 'långsträckt låg förhöjning i terrängen,liten kulle',senare bebyggd och uppodlad.(Källa J.Palmer:Skånska ortnamn.)",
+    "sources": [
+     "SAOB (kast",
+     "J.Palmer:Skånska ortnamn."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Kattegatt",
+  "slug": "kattegatt",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KATTEGATT,´katt-hål´, smal passage.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kävlinge",
+  "slug": "kavlinge",
+  "aliases": [],
+  "region": "Skåne",
+  "old_forms": [
+   {
+    "form": "Kyflinge",
+    "year": "1300"
+   },
+   {
+    "form": "Kiøfflinge",
+    "year": "1541"
+   },
+   {
+    "form": "Kiøfflingh",
+    "year": "1624"
+   },
+   {
+    "form": "Kjeflinge",
+    "year": "1684"
+   },
+   {
+    "form": "Kæfflinge",
+    "year": "1367"
+   },
+   {
+    "form": "Käfflinge",
+    "year": "1367"
+   },
+   {
+    "form": "Kieflinge",
+    "year": "1586"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Dag",
+    "date": "2020-10-27",
+    "text": "KÄVLINGE,Skåne (Kyflinge 1300,Kiøfflinge 1541,Kiøfflingh 1624,Kjeflinge 1684), i Västmanland (Kæfflinge 1367,Käfflinge 1367,Kieflinge 1586), finns 2 till i länet, är ett appelativ (artnamn) = 'kävling' = 'kortare cylindriskt trädstyck(även större gren eller smalare stam,liten stock, kavle), (SAOB) ,slana, och avse kollektivt 'kavelbro' över sankmark,utlagt timmer,spång.Ordet har uppstått via i-omljud av 'kavle'. (SOL har 'kuv', hövolm, kulle'. Man kan inte bortse från att ljudliknande ortnamn kan ha olika ursprung.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kista",
+  "slug": "kista",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KISTA , `kya´=inhägnad hage ,´sta´= plats,ställe.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kivik",
+  "slug": "kivik",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "B.Bergkvist",
+    "date": "2013-08-14",
+    "text": "KIVIK har föreslagits ha ett vattendragsnamn i förleden ' rinna långsamt med små virvlar' eller om skrivningen KYVIG (1621) kan tas som bas för tolkning ha förleden 'kya' tolkas som 'viken med fårbetet'. Båda tolkningarna får anses som osäkra.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kjula",
+  "slug": "kjula",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KJULA,´köl=ås-rygg´. Jämför KÖLEN mellan Norge och Sverige",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Knisa",
+  "slug": "knisa",
+  "aliases": [],
+  "region": "by, Öland",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "Björn Albers",
+    "date": null,
+    "text": "KNISA by, Öland innehåller ordet 'knis, knös' som är ett dialektord som betyder 'upphöjd mark, liten kulle/höjd, backe, sluttning'.(Mossen ligger i en sänka och hålls fuktig av nedrinnande vatten.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Knivsta",
+  "slug": "knivsta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KNIVSTA är ´Kniffs boställe´, (soldattorp).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Knopparp",
+  "slug": "knopparp",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "KNABBERUPPE",
+    "year": "1532"
+   },
+   {
+    "form": "KNOPPERUP",
+    "year": "1624"
+   },
+   {
+    "form": "KNOPPARP",
+    "year": "1651"
+   },
+   {
+    "form": "Fråga från LISBETH",
+    "year": "1601"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "NILS-OLOV FREIJ",
+    "date": null,
+    "text": "KNOPPARP (KNABBERUPPE 1532, KNOPPERUP 1624,KNOPPARP 1651) är ursprungligen en dansk bosättning när Skåne, Halland tillhörde Danmark. Förleden är snarast ett mansbinamn 'knabbe' =liten (satt) gosse (jfr tyskans 'knabe') på nusvenska 'Lillis' el.dyl. En Mogens KNOP står som ägare 1651. Slutleden -erup avslöjar det danska inflytandet.(Alternativet 'knopp'= 'upphöjning i mark,platå' kan inte helt förkastas.) Fråga från LISBETH 160121 >>>>>>>>>>>>>>>>!!!!!!!!!!!!!!!!!!!!!!!!!!!!^^^^^^^^^^^^^^^^^^^^^^^^<<<<<<<<<<<<<<<<< HÄSTASKALLE har som förled HÄSTA,'plats för (med) (stor-)hässja'. Namnet har övertagits av gården; HÄSTA GÅRD finns i bl.a.Sollentuna.. Slutledet avser en (kal?) bergsknalle. I Järfälla finns en motsvarighet HÄSTA KLACK. STENOLEN innehåller i slutledet ett fornsvenkt 'urd,ord' som betyder 'stenig mark,obrukbar jord'.Dialektalt har sammansättningen -rd- uttalats som -l- (jämför jol=jord, gål=gård,nol=nord, hin håle=hin hårde). I Sveg finns OLEN,stenig skogsmark. Senare har den ursprungliga betydelsen försvunnit och förleden STEN har införts som ytterligare precisering. Fråga från Nils-Olov Freij 160113 !!!!!!!!!!!!!!!???????????::::::::::::::::::::::::::::::::::::::????????????????????????????????????????????????+++++ HANASLÄTT har som förled 'hane'=orr/tjädertupp och syftar på ett HANASKOG ,där skogsfågel snarades. (HANA är dativ av HANE.) Namnet är en förkortning av HANA-SKOGS-SLÄTT. Namnet betyder alltså 'slätten vid skogen med vildfågel'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Könnestorp",
+  "slug": "konnestorp",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2017-04-24",
+    "text": "KÖNNESTORP (Bohuslän), 'torpet vid (nära) KYNNE älv'. Namnet är ett äldre 'Kyrna' ='kornälv', med syftning på att den rinner från Kornsjön. Jag gissar att det är sädesslaget som avses. HJÄLPESTEN har med kultiska ceremonier i folktron att göra; att framkalla regn,få bra skörd genom att gå runt stenen motsols/medsols några varv eller dylikt, ev. även mera allvarliga ritualer kan ha ägt rum.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Koppom",
+  "slug": "koppom",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KOPPOM, ´koppa, bula, bergknalle´+´hem (gård)´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kosta",
+  "slug": "kosta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KOSTA efter grundarna av glasbruket Anders KOskull och Georg STAel von Holstein.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Köttkulla",
+  "slug": "kottkulla",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "KIÖTKÅLLA",
+    "year": "1540"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Gustav Molin",
+    "date": "2019-09-30",
+    "text": "KÖTTKULLA har som förled troligen ett finskt inlån genom invandringen österifrån på 1500-1600talet,då s.k. skogsfinnar lockades med skattefri mark under ett antal år, och är ett KYTTA (fi.'bränna,glöda') med betydelsen 'svedjeland,inhägnad'. Ny mark till åker,bete och boplats erhölls genom att med kontrollerade bränder avröja skogsmark.Sluleden 'kulle,höjdplatå'. (Ett KÖTTSJÖ finns med samma etymologi ('betesmark vid sjön'). Namnet sägs i folkmun bero på att 18 älgar har drunknat i sjön,en folketymolgi.Finsk bosättning finns noterad 1654. )",
+    "sources": []
+   },
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Kicki TÄNNERUS CARLE`",
+    "date": "2016-11-29",
+    "text": "KÖTTKULLA (KIÖTKÅLLA 1540) har möjligen förleden KYTT(A) med betydelsen 'svedja, bränna svedjeland' (SAOB) och ortnamnet betyda ung. 'avbränd höjdplatå, sluttning' för att göra åkermark eller bete. ( KYTTLAND finns med betydelsen 'avsvedd mark'.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kräkånger",
+  "slug": "krakanger",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Ordet är alltså",
+    "year": "1000"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Sven-Olof Grönlund",
+    "date": "2013-05-29",
+    "text": "KRÄKÅNGER (nu Lövsele) är ett vikingtida ortnamn och innehåller 'anger' med betydelsen 'smal,trång vik'. Förleden är ett fornnordiskt ord 'krik(e)',som betyder 'böj,krök,bukt'. Nordiska vikingar ockuperade delar av England 900-1066 och tog med sig sättet att namna omgivningarna. Så finns bl.a. 'creek' som betyder 'böjd vattenväg,krökt vik' med samma ursprung som ovan. Ordet är alltså 1000 år gammalt! (Med tiden har språket förändrats och den ursprungliga betydelsen av ord fallit i glömska och namnet associerats med nya ljudliknande ord, som t.ex. KRÄK, som ursprungligen betydde 'insekt,litet kryp,groda' och senare glidit över till 'kor,kreatur'.)",
+    "sources": []
+   },
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KRÄKÅNGER är´krök-vik´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kramfors",
+  "slug": "kramfors",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KRAMFORS, efter sågverksägaren K. Kramm.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kungälv",
+  "slug": "kungalv",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Konungahellu",
+    "year": "1280"
+   },
+   {
+    "form": "Kwngeld",
+    "year": "1498"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Bertil H",
+    "date": "2021-06-08",
+    "text": "KUNGÄLV (Konungahellu 1280,i Konghelle,1498,i Kwngeld 1498). Jag föreslår att slutleden är ett 'helda' (fsv. 'haldan' =hålla på bete,(SAOB)) med betydelsen '(inhägnad) (betes)mark,äng',medan förleden indikerar att ägan är kronojord,av Kungl.Majt ägd mark. Namnet skall jämställas med andra 'kungliga' ägor, KUNGSÄNGEN, KUNGSGÅRDEN, KUNGSLADUGÄRDE m.fl. SOL:'landningsplats (berghäll) för kungligt möte.*",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kungsängen",
+  "slug": "kungsangen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KUNGSÄNGEN är ´Kungl.Majts äga`.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kungsåra",
+  "slug": "kungsara",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "HAARA",
+    "year": "1350"
+   },
+   {
+    "form": "KONUNGXHARA",
+    "year": "1371"
+   },
+   {
+    "form": "benempd Konungshåre",
+    "year": "1540"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Theodor Jansson",
+    "date": "2016-01-05",
+    "text": "KUNGSÅRA (HAARA 1350,KONUNGXHARA 1371, 'enn konungsby..benempd Konungshåre' 1540) innehåller fornsvenskans 'har'= stenig mark. Förleden tyx antyda en kronoäga med plats för en kungsgård, där överhögheten kunde inkvarteras vid visitationer och besök i området. Folketymologiskt har namnet tolkats som en plats där en konung tappat en åra!!",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kvibille",
+  "slug": "kvibille",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Gunnar H",
+    "date": null,
+    "text": "KVIBILLE (QIUTHBILLÆ ,1300-talet) är ett 'kviabol' där förleden 'kvi' betyder 'djurfålla, inhägnad,inom vilken djuren (får) hölls samlad för mjölkning,klippning,och var ett skydd nattetid för strykande rovdjur (varg),Efterleden 'bol' betder 'plats, boställe.",
+    "sources": []
+   },
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KVIBILLE.´fårfållan´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Kvinnaböske",
+  "slug": "kvinnaboske",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "KVINNABÖSKE är ´kvig-buske´, naturhage för kvigor.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lagan",
+  "slug": "lagan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'lag=vatten,vätska' jämför LAGO DI MAGGIORE= stor- sjön.Även LAKE och LOCH.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Laholm",
+  "slug": "laholm",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LAHOLM, ´lag-holm´, holme i vattnet (ån).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Laxarby",
+  "slug": "laxarby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "LAXABYGDA",
+    "year": "1457"
+   },
+   {
+    "form": "LAXABY",
+    "year": "1531"
+   },
+   {
+    "form": "LAXERBY",
+    "year": "1541"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Elin Lyager",
+    "date": "2020-05-21",
+    "text": "LAXARBY (LAXABYGDA 1457,LAXABY 1531,LAXERBY 1541) har förleden 'lake' (fisken) och efterled fornsvenskt 'sæ(r)'=sjö och avser Laxsjön.Källa:Ortn.i Värmland vol.19.",
+    "sources": [
+     "Ortn.i Värmland vol.19."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Leksand",
+  "slug": "leksand",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "LEEKSAN",
+    "year": "1329"
+   },
+   {
+    "form": "LIXAND",
+    "year": "1553"
+   },
+   {
+    "form": "Fråga från Gunnar",
+    "year": "1511"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Erik Jakobsson",
+    "date": null,
+    "text": "LEKSAND (LEEKSAN 1329, LEXAND,LIXAND 1553) har tolkats som plats för 'kultlek',' fågellek','fisklek' eller som plats för ungdomens lekar(dans). Mer troligt är att LEK är ett forngermanskt/fornnordiskt ord (isl.LEKR) med betydelsen 'rinna,läcka' och i utvidgad betydelse 'vattendrag' och avse ett ånamn.Ortnamnet betyder ung. 'sandbanken/-stranden vid ån (Dalälven)'. Liknande är LEKVAD 'vadstället över ån (Viskan)', LIKENÄS ' näset vid ån (LIKAN)'. (Utanför Sverige finns bl.a.LECK (Ty.,Engl.),LEEK (Engl.), LAEKEN (Belg.) som ånamn.) Fråga från Gunnar 151127 _______________::::::::::::::::::::::::,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; TOLKNING AV NÅGRA SÖRMLÄNDSKA SJÖNAMN BÅVEN innehåller ett dialektord 'bagr' med betydelsen ' besvärlig,hindersam', och kan syfta på hårda vindar, farliga isar eller kanske 'otillgänglig plats, svår att nå' på grund av naturhinder. DUNKERN har ett fornsvenskt ord som grund med betydelsen 'mörk,svart' och syftar troligast på sjöns läge i en omgivande skuggande skog, alternativt med dyigt kärrvatten. HENAREN betyder 'sjön på (vid) heden' och har ändelsen -aren vanligt i sjönamn. NEDINGEN betyder 'den lägre belägna sjön' eller 'den nedre sjön (av två)'. UREN kan knappast kopplas till 'urar (uroxar)' utan bör ses som ett ord 'ur' med betydelsen 'rasbrant,nedfallande stenblock,strandsten'. YNGAREN har i förleden 'ang,eng' som betyder 'trång,smal' och kan syfta på en trång passage,trångt sund mellan olika delar av sjön. YNGERN har samma ord och betyder 'den långsmala sjön'. Frågan om ortnamnens åldrar är svår att besvara eftersom de troligen är äldre än de första uppteckningarna på 12-13hundra talen.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lelången",
+  "slug": "lelangen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'väg längs LÅNGSJÖN', ev.vinterväg över sjön.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lidan",
+  "slug": "lidan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'sluttning'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Likan",
+  "slug": "likan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'vattnet,ån'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Likenäs",
+  "slug": "likenas",
+  "aliases": [],
+  "region": "Dalby kommun",
+  "old_forms": [
+   {
+    "form": "LYKENES",
+    "year": "1505"
+   },
+   {
+    "form": "LIKENES",
+    "year": "1533"
+   },
+   {
+    "form": "LICKNES",
+    "year": "1535"
+   },
+   {
+    "form": "LYCKENES",
+    "year": "1546"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Gunilla Boquist",
+    "date": "2019-06-29",
+    "text": "LIKENÄS,Dalby kn (LYKENES 1505,LIKENES 1533,LICKNES 1535,LYCKENES 1546),'näset vid LIKAN',har som förled ånamnet LIKAN,som kan betyda antingen 'lik'=rep,tåg,och syfta på något långsmalt,slingrande ,eller 'lycka'=ögla,utbuktning och syfta på åns sväng,böj,krökning.Avgörande för en tolkning är om långt eller kort i-ljud är det ursprungliga uttalet.Det första alternativet bör nog föredras.Ändelsen -an är en s.k. ellips,underförstådd slutled (t.ex.-ån) vanlig i många ånamn,VISKAN,NISSAN,LAGAN m.fl. Tolkning:Den smala (slingrande) ån",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lindome",
+  "slug": "lindome",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LINDOME, ´ljung´+ ´hem=gård´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Linköping",
+  "slug": "linkoping",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LINKÖPING ´handelsplatsen på (vid) ljungheden´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Liseberg",
+  "slug": "liseberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LISEBERG efter Elisabeth Lamberg, ägarens fru. Stället inköptes av staden till utställningen 1923.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ljungan",
+  "slug": "ljungan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' larma,låta', om forsar",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ljusnan",
+  "slug": "ljusnan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'den ljusa ,glänsande'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lögdeå",
+  "slug": "logdea",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LÖGDEÅ, ´lögd´= badställe (för hästar?).",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' (bad)vatten' jfr LAG",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Loka",
+  "slug": "loka",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LOKA, 'vattenpöl,liten sjö,tjärn,brunn'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lökebo",
+  "slug": "lokebo",
+  "aliases": [],
+  "region": "Vårdnäs socken, Östergötland",
+  "old_forms": [
+   {
+    "form": "inköptes",
+    "year": "1639"
+   },
+   {
+    "form": "Grubb adlades",
+    "year": "1629"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Veine Edman",
+    "date": "2018-09-20",
+    "text": "LÖKEBO,Vårdnäs sn,Ög. '..inköptes 1639 av Lars Grubb från Kronan',s.k. 'frälseköp'. Grubb adlades 1629 av GII Adolf,endast adeln fick göra dessa köp, Kronans intäkter gick till det pågående 30-åriga kriget. (Gården kan ha varit i Kronans ägo sedan Gusaf Vasas tid,då jordegendomar indrogs till Kronan.Vem de ursprunglige ägaren var, eller när gården byggdes, har jag inte funnit.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lomma",
+  "slug": "lomma",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'ljum,isfri' ?",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lövsta",
+  "slug": "lovsta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LÖVSTA eg. ´lösta´= glänta, öppen plats.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ludvika",
+  "slug": "ludvika",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LUDVIKA, ´vass-viken´, ev.kaveldun.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' vassviken'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lurö",
+  "slug": "luro",
+  "aliases": [],
+  "region": "i Vänern",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "LURÖ, i Vänern, 'på LWDDRA', 'at LWDRHA',1500, 'LUDRÖ', 'i LUURÖ',1653, har ordet 'luder'=åtel,as,kadaver som förled och ortnamnet betyder 'plats där förgiftat(arsenik) djurkadaver har lagts ut för att ta död på varg'.(SAOB 'luddra på varg'.) Förekomst av varg i området ses även i VARGÖN i närheten.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Lysan",
+  "slug": "lysan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'ljus, glänsa'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Magelungen",
+  "slug": "magelungen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "införda i Sverige",
+    "year": "ca 1100"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Birgitta Björklund",
+    "date": "2019-08-05",
+    "text": "MAGELUNGEN (Srml),'stor och vidsträckt sjö',är ett gammalt sjönamn (namnat före vikingatiden långt innan ngn skriftlig uppteckning gjorts med latinska bokstäver,införda i Sverige ca 1100,tidigare fanns runskriften som mig veterligt inte haft namnet inristat i ngn sten). Namnet har tolkats som MAG-LUNGEN med förleden 'mage' och slutled 'lugn'' (Hellqvist,De sv.sjönamnen).Sjöar som liknats vid 'mage' brukar dock vara mindre och runda.J.P.Strid (Ortn.i Huddinge,1981) föreslår med tvekan 'mager' som beskrivning av en inre smal vik. Att en sådan gett namn åt en 1 mil lång sjö verkar inte troligt. Jag föreslår att namnet är ett 'magle+ung' första ledet är en sidoform av 'mikil'=stor,vidsträckt,(se nedan) och suffixet 'ung' betyder ' egenskapen att vara (stor), stor-aktig el.dylikt). Vokalmötet har genom omkastning av bokstäver (metates) bildat 'magel' och alltså 'magelung'. Genom ellips (underförstådd slutled, sjö,vik m.m.) har namnet blivit 'Magelungen' och bör tolkas som STORSJÖN,som stämmer rent sakligt. I Skåne finns ett MAGLEHEM med samma förled,'magla'=stor (H.Ståhl:Ortnamn och ortnamnsforskning)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mälaren",
+  "slug": "malaren",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'mal=grus,sand(strand?)'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Malexander",
+  "slug": "malexander",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MALEXANDER,malig-s-sanda´, dvs ´grussjön med sand- strand´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Malmö",
+  "slug": "malmo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MALMÖ är ´malm-hög´, dvs ´sandkulle, grusås´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Malung",
+  "slug": "malung",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MALUNG, ´sand -(grus-)marken´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mångsbodarna",
+  "slug": "mangsbodarna",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MÅNGSBODARNA ägdes av en MAGNUS eller MÅNS.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Månstad",
+  "slug": "manstad",
+  "aliases": [],
+  "region": "Kinds härad, Västergötland",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "Ken Fisk",
+    "date": null,
+    "text": "MÅNSTAD, Kinds hd, Vg, innehåller namnet Magne eller Magnus och 'sta(d)' = boställe, plats.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mårdaklev",
+  "slug": "mardaklev",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MÅRDAKLEV, ´(bergs-)klyftan i skogen´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mariestad",
+  "slug": "mariestad",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MARIESTAD efter Karl IXs hustru Maria av Pfalz.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Marstrand",
+  "slug": "marstrand",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MARSTRAND, eg.´mal-´, ´sand-,grusstrand´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mässlingen",
+  "slug": "masslingen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MÄSSLINGEN .Mellan LJUSNAN och LJUNGAN ligger MITTÅN (dvs i mitten). Sjön som ån mynnar i har hetat MITTLINGEN, där explosiven -tt har försvagats till -ss, så sjön har kallats MISSLINGEN som i sin tur har ljudförändrats till MÄSSLINGEN. Namnet har övertagits av bosättningen, så sjön har namnats till MÄSSLINGSJÖN, som egentligen är´tårta på tårta´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mem",
+  "slug": "mem",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MEM har förled 'mjö,mö,me' ur 'mior'=smal,och slutled 'hem'.Bebyggelsen ligger på en smal äga.(Jfr MJÖBÄCK.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mickelvattnet",
+  "slug": "mickelvattnet",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'mykil'=stor",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mien",
+  "slug": "mien",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'mien'=stor",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mjäryd",
+  "slug": "mjaryd",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Mælaridh",
+    "year": "1370"
+   },
+   {
+    "form": "Melerydh",
+    "year": "1394"
+   },
+   {
+    "form": "Melleryth",
+    "year": "1402"
+   },
+   {
+    "form": "Mællæryth",
+    "year": "1402"
+   },
+   {
+    "form": "Miärit",
+    "year": "1618"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Hans Wångberg",
+    "date": "2019-10-22",
+    "text": "MJÄRYD (Mælaridh 1370,Melerydh 1394,Melleryth 1402,Mællæryth 1402,Miärit 1618) har som förled ett fornsvenskt ord 'mædhal,mædhil' med betydelsen 'i mitten belägen,den mellersta' och slutleden 'ryd'=röjning för betesmark,åker eller bostad'.j-inskottet kan ev.bero på att upptecknaren har kopplat namnet till 'mjäla',en jordtyp med lös och torr sandjord. (Ortnamnen Mjällby och Mellby har oxå samma förled som frågan gäller.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mjörn",
+  "slug": "mjorn",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MJÖRN, ´mior´=smal",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'mior'=smal",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Möckeln",
+  "slug": "mockeln",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'mykil'=stor",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mockfjärd",
+  "slug": "mockfjard",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MOCKFJÄRD har förled´mykil´=stor.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Molkom",
+  "slug": "molkom",
+  "aliases": [],
+  "region": "Värmland",
+  "old_forms": [
+   {
+    "form": "MOLKE",
+    "year": "1546"
+   },
+   {
+    "form": "MÅLLCKOM",
+    "year": "1568"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2021-08-19",
+    "text": "MOLKOM,Vrml,(MOLKE 1546,MÅLLCKOM 1568) har som förled ett ånamn *Molka med betydelsen ' vassla,(grumligt)vatten,mjölkfärgad (SAOB)', kanske kärrbrunt eller lergrått,ev.vit botten.Ån har namngett sjön,'sjön där ån mynnar (i eller ut från). Efterleden tyx vara -hem,och ortnamnet betyda 'bebyggelse (gård) vid ån'. SOL har 'mull'. (Jfr tyskt MOlKE=vassla,vatten.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mora",
+  "slug": "mora",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MORA betyder 'ljunghed med glest bestånd av barrträd'. Man kan jämföra med DARTMOOR, LAMMERMOOR i England.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mosebacke",
+  "slug": "mosebacke",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "död",
+    "year": "1689"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MOSEBACKE efter mjölnaren Moses Israelsson, död 1689.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Motala",
+  "slug": "motala",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MOTALA,'asahelgedomen vid vägmötet'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Myckling",
+  "slug": "myckling",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MYCKLING är ´mykil-enge´=storänget.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mysklan",
+  "slug": "mysklan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'(svart)muskig,mörklagd'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Mysterna",
+  "slug": "mysterna",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "MYSTERNA, fornnordiskt 'myst'=mosse, våtmark(erna).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nacka",
+  "slug": "nacka",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "NACKA är ´berget, knallen´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nain",
+  "slug": "nain",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Fråga från EMELIE",
+    "year": "1912"
+   },
+   {
+    "form": "Mældrungæ",
+    "year": "1291"
+   },
+   {
+    "form": "Miäldrungi",
+    "year": "1322"
+   },
+   {
+    "form": "Mielrunga",
+    "year": "1540"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Hans Wångberg",
+    "date": "2019-10-31",
+    "text": "NAIN är troligen en dialektal kortform för sjönamnet NAREN (NOREN,NÄREN,NAJEN) och har förleden fornnordiskt 'narpr'=smal,trång.Uttalet NÄEN finns upptecknat,uttalet NAEN är tänkbar varur en ljudmässig glidning e-i är möjlig (förstärkt ev. pga biblisk koppling).Slutleden -en är en s.k. ellips,underförstådd ändelse ,tex -sjön.Genom 'språklättja' har r-ljudet ( tungrots-r) undertryckts,kräver viss ansträngning att uttala.NAJEN kan vara ett försök till korrektiv.Mitt förslag är att ortnamnet kan tolkas som 'bosättningen vid sjön NAREN', eller friare 'sjötorpet'. Fråga från EMELIE 191208 ++++++++++++++++++++🙂44444444444444444🙂#################🙂¤¤¤¤¤¤¤¤¤¤¤¤¤¤🙂 MJÄLDRUNGA (Mældrungæ 1291,Miäldrungi 1322,Mielrunga 1540) har som förled ett fornsvenskt dialektord 'mielder,mälder' som betyder 'finmalen sandjord,mojord,mjäle',obrukbar odlingsjord.Efterleden 'ung' är ett s.k.suffix med skiftande betydelse:kan ange art av plats,inbyggarbeteckning,men här troligen platsens beskaffenhet.En fri tolkning kan vara ungefär Sandmon.( Jfr MAGELUNGEN nedan)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Närven",
+  "slug": "narven",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' narpr'=smal",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nättraby",
+  "slug": "nattraby",
+  "aliases": [],
+  "region": "Blekinge",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Mikael Larsson",
+    "date": "2013-05-18",
+    "text": "NÄTTRABY, Blekinge har som förled ett gammalt germanskt ord naetr' som betyder ' våt,fuktig,vattendrag,å'.(I ån kan 'nate=vattenväxt' flyta.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nianfors",
+  "slug": "nianfors",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Olle Sandkvist",
+    "date": "2018-03-07",
+    "text": "NIANFORS har namn efter sjöarna Stornian och Lillnian.Dialektalt är namnet Niarna. Sannolikt syftar sjöarnas namn på ordet i fornsvenskan 'niðan' =nusvenskt 'nedan,-för' dvs 'lägre beläget i förhållande till den namngivande platsen,höjd eller kulle'. Det svaga ð-ljudet har försvunnit och 'nian' etablerats. Kollektivt har sjöarna kallats 'Niarna', bestämd form pluralis. Det finns forsar i i Nianån som sammanbinder sjöarna och namngett platsen.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nibble",
+  "slug": "nibble",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "NIBBLE, ´ny-böle´, nybygget, ny-gården.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nimmen",
+  "slug": "nimmen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "NIMMEN ,se ÅNIMMEN.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Niome",
+  "slug": "niome",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "NIOME, ´ny-hem´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nissan",
+  "slug": "nissan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "NISSAN, ´glänsa, den ljusa´.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' niz'=glänsande",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Njutånger",
+  "slug": "njutanger",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "NJUTÅNGER, ´fiskrik vik´.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "' fångst,fiskrik+ånger=vik",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nols",
+  "slug": "nols",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Ylva Berg-Bohman",
+    "date": "2016-02-04",
+    "text": "NOLS öken; är svårbestämt utan skriftliga belägg. Efter jämförande studier föreslår jag att ortnamnets förled NOL betyder 'smalt sund,förträngning av vattendrag', (finns ett flertal i Mellan-Sverige,bl.a. i VG). Alternativet NORD är mindre troligt.Det efterföljande 'öken' kan ha flera betydelser i ortnamn ,'obygd, ödeskog,obrukbar mark' o.dyl., men från fornnordiskans 'auk'=öka, även 'utökad odling,ny åkerteg,plogland'. Utan skriftliga belägg för rubricerade ort satsar jag på den senare betydelsen, dvs totalt 'nyodlingen vid sundet'. Vilken plats som avses är för mig okänt. (Med reservation.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nome",
+  "slug": "nome",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "från Carina Frööjd",
+    "year": "1702"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "J.Daxell",
+    "date": "2017-02-21",
+    "text": "NOME finns i Alaska och blev ett guldgrävarsamhälle i slutet av artonhundratalet. Dess namngivning har följande historia. När kartan över området skulle ritas upptäcktes att platsen (udden) inte hade getts ngt namn, så den angavs som C.(?name) men ? försvann (eller togs bort av misstag). I underlaget stod alltså CAPE NAME, som fellästes som CAPE NOME, vilket inritades på kartan.(Källa:G.R.Stewart, Names on the land.) År 1898 fann två svenskar,Lindblom och Bryntesson samt norrmannen Lindeberg stora mängder guld och blev stormrika (20 M dollar). Fyndet orsakade en stor guldrush. Ett NOME i Norge, efter en sammanslagning av två kommuner 1964, kan ses som ett uppkallelsenamn efter den amerikanska förebilden, kanske till minne av den guldgrävande norrmannen och hans fynd (se ovan.) (Ngt NOME i Sverige känner jag inte till). Fråga från Carina Frööjd 170222 +++++++++++++++++🙂+++++++++++++++++++++🙂 +++++++++++++++++++++++🙂++++++ YAN, YASJÖN, finns ett flertal i sö Götaland och har som förled ett dialektalt 'ya' ('öa','öja') = ön, det ligger en ö i sjön. Andra ortnamn med 'ya' kan kanske syfta på ngt på ön, t.ex. YAMOSSEN. Namnet YAKALVEN anger att ön finns i den mindre av två sammanhängande sjödelar. YAÅS kan snarare vara YA(SJÖ)ÅS, 'åsen vid ö-sjön'.",
+    "sources": [
+     "G.R.Stewart, Names on the land."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Nöre",
+  "slug": "nore",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "skrivs Nörene",
+    "year": "1415"
+   },
+   {
+    "form": "Nörrene",
+    "year": "1667"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "O.Nyman",
+    "date": "2015-07-23",
+    "text": "NÖRE (VG) skrivs Nörene 1415, Nörrene 1667 och kan härledas ur NOR-VIN(I) och är ett s.k. -vin namn (se huvudtexten). NOR betyder 'sund',VIN är ett forngermansk ord med betydelsen 'äng,åker,hage'.(Namnet har genom i-omljud (o blir ö om efterkommande del innehåller ett i) fått sin nuvarande form.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Norråva",
+  "slug": "norrava",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "Ameli Hjelm",
+    "date": null,
+    "text": "NORRÅVA, Värmdö: ÅVA=' åkerstycke som kan plöjas på en dag'. Ett ungefärligt ytmått på en åker. ( Norr borde motsvaras av ett Söder eller Sör?)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Norrskedika",
+  "slug": "norrskedika",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "SKEDEKA",
+    "year": "1490"
+   },
+   {
+    "form": "SKEDICKA",
+    "year": "1586"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "MARTIN",
+    "date": "2016-04-26",
+    "text": "NORRSKEDIKA (SKEDEKA 1490, SKEDICKA 1586) har som mellanled 'sked'= 'rågång, gräns' och som slutled 'eke'= ekskog'. 'NORR-' avser 'norr om (gränsskogen)'. (Förslaget att ortnamnet är ett finskt-ugriskt ord 'skedika' ='sandmo' får anses vara slumpartat.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nösslinge",
+  "slug": "nosslinge",
+  "aliases": [],
+  "region": "Halland",
+  "old_forms": [
+   {
+    "form": "Nyslinge",
+    "year": "1334"
+   },
+   {
+    "form": "Nyslynghæ",
+    "year": "1455"
+   },
+   {
+    "form": "Nöslinge",
+    "year": "1612"
+   },
+   {
+    "form": "Slynge",
+    "year": "1457"
+   },
+   {
+    "form": "Slinge",
+    "year": "1589"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Karin",
+    "date": "2020-07-12",
+    "text": "NÖSSLINGE, Halland,(Nyslinge 1334,Nyslynghæ 1455,Nöslinge 1612) har förleden 'ny'.Efterleden är 'slinge,slynghæ' som är samma ord som i SLÖINGE (Slynge 1457,1569,Slinge 1589) med betydelsen 'slåtteränge',dvs 'änge som slås för extrafoder,naturänge'.Etymologiskt kan namnet härledas ur ett 'slog-enge',där g-konsonanten har undertryckts och 'slo-enge uppstått. Vokalkollisionen 'oe' har blivir 'ø',och även dialektalt 'i' eller 'y'.Betydelsen är 'det nya änget'. Ett flertal Slingen,Slyngen,Slängen,Slogen finns i landet.I jordbrukssamhället var dessa naturliga namngivare. (Jämför SOL,('vinterväg (varpå timmer släpas'.),om Slöinge.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nöttö",
+  "slug": "notto",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "skrevs",
+    "year": "1492"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "NÖTTÖ (svar på fråga), skrevs 1492 'nwtthä ' (w=vv=uu,",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Nyckelvattnet",
+  "slug": "nyckelvattnet",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "NYCKELVATTNET, ´mykil´=stor",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ockelbo",
+  "slug": "ockelbo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "OCKELBO ung. ´bygden vid Ukle (gammalt namn på Bysjön)´,",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Odensicke",
+  "slug": "odensicke",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Olle",
+    "date": "2017-06-15",
+    "text": "ODENSICKE (Sörmland) är ett s.k. teofort ortnamn, det innehåller namnet på en asagud och varit kultplats för riter. Efterleden är -åker. BRÖSICKE ( nära ovanstående) har 'uppbruten mark, nyodling' som förled. Efterleden är åker.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ödmården",
+  "slug": "odmarden",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÖDMÅRDEN, 'ut-skog',skog utanför bys marker,i fjärran.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Öjebyn",
+  "slug": "ojebyn",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÖJEBYN,´ö-byn´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ölmbrotorp",
+  "slug": "olmbrotorp",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Ölmetorp",
+    "year": "1610"
+   },
+   {
+    "form": "Ölmbrotorp",
+    "year": "1630"
+   },
+   {
+    "form": "Ölmbro",
+    "year": "1680"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Ulf Köhlmark",
+    "date": null,
+    "text": "ÖLMBROTORP (Ölmetorp 1610-15,Ölmbrotorp 1630-1880,Ölmbro 1680) har som förled ett ånamn Ölman av 'ulma,olma,ylma', med betydelsen 'sorla, mumla,brusa,välla'.Torpet låg vid bron över ån.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ombenning",
+  "slug": "ombenning",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "OMBENNING, ´ Amunds hytta(byggning)´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Onsala",
+  "slug": "onsala",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ONSALA,´Odens tempelplats´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Oran",
+  "slug": "oran",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Simo",
+    "date": "2018-10-20",
+    "text": "ORAN ,Vrml;Finns ett flertal bl.a. i Skåne och Vg.I namnet ingår ett fornnordiskt 'ord',dialektalt 'ora' med betydelsen 'stenig (betes)mark, stenig skogsbacke'. Liknande är ortnamnet ORUP (Orderup,1500talet) i Skåne, ung. 'Sten-torp', torpet har namnats efter platsen. (Har inga uppgifter om ägarförhållandena om det aktuella torpet)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Örebro",
+  "slug": "orebro",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÖREBRO ,´bro över grusån´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Örn",
+  "slug": "orn",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Erik Lindell",
+    "date": null,
+    "text": "ÖRN , Sotenäs,är bestämd form ÖREN av ÖR='sand, grovt grus' och syfta på strand,fält, havsbotten,sandbank,grynna: vokalen e har rationaliserats bort i uttalet, en stavelse mindre. Utan lokalkännedom får tolkningen ses som ett förslag.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Orsa",
+  "slug": "orsa",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ORSA.´ora-osa´, betyder ´grusåns mynning´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Orust",
+  "slug": "orust",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Ordost",
+    "year": "1329"
+   },
+   {
+    "form": "ORDOUST",
+    "year": "1572"
+   },
+   {
+    "form": "landhöjningen på",
+    "year": "1000"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Olle Sandkvist",
+    "date": "2016-10-22",
+    "text": "ORUST (Ordost 1329, ORDOUST 1572) var danskt fram till freden i Roskilde 1658 ;därefter OUROUST. Namnet är gammalt (järnåldern ?) och svårtolkat. En tolkning är att förleden har ett ord som betyder 'strand' och efterleden 'fiskeplats' (SOL), ön var känd för stora sillfångster. En annan tolkning ser förleden 'urd, ord' ='stensamling, stenblock' och betydelsen vara 'stenig strand, stenigt grund, skär' och betyda 'fiskeskär'. Vid namngivningen var ön ett stenigt skär, landhöjningen på 1000 år är ca 5-10 m. Ett forngermanskt 'ord' med betydelsen 'spets, vinkel, hörn' kan eventuellt ingå och ortnamnet i så fall ha betydelsen ' fiskeplatsen vid (på) udden'. ( Om ett ljudlikt fn. 'ORRUSTA' = 'kamp, strid' (på runsten) kan vara ursprung har inte hittats i några (få) källor, men med tanke på öns strategiska läge mellan danska och svenska intressen vara en hypotes.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ösby",
+  "slug": "osby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ÖSBY är ´öst-by´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Oskarshamn",
+  "slug": "oskarshamn",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "OSKARSHAMN efter Oscar I.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Otterbäcken",
+  "slug": "otterbacken",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Bo Larsson",
+    "date": "2013-04-16",
+    "text": "OTTERBÄCKEN har någon gång varit hemvist för UTTER på jakt efter fisk. Bergets namn är en kortform av OTTER(BÄCKS)BERG, liksom OTTER(BÄCKS)SLÄTT och anger deras läge i närhet av bäcken.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Oxberg",
+  "slug": "oxberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "OXBERG innehåller snarast 'älg-oxe' eller 'hjort-oxe' och antyder att dessa jagats i området.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Oxie",
+  "slug": "oxie",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "OXIE förvanskat ´os-hög´, dvs ´gravhög vid mynningen´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Pålsboda",
+  "slug": "palsboda",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "PÅLSBODA, 'Povels bodar',ev.fiskebodar el.hölador.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Partille",
+  "slug": "partille",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Parthellae",
+    "year": "1362"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "PARTILLE,(Parthellae (1362),'part'=(an)del,'helde'=inhägnad.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Pinkaremåla",
+  "slug": "pinkaremala",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Olle N",
+    "date": "2020-08-06",
+    "text": "PINKAREMÅLA (Blekinge) har som förled yrkestiteln 'pinkare'=förtennare,kittelflickare, tillverkare av metallkärl.Efterleden är 'måla'=uppmätt,avstyckad tomtmark,äga.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Porkena Hult",
+  "slug": "porkena-hult",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Nils-Olov Freij",
+    "date": "2016-03-05",
+    "text": "PORKENA HULT (PORKNA-) har som förled ett gammalt dialektord PORKA ='sugga,so'. (Källa C.J.L. Almqvist:Svensk Språklära). Platsen har tidvis kallats SVINHULT. (Jfr även fr.' porc' och eng.'pork'.)",
+    "sources": [
+     "C.J.L. Almqvist:Svensk Språklära"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Prostökna",
+  "slug": "prostokna",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "PROSTÖKNA, ´utökad åkermark´, för prostens försörjning",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ramlösa",
+  "slug": "ramlosa",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "RAMLÖSA (uttalas ramm-) är´fukt-äng´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ransberg",
+  "slug": "ransberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Skrevs",
+    "year": "ca 1350"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Jonas Westberg",
+    "date": "2013-04-15",
+    "text": "RANSBERG (Skållerud) innehåller det fornnordiska ordet 'ravn' som betyder 'korp'. Skrevs ca 1350 RAFFNSBERG. Det finns fler orter med detta namn i främst Västsverige.Korpar var mytiska fåglar med anknytning till Oden och asatron.Namnet antyder förekomst av korpar vid namntillfället,kanske inte i nutiden. Numera är namnet ett s.k.appellativ,namnet på ett berg.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ratan",
+  "slug": "ratan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "RATAN ´rat= stenig mark, stenigt skär´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Risberg",
+  "slug": "risberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "RISBERG är ' berget med (mest) lövskog'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Rök",
+  "slug": "rok",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "RÖK är ´(run)sten´, jfr ´rauk´ på Gotland.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Rommehed",
+  "slug": "rommehed",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ROMMEHED ´rum=öppen plats (glänta)´+ hed",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ronneby",
+  "slug": "ronneby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "RONNEBY, ´byn(gården) vid Rotn(=rytande forsar)´",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Rörum",
+  "slug": "rorum",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Katrin P",
+    "date": "2019-08-15",
+    "text": "RÖRUM (Skåne) har förleden 'ryd'=röjning och slutleden 'rum'=öppen större plats,glänta, kanske åker,betesmark,hage.Ev. kan området ha röjts för att ge plats åt kyrka med begravningsplats, kanske större allmänning. Lokalhistorien kan kanske avgöra. Fråga från Klas Tufvesson 190827 ¤¤¤¤¤¤¤¤¤¤¤🙂##################🙂%%%%%%%%%%%%%%%%%🙂&&&&&&&&&&&&&&&&&&& TÅGARED (Halland),har som förled mansnamnet TOKE,genetiv TOKA-,en kortform av TORKEL , vikingatida TOR-KETTIL,med betydelsen 'Tor+hjälm'. I dialekten har k övergått till g, kanske danskinfluerat(?). Finns oxå TÅGABO, TÅGARP (TÅGA-TORP). Namnet betyder 'Tokes (betes)mark.(I 'Röde Orm' av F.G.Bengtsson finns en Toke)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Röstånga",
+  "slug": "rostanga",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "REFFSTANGH",
+    "year": "1472"
+   },
+   {
+    "form": "REFUESTANG",
+    "year": "1551"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "B. Alner",
+    "date": null,
+    "text": "RÖSTÅNGA (REFFSTANGH 1472, REFUESTANG 1551) innehåller ordet REV-STÅNG, som var en mätanordning för mätning av åker, äng eller annan äga för skattläggning. REV motsvarade ca 26 meter, STÅNG var 1/10 REV, dvs 10 fot. Ortnamnet betyder ungefär ' uppmätt mark (åker,teg) som skattlagts genom REVNING; ibland en bys hela skattpliktiga areal.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Rotebro",
+  "slug": "rotebro",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ROTEBRO är ´bro över den rytande ån´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Säby",
+  "slug": "saby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SÄBY är´sjö-byn´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Säffle",
+  "slug": "saffle",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SÄFFLE kan härledas som ´sä-fugl`, dvs sjöfågel(-viken).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sälen",
+  "slug": "salen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SÄLEN är ett gammalt dialektord, som betyder 'fäbodar',troligen för Malungsbor.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Salvarp",
+  "slug": "salvarp",
+  "aliases": [
+   "Salvedal"
+  ],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "SALFWODAHL",
+    "year": "ca 1400"
+   },
+   {
+    "form": "SALWATORP",
+    "year": "1478"
+   },
+   {
+    "form": "SALFFARP",
+    "year": "1578"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Yvonne Brandt",
+    "date": "2014-08-09",
+    "text": "SALVARP, SALVEDAL innehåller ånamnet SALVA (Salvå) med förleden 'salv=(gul)blek, ljus',( om sandbotten).Tidiga skrivningar SALFEDHE1320, SALFWODAHL ca 1400 'kallas denna lilla å.... finns en Miöll eller squaltekvarn...'. Anläggningen drevs av ån. SALVARP (SALWATORP 1478, SALFFARP 1578). Att torpet ägde kvarnen är troligt. SALVÅN finns som ortnamn i Dalarna och Ångermanland.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Säm",
+  "slug": "sam",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SÄM betyder ´sjö-hem´, dvs ´gården vid sjön´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sandlågan",
+  "slug": "sandlagan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Göran Lindgren",
+    "date": "2016-04-18",
+    "text": "SANDLÅGAN (Y-län) har som slutled en form av adjektivet 'låg' med betydelsen ngt lågt liggande, platt. Är en förkortning av t.e.x. 'låg-slätt, låg-mark'= mark med obetydlig höjd över havet. På Åland finns ett skär LÅGAN, som anges som 'platt'. Ortnamnet betyder ungefär ' den (större) lågt liggande sandstranden'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sankt Anna",
+  "slug": "sankt-anna",
+  "aliases": [],
+  "region": "Östergötland",
+  "old_forms": [
+   {
+    "form": "Sankte Anne kyrkio",
+    "year": "1542"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Kaj Högberg",
+    "date": "2022-06-08",
+    "text": "SANKT ANNA , ÖG, är ett katolskt helgonnamn (jungfru Marias moder) som namnat kyrkor (Sankte Anne kyrkio 1542),sjöfararnas skyddshelgon. Socknen namnades efter kyrkan med det världsliga styret över skatter,lagutövning,utskrivning av soldater till krig,granntvister m.m. Socknen omvandlades senare till kommun. Skärgården är uppkallad efter ortnamnet.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sävast",
+  "slug": "savast",
+  "aliases": [],
+  "region": "by i Norrbotten",
+  "old_forms": [
+   {
+    "form": "Sefastaby",
+    "year": "1486"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2022-08-08",
+    "text": "SÄVAST,by i Norrbotten,'Sefastaby 1486' ,har genetiv av mansnamnet SIGFAST och ändelsen by, snarast avseende gårdens alla byggnader,stia,stall,häbre,lada mm. Källa:Sv.Ortn.Lex.) (Namnet är 'sig-seger,-fast trogen, pålitlig.Liknande är -vard=vakt,-rid=skön,vacker,-hild=strid,kamp)",
+    "sources": [
+     "Sv.Ortn.Lex."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Seglora",
+  "slug": "seglora",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SEGLORA är `grusån där man torkar segel på stranden´ eller",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sickla",
+  "slug": "sickla",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Sigla",
+    "year": "1460"
+   },
+   {
+    "form": "Sycle",
+    "year": "1488"
+   },
+   {
+    "form": "Sikla",
+    "year": "1712"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2017-11-03",
+    "text": "SICKLA (Sigla 1460,Sycle 1488,Sikla 1712) är ett naturnamn med betydelsen 'kärr,sankt ställe,vattensjuk äng,pöl'.Förled 'sig,sik' syftar på fukt,blöta. Muntlig fråga från Stig A.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sidensjö",
+  "slug": "sidensjo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Sidunxsio",
+    "year": "1386"
+   },
+   {
+    "form": "Segensiö",
+    "year": "1544"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Wilma",
+    "date": "2018-09-04",
+    "text": "SIDENSJÖ (Sidunxsio 1386,Segensiö 1544,Sidensiö(ö) 1570) har förleden 'sid'=lågt liggande,sank mark, syftande på Bysjön vars stränder tidvis (vår) kunde översvämmas.(Sjöns namn kan ursprungligen ha varit *Sidhung ,-ung är en avledningsändelse vanlig i äldre sjönamn). Liknande ortnamn är Sisjön (Gbg) och Sidsjön (Sundsvall).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sifferbo",
+  "slug": "sifferbo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SIFFERBO ¨Sigfrids boställe,gård´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Skagerack",
+  "slug": "skagerack",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SKAGERACK,´rakt ut från Skagen(udden)´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Skarpnäck",
+  "slug": "skarpnack",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "SIGRID",
+    "date": "2016-01-24",
+    "text": "SKARPNÄCK är ett uppkallelsenamn efter borgen SCHARFENECK vid Rhen (finns fler). Ursprungligen namnet på ett säteri på byn SKARPAs mark från 1660-talet och ägdes av familjen de la Gardie. Borgen var troligen känd från den svenska arme'ns krigståg i Europa. ( SKARPA är etymologiskt 'stenig mark,obrukbar jord'). En Johan von Scharfeneck lät bygga borgen på 1200-talet. Det 'adliga' namnet överfördes på byn,som fick ett 'finare' namn. (Slutleden tyx snarast vara ECK(E)='hörn,spets', och den tyska betydelsen vara 'skarp krök, udde' på Rhen.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Skellefteå",
+  "slug": "skelleftea",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SKELLEFTEÅ, 'skellet' =forsen.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Skinnskatteberg",
+  "slug": "skinnskatteberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "SKYNZEKKEBERGE",
+    "year": "ca 1300"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "LAILA E",
+    "date": null,
+    "text": "SKINNSKATTEBERG ,'skinnsäcksberget', ett berg vid kyrkan har liknats vid en skinnsäck. Skrevs SKYNZEKKEBERGE ca 1300. Under århundradenas lopp har namnet förvanskats.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Skjöle",
+  "slug": "skjole",
+  "aliases": [
+   "Sköle"
+  ],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "SKIÖLN",
+    "year": "1363"
+   },
+   {
+    "form": "SKIÖLOM",
+    "year": "1363"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "LENNART",
+    "date": "2015-06-11",
+    "text": "SKJÖLE,SKÖLE (Medelpad), SKIÖLN 1363, SKIÖLOM 1363, innehåller ordet 'sköl'= spricka i berg,klyfta,ravin,stråk (strimma) av annat material (glimmer,kvarts, annan bergart,ev. vatten).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Skokloster",
+  "slug": "skokloster",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "j Scogh kloostir",
+    "year": "1423"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SKOKLOSTER,´klostret i SKOG´.Var först ett ställe för dominikanermunkar som före 1296 flyttat till Lund, varefter stället övertogs av nunnor av cistercienserorden.Tidiga skrivningar 'monasterio Skog' 1422,'j Scogh kloostir'1423. 'Skogsboar' kallades bosättarna i Skog.(Skrivningen Sko- är troligen danskt uttal av Skov-,klostret var en filial från danska Sorö kloster.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Skråckarberget",
+  "slug": "skrackarberget",
+  "aliases": [],
+  "region": "Finnskoga härad",
+  "old_forms": [
+   {
+    "form": "Skråckberget",
+    "year": "1665"
+   },
+   {
+    "form": "Skråke-",
+    "year": "1686"
+   },
+   {
+    "form": "Skråckåberge",
+    "year": "1695"
+   },
+   {
+    "form": "Vilhuinen finns upptecknad",
+    "year": "1650"
+   },
+   {
+    "form": "FRILLÖGA",
+    "year": "1688"
+   },
+   {
+    "form": "FRILLUGA",
+    "year": "1711"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Lars Einar",
+    "date": "2018-04-19",
+    "text": "SKRÅCKARBERGET,s.Finnskoga hd ,('Skråckberget 1665,Skråke- 1686,Skråckåberge 1695') kan möjligen knytas till ett ånamn (nu försvunnet) *Skrockån,på nuvarande Dypån.Förleden kan vara ett ljudhärmande ord 'skrocka'= klucka,sorla,forsljud,skvalpa,skvala,brusa,'prata'. Tolkningen 'berget vid ån' är osäker p.g.av ett dåligt källäge. Området uppodlades av s.k. 'skogsfinnar' från Sveriges östra delar som erbjöds fri mark och skattebefrielse ett visst antal år. En tidig nybyggare , Vilhuinen finns upptecknad 1650 på platsen 'Vilhulamäki' (mäki=kulle,berg). Ung. 'Vilhos boplats vid (på) berget'. Källa:O-n i Vrmls län 1938,även Hellqvist:Sv.Etym.Ordb. Fråga från Björn Wahlgren 180710 \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"🙂==================🙂######################🙂%%%%%%%%%%%%%%% FRELUGA (FRILLÖGA 1688,1782,FRILLUGA 1711,1738) anses ha som förled FRILLE, en kortform av mansnamnet Fridlev l. Fritlef,slutledet är 'hög'=kulle,knalle,höjd.(Mindre sannolikt är att ledet syftar på 'gravhög'). Tolkningen är ung.'Frilles äga på kullen'.(Jfr FRILLESÅS med ungefär samma betydelse, i byn finns 'Kung Frilles Grav' i traditionen men ngn sådan kung har troligen aldrig existerat.) Fråga från Lars-Erik Forsgren 180615 \"\"\"\"\"\"\"\"\"\"\"\"\"\"🙂####################🙂============🙂+++++++++++++++++++++++++++ SIGGEBODA omnämns som 'torp' 1325. Förleden är en kortform av Sigbert,Sigurd,Sigvard el. dyl.,efterleden avser 'fäbod' eller förvaringsskjul av mtrl till slåtter.Gustav Vasa lät öppna gruva (järn,silver,bly) på 1550-talet,betecknas då som 'by'.",
+    "sources": [
+     "O-n i Vrmls län 1938,även Hellqvist:Sv.Etym.Ordb."
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Skräcklan",
+  "slug": "skracklan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Skräcklan",
+    "year": "1656"
+   },
+   {
+    "form": "Skrägla",
+    "year": "1699"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Eva-lena Lundqvist",
+    "date": "2021-03-20",
+    "text": "SKRÄCKLAN (Skräcklan 1656,Skrägla 1699) finns som ortnamn i bl.a.Dalsland,Småland,Väster- götland och avser udde,holme,berg,terräng,en park i Vänersborg har namnet.Förleden 'skräcka' betyder 'sten,berg,skärva',efterleden är 'land'=område,mark. Uttalet av ortnamnet är med betoning på efterleden.(En anknytning till 'skrakhona' är mindre trolig med tanke på de olika platsernas beskaffenhet.)",
+    "sources": []
+   },
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "MAGNUS",
+    "date": "2015-10-07",
+    "text": "SKRÄCKLAN(D) finns som platsnamn i Dalsland och vid Vänern inom Vänerborgs stad (nu park). Etymologin är något osäker men en rimlig tolkning är 'moras,stenig mark(skog),utmark'. (Anknytning till 'skräcka= skrak-hona' tyx mig vara mindre trolig.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Skrattabborrtjärn",
+  "slug": "skrattabborrtjarn",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2018-04-04",
+    "text": "SKRATTABBORRTJÄRN hittas främst i Mellannorrland (Vnrl,Dalarna).Förleden är dialektalt för 'ödla',skogssalamander som sägs finnas i tjärnen. (Det 'skrattande' lätet kommer kanske snarare från grodyngel i stadiet med svans och fötter.) ÖGELTJÄRN, ett flertal finns ,främst i Vnrl.Förleden 'ögel' är ett fornnordiskt ord med betydelsen 'ödla' och avser enl.uppgift (Hellkvist) en salamander art. (Se även ovanstående ortnamn.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Slogbacken",
+  "slug": "slogbacken",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SLOGBACKEN (Orust), 'slåtterbacken'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Slogskogen",
+  "slug": "slogskogen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SLOGSKOGEN (Orust), 'nedlagd slåttermark som är beväxt med ungskog'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Slöinge",
+  "slug": "sloinge",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "SLØNGE",
+    "year": "1396"
+   },
+   {
+    "form": "SLYNGE",
+    "year": "1497"
+   },
+   {
+    "form": "SLØINGE",
+    "year": "1569"
+   },
+   {
+    "form": "SLINGE",
+    "year": "1589"
+   },
+   {
+    "form": "SLØNNGE",
+    "year": "1613"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "LARS ANDERSSON",
+    "date": "2016-01-26",
+    "text": "SLÖINGE (SLØNGE 1396,SLYNGE 1497,SLØINGE 1569,SLINGE 1589,SLØNNGE 1613) är etymologiskt ett SLO(G)-ENGE,där förleden SLOG betyder 'slåtter' och slutleden 'ÄNGE' betyder 'naturäng'.Platsen har använts för slåtter av gräs,starr,vass för att fylla på vinterförrådet av foder till kreaturen (kanske under missväxtår). Liknande surrogatfoder har skördats vid de många SLOGMYREN,SLOGMOSSEN,SLOGKÄRRET som finns runtom i landet. Annan 'nödproviant' har samlats in med lövtäkt och dikesröjning. Uppkomsten av det nuvarande ortnamnet kan förklaras av att vokalkollisionen OE har blivit Ø,som ibland har spetsats till att Y eller I. Några avskrivare har trott sig korrigera gamla uppteckningar och associerat namnet som ett -ingenamn.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Smågan",
+  "slug": "smagan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vasaloppet",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SMÅGAN betyder ' trång dalgång', 'smal glänta'. Det är samma ord som i SMÖGEN, 'trångt sund' och i SMYGEHUK (d:o).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Smögen",
+  "slug": "smogen",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SMÖGEN betyder ´det smala sundet´,´ det trånga gattet´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Snäre",
+  "slug": "snare",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Bengt Nilsson",
+    "date": "2017-05-20",
+    "text": "SNÄRE är ett dialektalt 'snår(-skog),buskage,ris' och avser ett svårgenomträngligt skogsområde eller tättvuxet,större buskage (enris?).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Snösätra",
+  "slug": "snosatra",
+  "aliases": [],
+  "region": "Stockholm",
+  "old_forms": [
+   {
+    "form": "Snösettra",
+    "year": "1627"
+   },
+   {
+    "form": "Snöösättra",
+    "year": "1712"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Gösta H",
+    "date": "2020-11-27",
+    "text": "SNÖSÄTRA, Sthlm,(Snösettra 1627,Snöösättra 1712) har förleden 'snöd' som i sammanhanget betyder 'kal,mager jord,öde,ofruktbar' (SAOB) och slutleden 'säter,sätter' som betyder 'utäng, utmark'.Alternativt kan förleden avse 'boskap utan horn' (Rietz) och ortnamnet betyda 'hage för ungnöt eller hästar', kanske troligast.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Snugge",
+  "slug": "snugge",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Ken Fisk",
+    "date": "2013-07-13",
+    "text": "SNUGGE (gård) betyder 'litet ställe (till ytan)', jämför med snugga ' (pipa med) litet (kort) skaft'. Det kan inte uteslutas att namnet är ett mansbinamn (öknamn) 'den lille,den korte'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sollefteå",
+  "slug": "solleftea",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SOLLEFTEÅ, ´sol-a-tuna´, =solmarkerna",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sollentuna",
+  "slug": "sollentuna",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Solendatunum",
+    "year": "1287"
+   },
+   {
+    "form": "Solendahundaere",
+    "year": "1298"
+   },
+   {
+    "form": "senare Solentuna Herada",
+    "year": "1547"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "SOFIA",
+    "date": "2016-01-21",
+    "text": "SOLLENTUNA (Solendatunum 1287) innehåller bygdenamnet SOLAND och ingick i hundareorganisationen (Solendahundaere (1298), senare Solentuna Herada (1547)). SOLLENTUNA har varit den administrativa centralorten för hundaret/häradet. Om byn fick sitt tuna-namn när makten centraliserades till orten vid hundare-bildningen eller redan fanns som namn på en stormans äga är oklart. ODEN och -tunanamn. Huvudtexten (under -tuna) avser just kopplingen till ortnamnselementet -tuna. Ändrar så att meningen blir tydligare.",
+    "sources": []
+   },
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SOLLENTUNA är ´sol-land-tuna´, dvs´gården på de solbelysta markerna´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Solvarbo",
+  "slug": "solvarbo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SOLVARBO är ´solberga-bod´, ´jaktboden på det solbelysta berget´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sporrakulla",
+  "slug": "sporrakulla",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Gårdens ägare på",
+    "year": "1670-tal"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Barbro Segerström",
+    "date": "2015-08-19",
+    "text": "SPORRAKULLA (Skåne) var danskt fram till 1645.Gårdens ägare på 1670-talet anklagades för att ha härbärgerat snapphanar som motsatte sig den svenska rätten till området enligt fredsavtalet.Det finns få källor,ej heller hittat några danska.Namnet kan tolkas dels som givet av gårdsnamnet,dels givet primärt av terrängen (kulle(ar)).I första fallet har antagits ett (danskt) mansbinamn,oklart vilket.I det senare fallet kan 'sporre' tolkas som 'utskjutande klipputsprång' (SAOB) och skulle vara ett naturnamn,kanske en flack,låg bergknalle (en el.flera).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Spräkla",
+  "slug": "sprakla",
+  "aliases": [],
+  "region": "Norrbärke, Dalarna",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2022-06-28",
+    "text": "SPRÄKLA,Norrbärke,Dalarna (Spräkla,Spräcklan,Spräcklabäcken),har som förled 'spräckla' med betydelsen 'fläck,spräcklig,färggrann' och är ett ånamn som syftar på förekomst av bäckforell, bäcköring i ån.Ortnamnet är givet efter ån, SPRÄKLA BY. BÖRTINGEN ha liknande etymologi,'bjärt,småfläckig,färgad' och syfta på bäckforell, öring eller röding.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Spraxkya",
+  "slug": "spraxkya",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SPRAXKYA, (uttal sprascha), är ´Sprades-kya´, dvs ´hagen som ägs av Sprade (mansnamn)`.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Stäket",
+  "slug": "staket",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "STÄKET, pålad båtränna.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Stöllet",
+  "slug": "stollet",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "STÖLLET.´stod-löt´= hästhage, hästbete.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Stuvsta",
+  "slug": "stuvsta",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "STUDZSTA",
+    "year": "1460"
+   },
+   {
+    "form": "STUSTA",
+    "year": "1462"
+   },
+   {
+    "form": "STUTSTA",
+    "year": "1477"
+   },
+   {
+    "form": "STWFFSTA",
+    "year": "1516"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Elisa",
+    "date": "2018-04-11",
+    "text": "STUVSTA (STUDZSTA 1460,STUSTA 1462,STUTSTA 1477,STWFFSTA 1516). Förleden har föreslagits innehålla ett mansbinamn 'Stut'=kort,satt,kraftig',men är troligare ett ägonamn 'stuv'='(mindre) avstyckning från bys ägoområde,jordstycke utanför bysamfällighet,stycke land' (SAOB),'sidoåker'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Stybbersmark",
+  "slug": "stybbersmark",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "STYBBERSMARK är 'Styrbjörns äga'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sundborn",
+  "slug": "sundborn",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SUNDBORN ´båtbärstället på Sunnes äga´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Surtan",
+  "slug": "surtan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'sort'=svart, dvs SVARTÅN. Mörkt av myrvatten.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Surte",
+  "slug": "surte",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Uppteckning 'Sworte querne",
+    "year": "1483"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": "2014-07-04",
+    "text": "SURTE betyder ung. SVARTBY, efter 'surt'=svart (jfr da 'sort') och betecknar 'mörk, järnhaltig myrjord'. Uppteckning 'Sworte querne 1483'. Orten ligger vid en myr eller mosse, som geografiskt bestämt platsen. Genom landhöjningen har myren försvunnit En parallell finns i form av SURTEBY och SURTAN (se Vattendragsnamn) i Vgl. (SURTSEY som dök upp ur havet utanför Island 1963 har namn efter eldtursen i nordisk mytologi SURT= den svarte, som styrde över eld och vulkaner.) Fråga från Eva Esbjörnsdotter (tack för uppskattande ord)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sveg",
+  "slug": "sveg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "SVEG, 'sveigr'=krök (i Ljusnan).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Sya",
+  "slug": "sya",
+  "aliases": [],
+  "region": "Vifolka härad",
+  "old_forms": [
+   {
+    "form": "Syio",
+    "year": "1382"
+   },
+   {
+    "form": "Sio",
+    "year": "1437"
+   },
+   {
+    "form": "Syoo",
+    "year": "1441"
+   },
+   {
+    "form": "Siøø",
+    "year": "1441"
+   },
+   {
+    "form": "Syaby",
+    "year": "1596"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Olle Hörfors",
+    "date": "2022-06-23",
+    "text": "SYA ,Vifolka hd,( Syio 1382,j Sio 1437,i Syoo 1441, Siøø 1441,Syaby 1596) är ett fornsvenskt ord 'sio(r))' med betydelsen 'sjö' och syftar på en utvidgning av Svartån,ett sel eller ava,som kan ses som en sjö med in- och utlopp. Ortnamnet som lokal preciserade läget som 'ägan vid sjön' och fastnade som bynamn/socken (jfr med Sä-by).(Namnet finns även i Skåne,Halland och Småland.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Täby",
+  "slug": "taby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "TÄBY, ´tä`= fägata, kreatursväg till bete.´by´=gårdar.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Tällberg",
+  "slug": "tallberg",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "TÄLLBERG. ´tälle´= tallskog,+berg.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Tanum",
+  "slug": "tanum",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "TANUM, eg.´tun`=inhägnad tomtmark, ´-hem´=gård(ar).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Tapplan",
+  "slug": "tapplan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'brusa,forsa'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Tapplesjö",
+  "slug": "tapplesjo",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "KEN FISK",
+    "date": "2015-07-13",
+    "text": "TAPPLESJÖ/-KVARN har ånamnet TAPPLAN som förled som i sin tur kan kopplas till 'tappla' (levande i nusvenskan) som betyder '(skapa ljud) genom att otåligt trumma med fingrarna på ngt underlag, klinka (rastlöst) på tangenter, smattra (regn på tak)' och i överförd bemärkelse syfta på fors-ljud (kvarnhjulen måste ha drivits av forsande vatten). Sjönamnet betyder alltså 'sjön där TAPPLAN ('fors-ån') tömmer sitt vatten'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Tibble",
+  "slug": "tibble",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "KARIN",
+    "date": "2018-09-30",
+    "text": "TIBBLE har förleden 'thyk',en form av 'tjock' i betydelsen 'stor,omfattande' och efterleden 'bol,böle'='boställe,gård'.Namnet är gammalt (500-talet l.tidigare).Ortnamnet betyder ung.'storgården,äga med många byggnader'. Liknande är NIBBLE=ny-böle' dvs 'nygården, nybygget'.",
+    "sources": []
+   },
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Karin Daniels",
+    "date": null,
+    "text": "TIBBLE har efterleden '-bol,-böle'=boplats,gård(ar) (torp,stall,stia,höskulle mm).Förleden är ett 'thyk-',en biform till 'tjock' =tättbebyggd,stor.Jämför med NIBBLE='Ny-böle'=nyröjd boplats,torp. Namntypen kan dateras till tidig vikingatid,600-700 talen.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Tjustorp",
+  "slug": "tjustorp",
+  "aliases": [],
+  "region": "Bara härad",
+  "old_forms": [
+   {
+    "form": "Tiufstorp",
+    "year": "1342"
+   },
+   {
+    "form": "Tyusthorp",
+    "year": "1349"
+   },
+   {
+    "form": "Thiufsthorp",
+    "year": "1364"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Annika",
+    "date": "2019-02-25",
+    "text": "TJUSTORP ,Bara hd,(Tiufstorp 1342,Tyusthorp 1349,Thiufsthorp 1364). Förleden 'tjus(t)' finns hos romaren Jordanes skrift om germanernas historia ca 550 evt om olika folkstammar i Norden, bl.a. om 'theu(s)tes' som lokaliserats till sydkusten kring Tjutån (L. Weibull), alt. till Smålandskusten,Tjust hd. Förleden har tolkats som 'brusa,forsa' och avse ett å-namn (eller vik).Flera Tjustorp finns i mellansverige,ortnamnet har bildats tidigast ca 1100-1200, slutleden '-torp' ger dateringen.Tolkningen 'torpet vid forsen,viken'.(Annan tolkning av förleden anger ett okänt mansnamn 'Thiuster').",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Torshälla",
+  "slug": "torshalla",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "TORSHÄLLA, ´Tor´(asaguden), ´harg´= stenaltare.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Trollhättan",
+  "slug": "trollhattan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "Marianne Jeffmar",
+    "date": null,
+    "text": "TROLLHÄTTAN anses syfta på att forsande vatten i ett vattenfall har liknats vid ett trolls huvudbonad (hätta) alternativt att någon bergformation har associerats till trollvärlden. Folktron befolkade ju naturen med olika knytt,troll, älvor.vättar,huldror och skogsrår.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Tvärred",
+  "slug": "tvarred",
+  "aliases": [],
+  "region": "Kinds härad, Västergötland",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn – svar",
+    "kind": "fraga",
+    "asked_by": "Ken Fisk",
+    "date": null,
+    "text": "TVÄRRED, Kinds hd, Vg. 'red' betyder 'röjd mark' och namnet ungefär 'röjningen (åkern) på tvärs (mot sjöns huvudriktning)'.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ulricehamn",
+  "slug": "ulricehamn",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ULRICEHAMN efter Ulrika Eleonora, Karl XIIs syster.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Ulriksdal",
+  "slug": "ulriksdal",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "ULRIKSDAL efter Karl XIs son Ulrik.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Umeå",
+  "slug": "umea",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "UMEÅ är ´um-a´,´ ån som larmar, skriker´, om forsar.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Utveda",
+  "slug": "utveda",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "UTVEDA (Vätö) är UTSKOG,' skog utanför byns marker' (jfr med ÅTVIDABERG, nedan).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Valsan",
+  "slug": "valsan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Åsa EHLIS",
+    "date": "2016-04-28",
+    "text": "VALSAN (äv.VALSEN), sjönamnet är en kortform av VAL-SJÖN (äldre VAL-SIOR) och har som förled 'val'= rishög, bråte efter röjning av grenar, stubbar, stammar, ev. risvase i sjön'. Eftersom uttalet har kort 'a' har alternativet 'vall' = 'höäng för kreatursfoder, grässlätt' synts.'",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Vara",
+  "slug": "vara",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Bengt Rahm",
+    "date": "2015-01-04",
+    "text": "VARA har sett olika tolkningsförslag:'sandstrand' (Sv.Etym.Ordb.), ' grusmark' (Sv.Uppsl.bok), 'grusås' (SOL). Namnet är ett naturnamn som varit (är) särskiljande och utpekande, kanske numera bebyggd och bortglömd och blivit bebyggelsens identitet. 'Småstad' är kanske skämtsamt eller uppskattande. ( BERGKVARA har samma 'vara' med förleden 'björk', oklart vad det syftar på.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Väsby",
+  "slug": "vasby",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "VÄSBY är´väst-by´.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Västergarn",
+  "slug": "vastergarn",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Hans Wångberg",
+    "date": "2019-02-06",
+    "text": "VÄSTERGARN m.fl. har som slutled ett gammalt nordiskt dialektord 'garn' med betydelsen 'tvinnad,snodd djurtarm' (får,gris,ko), ung.'rep,snöre,rem' och användes som dragtyg,sele m.m. (SAOB). I överförd betydelse oxå som 'smal vik,fjärd,sjö,smalt vattendrag'. Det tyx finnas ett äldre skikt med '-garn' och ett yngre med '-tarm(en),så t.ex.LÅNGGARN och LÅNGTARMEN, SVINNEGARN och SVINTARMEN. Ett flertal TARMEN ((havs)vik eller sjö) finns,främst i östra Svealand.(ÄLGTARMEN,KOTARMEN,SVINTARMEN,VENNGARN (sjöfågel) anger troligen förekomst av dessa arter i närheten,snarare än ngn speciell form på inälvor).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Vattlång",
+  "slug": "vattlang",
+  "aliases": [],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "Watthwlonge",
+    "year": "1535"
+   },
+   {
+    "form": "Watelonge",
+    "year": "1542"
+   },
+   {
+    "form": "Watulång",
+    "year": "1549"
+   },
+   {
+    "form": "watronghe",
+    "year": "1535"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Lennart Sundling",
+    "date": "2017-12-28",
+    "text": "VATTLÅNG (Watthwlonge 1535,Watelonge 1542,Watulång 1549) betyder 'Långsjön',förleden 'vatt' i ortnamn är 'vatten,sjö'. (VATTRÅNG i samma sjösystem, ' a utrunkum' på runsten i Jättendal,'watronghe' 1535 har som förled ett ånamn 'utra'=utterån (om Vattlångsån).Slutleden är 'ung,unge' ingående i inbyggarbeteckningen 'utrungar'=boende vid Utterån.Det ursprungliga namnet har anslutit sig till sjönamnet,'ut' har blivit 'Vatt'.)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Vedyxa",
+  "slug": "vedyxa",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "VEDYXA är ursprungligen ´ved-husa´,dvs ´husen i skogen`.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Vetlanda",
+  "slug": "vetlanda",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "VETLANDA, ´vete-åkern´, ägonamn, dvs gården vid åkern.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Vilhelmina",
+  "slug": "vilhelmina",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "VILHELMINA efter GIV Adolfs hustru Fredrika Dorotea Vilhelmina.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Villberga",
+  "slug": "villberga",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Per-Erik",
+    "date": "2013-03-21",
+    "text": "VILLBERGA (Knivsta) är 'vårdkaseberget' på vilket eldar tändes för att larma upplandet för annalkande båtburna fiender och kan ha ingått i en varningskedja som spred larmet.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Vindeln",
+  "slug": "vindeln",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "VINDELN,´vindl´=slingrig, många krökar.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Vinslöv",
+  "slug": "vinslov",
+  "aliases": [
+   "Withingsløff"
+  ],
+  "region": null,
+  "old_forms": [
+   {
+    "form": "WITHINGSLØFF",
+    "year": "1299"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "BN",
+    "date": "2013-10-09",
+    "text": "VINSLÖV,WITHINGSLØFF 1299 innehåller 'ved=skog' och betyder ungefär 'skogsbo-arvet' (alt. 'Skogsbo-arvet' om ägan kallats Skogsbo).Parallell är ESLÖV 'åsbo-arvet'. Området var danskt vid namngivningen.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Visättra",
+  "slug": "visattra",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "inlagg",
+    "asked_by": null,
+    "date": null,
+    "text": "VISÄTTRA (Huddinge kn),'WISÄTER ligger i en djup skog',(SOFI), har förleden 'ved=skog' och efterleden 'säter' med betydelsen 'utäng,röjd betesplats', dit boskapen togs varje dag för bete. Senare mer fast fäbod för sommarvistelse,som ännu senare blev fast bostad,torp.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Viskan",
+  "slug": "viskan",
+  "aliases": [],
+  "region": null,
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Luriga ortnamn",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "VISKAN betyder ´vatten(-drag), å´. Samma stam finns i whiskey, som betyder ´(livets) vatten´.",
+    "sources": []
+   },
+   {
+    "source_page": "Ortnamn: Vattendrag",
+    "kind": "lista",
+    "asked_by": null,
+    "date": null,
+    "text": "'uisk' =vatten,å. (Jfr gaeliskans",
+    "sources": []
+   }
+  ]
+ }
+]

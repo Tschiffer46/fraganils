@@ -1,0 +1,54 @@
+{
+ "title": "Qvistig – vad betyder ditt ortnamn?",
+ "description": "Nils Hörnqvist förklarar svenska ortnamn – med äldre skrivningar, källor och svar på läsarnas frågor. Plus limerickar, fundror och mini-fakta.",
+ "author": "Nils Hörnqvist",
+ "author_short": "Kärnfysiker till yrket. Ortnamnsforskare, limerickskald och fundrare av lust.",
+ "email": "",
+ "featured_limerick": "En astronaut från Skåne\nfor ett varv runt vår måne\nmen raketen for fel\nså nu är han en del\nav terrängen i Gaborone.",
+ "featured_fundra": "Jag är en obotlig optimist: människosläktet kommer inte att utrota sig självt förrän i sjunde världskriget.",
+ "featured_puzzle": "Här kommer ett lösbart qvistigt problem för skrynkliga hjärnor!",
+ "texts": {
+  "ortnamn_i_sverige": {
+   "path": "ortnamn-i-sverige",
+   "title": "Ortnamn i Sverige – odlingsvägar och bebyggelsehistoria",
+   "lede": "Nils översikt: hur svenska ortnamn uppstått, vad leder som -hult, -torp och -by berättar, och hur man tolkar dem.",
+   "description": "Nils Hörnqvists översikt över svenska ortnamn: odlingsvägar, bebyggelsehistoria och vad vanliga namnleder betyder.",
+   "kind": "prose"
+  },
+  "limerickar": {
+   "path": "limerickar",
+   "title": "Limerickar",
+   "lede": "Nyskrivna limerickar för nöjes skull. Läs och le.",
+   "description": "Limerickar av Nils Hörnqvist – om orter från Verona till Idaho.",
+   "kind": "limericks"
+  },
+  "fundror": {
+   "path": "fundror",
+   "title": "Fundror vid bassängkanten",
+   "lede": "En fundra är ett mellanting mellan fundering och påstående – något sett uppochned eller från sidan.",
+   "description": "Aforismer och fundror av Nils Hörnqvist.",
+   "kind": "prose"
+  },
+  "mini_fakta": {
+   "path": "mini-fakta",
+   "title": "Mini-fakta",
+   "lede": "”Ibland kan man fundera över varifrån uttryck och ord kommer. Här har jag samlat några minifakta om sånt som jag grubblat och hittat svar på. Håll till godo, hoppas ni tycker om det!”",
+   "description": "Mini-fakta om ord och uttryck, samlade av Nils Hörnqvist.",
+   "kind": "facts"
+  },
+  "bakom_namnet": {
+   "path": "bakom-namnet",
+   "title": "Bakom namnet",
+   "lede": "Kända personer och deras okända riktiga namn.",
+   "description": "Kända personers riktiga namn, samlade av Nils Hörnqvist.",
+   "kind": "prose"
+  },
+  "problemtavlingar": {
+   "path": "hjarnretare",
+   "title": "Hjärnretare",
+   "lede": "Lösbara qvistiga problem för skrynkliga hjärnor.",
+   "description": "Matematiska hjärnretare av Nils Hörnqvist.",
+   "kind": "prose"
+  }
+ }
+}

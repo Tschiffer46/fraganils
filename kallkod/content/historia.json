@@ -1,0 +1,98 @@
+[
+ {
+  "year": 1280,
+  "label": "1280",
+  "text": "Alsnö stadga – frälset tar form.",
+  "realm": "se"
+ },
+ {
+  "year": 1350,
+  "label": "1349–50",
+  "text": "Digerdöden drar fram över Norden."
+ },
+ {
+  "year": 1361,
+  "label": "1361",
+  "text": "Valdemar Atterdag erövrar Gotland.",
+  "regions": [
+   "gotland",
+   "visby"
+  ]
+ },
+ {
+  "year": 1397,
+  "label": "1397",
+  "text": "Kalmarunionen förenar de nordiska rikena."
+ },
+ {
+  "year": 1523,
+  "label": "1523",
+  "text": "Gustav Vasa blir kung.",
+  "realm": "se"
+ },
+ {
+  "year": 1527,
+  "label": "1527",
+  "text": "Riksdagen i Västerås – reformationen inleds i Sverige.",
+  "realm": "se"
+ },
+ {
+  "year": 1536,
+  "label": "1536",
+  "text": "Reformationen i Danmark – och i de danska landskapen.",
+  "regions": [
+   "skåne",
+   "blekinge",
+   "halland"
+  ]
+ },
+ {
+  "year": 1645,
+  "label": "1645",
+  "text": "Freden i Brömsebro: Gotland, Jämtland och Härjedalen blir svenska.",
+  "regions": [
+   "gotland",
+   "jämtland",
+   "härjedalen"
+  ],
+  "key": true
+ },
+ {
+  "year": 1658,
+  "label": "1658",
+  "text": "Freden i Roskilde: Skåne, Blekinge, Halland och Bohuslän blir svenska.",
+  "regions": [
+   "skåne",
+   "blekinge",
+   "halland",
+   "bohuslän"
+  ],
+  "key": true
+ },
+ {
+  "year": 1676,
+  "label": "1676",
+  "text": "Slaget vid Lund.",
+  "regions": [
+   "skåne"
+  ]
+ },
+ {
+  "year": 1721,
+  "label": "1721",
+  "text": "Freden i Nystad – stormaktstiden är över.",
+  "realm": "se"
+ },
+ {
+  "year": 1809,
+  "label": "1809",
+  "text": "Finland skiljs från Sverige.",
+  "realm": "se"
+ },
+ {
+  "year": 1862,
+  "label": "1862",
+  "text": "Kommunalförordningarna – de moderna kommunerna bildas.",
+  "realm": "se"
+ }
+]

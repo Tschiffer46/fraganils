@@ -1,0 +1,15 @@
+# Apache – lägg som .htaccess i webbroten för fraganils.se (innehållet i mappen webbplats/)
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddCharset utf-8 .html .json .txt .xml .js .css
+# Tvinga https och utan www
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://fraganils.se%{REQUEST_URI} [R=301,L]
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 1 day"
+</IfModule>

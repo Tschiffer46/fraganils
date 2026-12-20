@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="wrap hero">
+  <div class="hero-text">
+    <h1>Har en farsot härjat i <em>Mässlingen</em>?</h1>
+    <p class="lede">Nils Hörnqvist har i över tio år förklarat svenska ortnamn – och svarat på läsarnas frågor om allt från Kävlinge till Pinkaremåla. {{ count }} namn finns här. Sök bland dem, eller fråga om ditt eget.</p>
+    <form class="search" action="{{ r }}ortnamn/" method="get" role="search" data-search>
+      <label class="sr" for="q">Sök ortnamn</label>
+      <input id="q" name="q" type="search" placeholder="Vilket namn undrar du över?" autocomplete="off" data-search-input>
+      <button type="submit">Sök</button>
+      <ul class="hits" data-search-hits hidden></ul>
+    </form>
+  </div>
+  <figure class="portrait">
+    <img src="{{ r }}static/nils.jpg" alt="Nils Hörnqvist" width="380" height="475">
+    <figcaption>”När man reser omkring i Sverige råkar man ibland på orter med minst sagt underliga namn som gör att man studsar till.”</figcaption>
+  </figure>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow light">Senast besvarat</p>
+    <div class="cards3">
+      {% for n in latest %}
+      {% set s = n.sections|selectattr("asked_by")|first %}
+      <a class="qcard" href="{{ r }}ortnamn/{{ n.slug }}/">
+        <p class="qcard-q">Fråga från {{ s.asked_by }}{% if s.date %}, {{ s.date[:4] }}{% endif %}</p>
+        <h3>{{ n.name }}</h3>
+        <p>{% if n.region %}{{ n.region }} · {% endif %}Läs Nils svar</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap cards3 extras">
+  <div class="card">
+    <p class="eyebrow">En limerick</p>
+    <p class="verse">{{ limerick }}</p>
+    <a href="{{ r }}limerickar/">Fler limerickar →</a>
+  </div>
+  <div class="card">
+    <p class="eyebrow">En fundra vid bassängkanten</p>
+    <p class="quote">”{{ fundra }}”</p>
+    <a href="{{ r }}fundror/">Fler fundror →</a>
+  </div>
+  <div class="card gold">
+    <p class="eyebrow dark">Hjärnretaren</p>
+    <p class="quote">”{{ puzzle }}”</p>
+    <a href="{{ r }}hjarnretare/">Två tal, summan S och produkten P →</a>
+  </div>
+</section>
+
+<section class="wrap fact-strip" id="visste-du">
+  <div class="fact-strip-in">
+    <img class="fs-art" src="{{ r }}static/fakta/{{ facts[12].cat }}.svg" alt="" width="120" height="90">
+    <div class="fs-text">
+      <p class="eyebrow">Visste du att …</p>
+      <h2 class="fs-title">{{ facts[12].title }}</h2>
+      <p class="fs-teaser">{{ facts[12].teaser }}</p>
+      <p class="fs-links"><a class="fs-read" href="{{ r }}mini-fakta/#fakta-{{ facts[12].idx }}">Läs hela</a> · <button type="button" class="fs-next">Visa ett annat</button> · <a href="{{ r }}mini-fakta/">Alla mini-fakta →</a></p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var F={{ facts|tojson }};var root="{{ r }}";var i=Math.floor(Math.random()*F.length);
+function show(k){var f=F[k];var s=document.getElementById('visste-du');if(!s)return;
+s.querySelector('.fs-art').src=root+'static/fakta/'+f.cat+'.svg';s.querySelector('.fs-title').textContent=f.title;
+s.querySelector('.fs-teaser').textContent=f.teaser;s.querySelector('.fs-read').href=root+'mini-fakta/#fakta-'+f.idx;}
+show(i);var b=document.querySelector('#visste-du .fs-next');if(b)b.addEventListener('click',function(){i=(i+1)%F.length;show(i);});})();
+</script>
+
+<section class="wrap about-strip">
+  <h2>Om Nils</h2>
+  <div>
+    <p class="big">{{ site.author_short }}</p>
+    <p>Nils går till källorna: de äldsta skrivningarna, terrängen, dialektorden. Många förklaringar som fortfarande upprepas sattes på pränt av 1700- och 1800-talets skribenter och har sedan följt med från upplaga till upplaga. Där en sådan inte håller säger Nils det – och visar varför, så att du kan pröva resonemanget själv.</p>
+    <a href="{{ r }}om-nils/">Läs mer om Nils →</a>
+  </div>
+</section>
+{% endblock %}

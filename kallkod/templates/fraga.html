@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="wrap narrow">
+  <div class="answerer big">
+    <img src="{{ r }}static/nils.jpg" alt="" width="64" height="64">
+    <h1 data-h>Fråga Nils</h1>
+  </div>
+  <p class="lede" data-lede>Undrar du över namnet på en by, sjö, gård eller holme? Skriv namnet och var det ligger. Har du sett gamla stavningar, berätta gärna – det hjälper. Svaret publiceras här på Qvistig.</p>
+  <form class="ask" action="/api/fraga" method="post" data-mode="mailto">
+    <input type="hidden" name="typ" value="fraga" data-typ>
+    <label for="f-namn">Namnet</label>
+    <input id="f-namn" name="namn" type="text" required>
+    <label for="f-var">Var ligger det?</label>
+    <input id="f-var" name="var" type="text" placeholder="Socken, kommun eller landskap">
+    <label for="f-mer" data-mer-label>Något mer? <span>(frivilligt)</span></label>
+    <textarea id="f-mer" name="mer" rows="4"></textarea>
+    <label for="f-fn">Ditt förnamn <span>(visas med svaret)</span></label>
+    <input id="f-fn" name="fornamn" type="text">
+    <label for="f-ep">E-post, så vi kan säga till när svaret finns <span>(visas aldrig)</span></label>
+    <input id="f-ep" name="epost" type="email">
+    <button class="btn" type="submit" data-send>Skicka till Nils</button>
+  </form>
+  <p class="sent" data-sent hidden>Tack! Ditt e-postprogram öppnas med frågan ifylld – tryck på Skicka där. Öppnades inget? Mejla då till <a data-mail></a>.</p>
+  <p class="hint">Du kan också mejla direkt: <a data-mail></a></p>
+</section>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), namn = p.get("namn");
+  if (namn) document.getElementById("f-namn").value = namn;
+  if (p.get("typ") !== "kommentar" || !namn) return;
+  document.querySelector("[data-typ]").value = "kommentar";
+  document.querySelector("[data-h]").textContent = "Kommentera " + namn;
+  document.querySelector("[data-lede]").textContent = "Vet du något om " + namn + " som Nils borde veta – en gammal stavning, hur ortsborna säger, eller en egen teori om vad namnet betyder? Skriv det här så läser Nils det.";
+  document.querySelector("[data-mer-label]").innerHTML = "Din kommentar eller teori";
+  document.getElementById("f-mer").required = true;
+  document.getElementById("f-mer").rows = 6;
+  document.querySelector("[data-send]").textContent = "Skicka till Nils";
+})();
+</script>
+<script>
+(function () {
+  var u = "{{ site.email.split('@')[0] }}", d = "{{ site.email.split('@')[1] }}", addr = u + "@" + d;
+  document.querySelectorAll("[data-mail]").forEach(function (a) { a.href = "mailto:" + addr; a.textContent = addr; });
+  var f = document.querySelector("form.ask");
+  if (!f || f.dataset.mode !== "mailto") return;   // set data-mode="post" once /api/fraga exists
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (n) { return (f.elements[n] && f.elements[n].value || "").trim(); };
+    var typ = v("typ") === "kommentar" ? "Kommentar om " : "Fråga om ";
+    var body = "Namn: " + v("namn") + "\nVar: " + v("var") + "\n\n" + v("mer") + "\n\nFrån: " + v("fornamn") + (v("epost") ? " (" + v("epost") + ")" : "");
+    location.href = "mailto:" + addr + "?subject=" + encodeURIComponent(typ + v("namn") + " (fraganils.se)") + "&body=" + encodeURIComponent(body);
+    f.style.display = "none"; document.querySelector("[data-sent]").hidden = false;
+  });
+})();
+</script>
+{% endblock %}
