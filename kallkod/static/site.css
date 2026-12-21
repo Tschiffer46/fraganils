@@ -178,3 +178,12 @@ h2{font-size:clamp(24px,3vw,30px)}
 .lifephoto.square img{max-width:560px;margin:0 auto}
 .lifephoto.square figcaption{text-align:center}
 .sent{font-size:21px;background:var(--sand);border-radius:16px;padding:18px 22px}
+
+/* Fråga Nils: namnet finns redan */
+.known{font-size:21px;background:var(--sand);border:2px solid var(--line);border-radius:16px;padding:18px 22px;margin:6px 0 4px}
+.known p{margin:0 0 12px}
+.known p:last-child{margin:14px 0 0}
+.known .known-head{font-weight:700;font-size:23px}
+.known .btn{display:inline-block;margin:4px 8px 4px 0}
+.known ul{margin:0;padding-left:22px}
+.known li{margin:6px 0}

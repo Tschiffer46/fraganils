@@ -9,7 +9,8 @@
   <form class="ask" action="/api/fraga" method="post" data-mode="mailto">
     <input type="hidden" name="typ" value="fraga" data-typ>
     <label for="f-namn">Namnet</label>
-    <input id="f-namn" name="namn" type="text" required>
+    <input id="f-namn" name="namn" type="text" required autocomplete="off">
+    <div class="known" data-known hidden aria-live="polite"></div>
     <label for="f-var">Var ligger det?</label>
     <input id="f-var" name="var" type="text" placeholder="Socken, kommun eller landskap">
     <label for="f-mer" data-mer-label>Något mer? <span>(frivilligt)</span></label>
@@ -35,6 +36,73 @@
   document.getElementById("f-mer").required = true;
   document.getElementById("f-mer").rows = 6;
   document.querySelector("[data-send]").textContent = "Skicka till Nils";
+})();
+</script>
+<script>
+// Finns namnet redan? Visa Nils svar i stället för att skicka en fråga som redan är besvarad.
+(function () {
+  if (new URLSearchParams(location.search).get("typ") === "kommentar") return;
+  var f = document.querySelector("form.ask"), input = document.getElementById("f-namn"), box = document.querySelector("[data-known]");
+  if (!f || !input || !box || !window.fetch) return;
+  var css = document.querySelector('link[rel="stylesheet"][href*="static/site.css"]');
+  var root = css ? css.getAttribute("href").replace("static/site.css", "") : "/";
+  var data = null, timer = null;
+  function fold(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ø/g, "o").replace(/æ/g, "a").trim(); }
+  function load(cb) {
+    if (data) return cb();
+    fetch(root + "sok.json").then(function (r) { return r.json(); }).then(function (j) {
+      data = j.map(function (e) { e.k = [e.n].concat(e.a || []).map(fold); return e; }); cb();
+    }).catch(function () {});
+  }
+  function lookup(q) {
+    q = fold(q);
+    var exact = [], near = [];
+    if (!q) return { exact: exact, near: near };
+    data.forEach(function (e) {
+      if (e.k.indexOf(q) >= 0) exact.push(e);
+      else if (q.length >= 3 && e.k.some(function (k) { return k.indexOf(q) === 0; })) near.push(e);
+    });
+    return { exact: exact, near: near.slice(0, 4) };
+  }
+  function link(e) {
+    var a = document.createElement("a");
+    a.href = root + "ortnamn/" + e.s + "/"; a.textContent = e.n + (e.r ? " (" + e.r + ")" : "");
+    return a;
+  }
+  function render() {
+    load(function () {
+      var m = lookup(input.value);
+      box.innerHTML = "";
+      if (m.exact.length) {
+        var p = document.createElement("p"); p.className = "known-head";
+        p.textContent = "Nils har redan förklarat " + m.exact[0].n + "!";
+        box.appendChild(p);
+        m.exact.forEach(function (e) { var a = link(e); a.className = "btn"; a.textContent = "Läs Nils svar om " + a.textContent; box.appendChild(a); });
+        var q = document.createElement("p");
+        q.textContent = "Menar du en annan plats med samma namn? Skriv var den ligger och skicka frågan ändå.";
+        box.appendChild(q); box.hidden = false;
+      } else if (m.near.length) {
+        var h = document.createElement("p"); h.textContent = "Nils har svarat om de här namnen. Är ditt ett av dem?";
+        var ul = document.createElement("ul");
+        m.near.forEach(function (e) { var li = document.createElement("li"); li.appendChild(link(e)); ul.appendChild(li); });
+        box.appendChild(h); box.appendChild(ul); box.hidden = false;
+      } else { box.hidden = true; }
+    });
+  }
+  input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 250); });
+  input.addEventListener("focus", function () { load(function () {}); });
+  if (input.value) render();
+  // Första gången någon skickar ett namn som redan har svar: stanna och visa svaret. Skickar man igen går frågan iväg.
+  var confirmedFor = null;
+  f.addEventListener("submit", function (ev) {
+    if (!data) return;
+    var q = fold(input.value);
+    if (lookup(input.value).exact.length && confirmedFor !== q) {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      confirmedFor = q; render();
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, true);
 })();
 </script>
 <script>
