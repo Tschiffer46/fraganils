@@ -1,0 +1,8 @@
+**
+!app
+!kallkod
+!scripts
+app/data
+app/.env
+kallkod/dist
+**/__pycache__

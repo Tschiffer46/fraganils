@@ -1,0 +1,215 @@
+"""Kör: python3 -m unittest app.test_app"""
+import json, os, pathlib, re, subprocess, sys, tempfile, unittest
+os.environ.update(DATA=tempfile.mkdtemp(), OSAKER_KAKA="1", TESTLAGE="1")
+os.environ.pop("ANTHROPIC_API_KEY", None)
+from . import innehall as I, lagring as L, server as S  # noqa: E402
+
+ROT = pathlib.Path(__file__).resolve().parent.parent
+H = {"X-Fraganils": "1"}
+
+
+def klient(vem="Thomas"):
+    c = S.app.test_client()
+    vag = S.ny_lank(vem).replace(L.BAS_URL, "")
+    assert c.get(vag).status_code == 200 and c.post(vag).status_code == 303
+    return c
+
+
+class Test(unittest.TestCase):
+    def setUp(self):
+        S.SENASTE.clear()
+        self.c = klient()
+
+    def j(self, metod, vag, data=None, kod=200):
+        r = self.c.open("/admin/api/" + vag, method=metod, json=data, headers=H)
+        self.assertEqual(r.status_code, kod, r.get_data(as_text=True))
+        return r.get_json()
+
+    def sida(self, vag):
+        r = self.c.get(vag)
+        self.assertEqual(r.status_code, 200, vag)
+        return r.get_data(as_text=True)
+
+    def test_00_samma_sajt_som_i_dag(self):
+        """Utan ändringar ska alla sidor vara identiska med dagens bygge, utom formulär och testbanner."""
+        with tempfile.TemporaryDirectory() as t:
+            subprocess.run(["cp", "-r", str(ROT / "kallkod"), t], check=True)
+            subprocess.run([sys.executable, "-I", f"{t}/kallkod/build.py", "--base-url", L.BAS_URL], check=True, capture_output=True)
+            facit = pathlib.Path(t) / "kallkod" / "dist"
+            filer = lambda d: {str(p.relative_to(d)) for p in d.rglob("*") if p.is_file()}
+            ny = (L.DATA / "aktuell").resolve()
+            self.assertEqual(filer(facit), filer(ny))
+            for f in filer(facit) - {"fraga/index.html", "robots.txt"}:
+                b = (ny / f).read_bytes()
+                if f.endswith(".html"):
+                    self.assertIn(b"TESTVERSION", b)
+                    b = b.replace(b"\n" + L.BANNER.encode(), b"")
+                self.assertEqual((facit / f).read_bytes(), b, f)
+
+    def test_last_utan_inloggning(self):
+        c = S.app.test_client()
+        for v in ("/", "/fraga/", "/admin/", "/admin/api/fragor", "/admin/prov/", "/admin/api/innehall.zip"):
+            self.assertEqual(c.get(v).status_code, 401, v)
+        self.assertEqual(c.post("/api/fraga", data={"namn": "X"}).status_code, 401)
+        self.assertEqual(c.get("/halsa").status_code, 200)
+        c.set_cookie("fraganils", "hittepå")
+        self.assertEqual(c.get("/admin/api/start").status_code, 401)
+
+    def test_skarpt_lage_ar_oppet_for_besokare(self):
+        L.TEST = False
+        try:
+            c = S.app.test_client()
+            self.assertEqual(c.get("/").status_code, 200)
+            for v in ("/admin/", "/admin", "/admin/api/fragor", "/admin/prov/", "/admin/filer/admin.js"):
+                self.assertEqual(c.get(v).status_code, 401, v)
+        finally:
+            L.TEST = True
+
+    def test_lank_galler_en_gang(self):
+        vag = S.ny_lank("Nils").replace(L.BAS_URL, "")
+        a, b = S.app.test_client(), S.app.test_client()
+        a.get(vag)
+        self.assertEqual(a.post(vag).status_code, 303)
+        self.assertEqual(b.get(vag).status_code, 410)
+        self.assertEqual(b.post(vag).status_code, 410)
+
+    def test_andringar_kraver_egen_sida(self):
+        self.assertEqual(self.c.post("/admin/api/angra/1").status_code, 403)
+
+    def test_nils_kan_inte_skapa_inloggningar(self):
+        self.c = klient("Nils")
+        self.j("POST", "lank", {"vem": "Thomas"}, 400)
+        self.j("GET", "utskick", kod=400)
+
+    def test_fraga_till_svar(self):
+        r = self.c.post("/api/fraga", data={"typ": "fraga", "namn": "Hjärup", "var": "Skåne", "mer": "<b>Hej</b>", "fornamn": "Eva Ek", "epost": "eva@exempel.se"})
+        self.assertEqual(r.status_code, 200)
+        d = self.j("GET", "fragor")
+        f = d["fragor"][0]
+        self.assertEqual((f["namn"], f["fran"], f["status"], f["finns"]), ("Hjärup", "Eva Ek", "ny", []))
+        text = "HJÄRUP (Hiærthorp 1300),av  mansnamnet 'Hiarth' ,så skriver jag."
+        svar = {"text": text, "namn": "Hjärup", "plats": "Skåne", "former": "Hiærthorp 1300", "kallor": "SOL", "version": d["version"]}
+        p = self.j("POST", f"fragor/{f['id']}/svar", {**svar, "prov": True})
+        self.assertIn("Hjärup", self.sida(p["url"]))
+        self.assertEqual(self.c.get("/ortnamn/hjarup/").status_code, 404)  # inte publicerat än
+        self.assertEqual(self.j("GET", "fragor")["fragor"][0]["status"], "ny")
+        r = self.j("POST", f"fragor/{f['id']}/svar", svar)
+        s = self.sida("/ortnamn/hjarup/")
+        self.assertIn("Eva Ek frågade", s)
+        self.assertNotIn("eva@exempel.se", s)
+        n = I.hitta(json.loads(L.las("ortnamn.json")[0]), "hjarup")
+        self.assertEqual(n["sections"][0]["text"], text)  # ordagrant
+        m = L.fraga("select * from utskick where till='eva@exempel.se'")
+        self.assertEqual(len(m), 1)
+        self.assertIn("inte skickat", m[0]["resultat"])
+        self.j("POST", f"fragor/{f['id']}/svar", svar, 400)
+        self.j("POST", f"angra/{r['id']}", {})
+        self.assertEqual(self.c.get("/ortnamn/hjarup/").status_code, 404)
+        self.assertEqual(self.j("GET", "fragor")["fragor"][0]["status"], "ny")
+
+    def test_svar_pa_namn_som_finns(self):
+        self.c.post("/api/fraga", data={"namn": "kävlinge", "fornamn": "Bo", "typ": "kommentar"})
+        d = self.j("GET", "fragor")
+        f = d["fragor"][0]
+        self.assertEqual(f["finns"][0]["slug"], "kavlinge")
+        self.j("POST", f"fragor/{f['id']}/svar", {"text": "Tillägg från provet.", "slug": "kavlinge", "version": d["version"]})
+        self.assertIn("Tillägg från provet.", self.sida("/ortnamn/kavlinge/"))
+
+    def test_skrappost(self):
+        n = lambda: L.fraga("select count(*) as n from fragor")[0]["n"]
+        fore = n()
+        self.c.post("/api/fraga", data={"namn": "Köp nu", "webbplats": "http://x"})
+        self.assertEqual(self.c.post("/api/fraga", data={"namn": "<script>"}).status_code, 400)
+        self.assertEqual(self.c.post("/api/fraga", data={"namn": "A", "epost": "a@b.se\nBcc: c@d.se"}).status_code, 400)
+        self.assertEqual(n(), fore)
+        koder = [self.c.post("/api/fraga", data={"namn": "Ort"}).status_code for _ in range(9)]
+        self.assertEqual(koder, [200] * 8 + [429])
+
+    def test_limerick_och_fundra(self):
+        for sort, sida in (("limerickar", "/limerickar/"), ("fundror", "/fundror/")):
+            orig, _ = L.las(S.FILER[sort])
+            d = self.j("GET", "lista/" + sort)
+            r = self.j("POST", "lista/" + sort, {"text": "En rad om YSTAD\noch en till", "version": d["version"]})
+            self.assertIn("En rad om YSTAD", self.sida(sida))
+            e = self.j("GET", "lista/" + sort)
+            self.assertEqual(len(e["poster"]), len(d["poster"]) + 1)
+            i = 0 if sort == "fundror" else len(d["poster"])
+            self.assertEqual(e["poster"][i]["text"], "En rad om YSTAD\noch en till")
+            self.assertEqual(e["poster"][i]["nr"], "F05" if sort == "fundror" else "37")
+            r2 = self.j("PUT", f"lista/{sort}/{i}", {"text": "Ändrad rad", "version": e["version"]})
+            self.j("POST", f"angra/{r['id']}", {}, 400)  # nyaste först
+            self.j("POST", f"angra/{r2['id']}", {})
+            self.j("POST", f"angra/{r['id']}", {})
+            self.assertEqual(L.las(S.FILER[sort])[0], orig)
+
+    def test_andra_en_ror_inte_de_andra(self):
+        for sort in ("limerickar", "fundror"):
+            text = L.las(S.FILER[sort])[0]
+            fore = I.stycken(sort, text)
+            for i in (0, 7, len(fore) - 1):
+                efter = I.stycken(sort, I.andra_stycke(sort, text, i, "Ny text"))
+                for a, b in zip(fore, efter):
+                    self.assertEqual(b["text"], "Ny text" if a is fore[i] else a["text"])
+                    self.assertEqual(a["nr"], b["nr"])
+                kvar = [s["text"] for s in I.stycken(sort, I.ta_bort_stycke(sort, text, i))]
+                self.assertEqual(kvar, [s["text"] for j, s in enumerate(fore) if j != i])
+
+    def test_nummer_i_texten_stoppas(self):
+        d = self.j("GET", "lista/limerickar")
+        r = self.j("POST", "lista/limerickar", {"text": "Rad ett\n12. rad två", "version": d["version"]}, 400)
+        self.assertIn("nummer", r["fel"])
+
+    def test_samtidig_andring_stoppas(self):
+        d = self.j("GET", "lista/fundror")
+        r = self.j("POST", "lista/fundror", {"text": "Första", "version": d["version"]})
+        self.j("POST", "lista/fundror", {"text": "Andra", "version": d["version"]}, 400)
+        self.j("POST", f"angra/{r['id']}", {})
+
+    def test_minifakta_ortnamn_text_utvalt(self):
+        d = self.j("GET", "lista/minifakta")
+        self.j("POST", "lista/minifakta", {"title": "Prov", "cat": "ord", "text": "Provtext & mer", "version": d["version"]})
+        self.assertIn("Provtext &amp; mer", self.sida("/mini-fakta/"))
+        self.j("POST", "lista/minifakta", {"title": "Prov", "cat": "../x", "text": "a"}, 400)
+        d = self.j("GET", "ortnamn/kavlinge")
+        self.j("PUT", "ortnamn/kavlinge", {**d, "texter": d["texter"][:-1] + ["Helt ny text."]})
+        self.assertIn("Helt ny text.", self.sida("/ortnamn/kavlinge/"))
+        self.j("PUT", "ortnamn/kavlinge", {**self.j("GET", "ortnamn/kavlinge"), "former": "utan årtal"}, 400)
+        self.j("POST", "ortnamn", {"namn": "Berga", "plats": "Småland", "text": "BERGA av 'berg'."})
+        self.j("POST", "ortnamn", {"namn": "Berga", "plats": "Uppland", "text": "BERGA igen."})
+        self.assertIn("BERGA igen.", self.sida("/ortnamn/berga-2/"))
+        d = self.j("GET", "text/bakom_namnet")
+        self.j("PUT", "text/bakom_namnet", {"text": d["text"] + "\n\nNY RAD I PROVET HÄR", "version": d["version"]})
+        self.assertIn("provet", self.sida("/bakom-namnet/").lower())
+        d = self.j("GET", "utvalt")
+        self.j("PUT", "utvalt", {**d, "fundra": "Utvald provfundra"})
+        self.assertIn("Utvald provfundra", self.sida("/"))
+
+    def test_alla_ortnamn_gar_att_spara_oandrade(self):
+        text = L.las("ortnamn.json")[0]
+        namn = json.loads(text)
+        fore = json.dumps(namn)
+        for n in list(namn):
+            I.andra_ortnamn(namn, n["slug"], {"texter": [s["text"] for s in n["sections"]], "plats": n["region"], "former": I.former_text(n["old_forms"])})
+        self.assertEqual(json.loads(fore), namn)
+
+    def test_kod_i_text_stoppas(self):
+        self.j("POST", "ortnamn", {"namn": "Skurk", "text": "x</script><script>alert(1)</script>"}, 400)
+
+    def test_misslyckat_bygge_andrar_inget(self):
+        fore, sajt = L.las("site.json"), (L.DATA / "aktuell").resolve()
+        with self.assertRaises(I.Fel):
+            L.spara("site.json", "{trasig", None, "Thomas", "prov")
+        self.assertEqual(L.las("site.json"), fore)
+        self.assertEqual((L.DATA / "aktuell").resolve(), sajt)
+
+    def test_kan_inte_lasa_utanfor_sajten(self):
+        for v in ("/../fraganils.db", "/%2e%2e/fraganils.db", "/..%2ffraganils.db", "/admin/prov/..%2f..%2ffraganils.db", "/admin/filer/..%2fserver.py", "//etc/passwd"):
+            self.assertNotEqual(self.c.get(v).status_code, 200, v)
+
+    def test_assistenten_av_utan_nyckel(self):
+        self.assertFalse(self.j("GET", "start")["assistent"])
+        self.j("POST", "assistent", {"text": "Hej"}, 400)
+
+
+if __name__ == "__main__":
+    unittest.main()

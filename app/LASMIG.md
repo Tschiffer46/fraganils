@@ -1,0 +1,43 @@
+# Testversionen med skrivbord för Nils
+
+En separat instans på **test.fraganils.se**. Dagens sajt på fraganils.se (containern `fraganils`, grenen `main`) påverkas inte.
+
+## Så fungerar den
+
+- Texterna ligger i en SQLite-databas på servern, i samma format som `kallkod/content/`. Databasen fylls med en kopia första gången den startar.
+- När något publiceras byggs sajten om med `kallkod/build.py`, kontrolleras med `scripts/kontrollera.py` och byts i ett steg. Går bygget inte igenom sparas ingenting.
+- Mallar, stilar och bilder kommer från repot. De ändras som vanligt via pull requests.
+- Besökarnas frågor och e-postadresser finns bara i databasen på servern.
+- Ingen har lösenord. Man loggar in med en engångslänk och är sedan inloggad i ett år.
+- I testläge (`TESTLAGE=1`) är hela sajten låst, osynlig för sökmotorer och skickar inga mejl till Nils eller besökare.
+
+| Fil | Vad |
+| --- | --- |
+| `server.py` | sajten, formuläret, inloggning och API:t under `/admin/api/` |
+| `innehall.py` | läser och ändrar texterna |
+| `lagring.py` | databasen, bygget, ångra |
+| `assistent.py` | forskningsassistenten (kräver `ANTHROPIC_API_KEY`) |
+| `admin/` | skrivbordet: ren HTML, CSS och JavaScript |
+
+## Provköra och testa
+
+```
+pip install -r app/requirements.txt
+python3 -m unittest app.test_app
+OSAKER_KAKA=1 BAS_URL=http://localhost:8000 gunicorn -b 127.0.0.1:8000 --threads 8 app.server:app
+OSAKER_KAKA=1 BAS_URL=http://localhost:8000 python3 -m app.server lank Martin
+```
+
+## På servern
+
+`installera.sh` installerar och uppdaterar. Texter och frågor ligger kvar vid en uppdatering.
+
+- Ny inloggningslänk: `docker exec fraganils-test python -m app.server lank Thomas`
+- Börja om med en färsk kopia av texterna: `cd ~/fraganils-test/app && docker compose down -v`, kör sedan `installera.sh`. Det raderar allt i testversionen.
+
+## Innan den kan ersätta dagens sajt
+
+1. Kopiera in det senaste innehållet från `main`.
+2. Sätt `TESTLAGE=0`, `BAS_URL=https://fraganils.se` och mejlinställningarna, även `AVISERING_TILL` (Nils adress).
+3. Ordna daglig säkerhetskopia av databasen.
+4. Peka om fraganils.se i Nginx Proxy Manager. Den gamla containern ligger kvar som reserv.

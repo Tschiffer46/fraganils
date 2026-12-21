@@ -1,0 +1,24 @@
+# Testversionen på test.fraganils.se. Helt skild från containern "fraganils".
+name: fraganils-test
+services:
+  fraganils-test:
+    build:
+      context: ..
+      dockerfile: app/Dockerfile
+    image: fraganils-test
+    container_name: fraganils-test
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - data:/data
+    networks: [npm]
+    mem_limit: 300m
+    cpus: 0.75
+    logging:
+      options: {max-size: "5m", max-file: "2"}
+volumes:
+  data:
+networks:
+  npm:
+    external: true
+    name: hosting_web

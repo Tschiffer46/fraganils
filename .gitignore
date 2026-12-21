@@ -2,3 +2,7 @@ kallkod/dist/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Testversionens databas och hemligheter (innehåller besökares e-post)
+app/data/
+app/.env
