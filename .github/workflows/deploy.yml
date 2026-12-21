@@ -52,3 +52,21 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           rsync -az --delete kallkod/dist/ "$DEPLOY_USER@$HOST:./"
+
+      - name: Bygg förhandsvisningen från main
+        env:
+          FRAGA_EPOST: ${{ secrets.FRAGA_EPOST }}
+        run: |
+          python3 -I kallkod/build.py --base-url https://preview.fraganils.se
+          printf 'User-agent: *\nDisallow: /\n' > kallkod/dist/robots.txt
+
+      - name: Lägg upp förhandsvisningen (så att den visar main när ingen pull request är öppen)
+        env:
+          SSH_KEY: ${{ secrets.PREVIEW_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then exit 0; fi
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          rsync -az --delete kallkod/dist/ "$DEPLOY_USER@$HOST:./"
