@@ -10,7 +10,18 @@ Nils Hörnqvist är 92 år, kärnfysiker och tidigare forskningschef inom försv
 
 ## 1. Lägg aldrig ord i Nils mun
 
-- Nils texter återges **ordagrant**. Rätta inte stavning, kommatering, ordval eller fakta i hans texter, om inte Martin uttryckligen ber om just den ändringen.
+- Nils texter återges **ordagrant**, med ett undantag: **uppenbara skrivfel rättas** (Martins beslut 22 december 2026). Nils skriver ofta på mobilen.
+- **Uppenbara skrivfel som ska rättas:**
+  - felstavade ord där det rätta ordet är givet av sammanhanget, till exempel "sitt mamm" som blir "sitt namn";
+  - mellanslag före skiljetecken, och saknat mellanslag efter dem;
+  - citattecken som saknas i ett par, och punkt som saknas sist;
+  - förkortningar som skiljer sig från hur Nils brukar skriva dem, till exempel "lr" som blir "el.".
+- **Rättas aldrig:**
+  - ordval, meningsbyggnad, tolkningar och fakta;
+  - äldre former och belägg (*Kyflinge*, *Kiøfflingh*), dialektord och gammal stavning;
+  - Nils egna konventioner, till exempel ortnamn i VERSALER och hans egen kommatering;
+  - allt där du är osäker. Fråga Martin i stället.
+- Lista alltid varje rättning i pull requesten, med före och efter.
 - Skriv aldrig ny text som om Nils skrivit den: inga påhittade citat, inga "Nils menar att …" och ingen ny limerick i hans namn.
 - Bildtexter, beskrivningar och sammanfattningar ska bygga på det Martin har skrivit. Hitta inte på årtal, platser, namn eller resultat.
 - Om en text verkar innehålla ett sakfel eller är inaktuell (till exempel "i år" i en text skriven för länge sedan): **ändra inte**. Skriv det till Martin i pull requesten, så tar han det med Nils.
