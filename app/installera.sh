@@ -12,6 +12,11 @@ else git clone -q --depth 1 --branch "$GREN" "$REPO" "$MAPP"; fi
 git -C "$MAPP" fetch -q --depth 1 origin main && git -C "$MAPP" checkout -q FETCH_HEAD -- kallkod scripts
 cd "$MAPP/app"
 [ -f .env ] || { cp env.exempel .env; chmod 600 .env; }
+# Nya inställningar läggs till vid en uppdatering. Värden som redan finns ändras aldrig.
+[ -z "$(tail -c1 .env)" ] || echo >> .env
+while IFS= read -r RAD; do
+  [[ "$RAD" =~ ^([A-Z_]+)= ]] && ! grep -q "^${BASH_REMATCH[1]}=" .env && echo "$RAD" >> .env || true
+done < env.exempel
 docker compose up -d --build --quiet-pull
 for _ in $(seq 30); do
   if docker exec fraganils-test python -c "import urllib.request as u;u.urlopen('http://127.0.0.1:8000/halsa')" 2>/dev/null; then
