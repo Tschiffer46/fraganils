@@ -339,7 +339,7 @@ class Test(unittest.TestCase):
         self.assertNotIn("Förklaringen gäller också", self.sida("/ortnamn/kavlinge/"))
         h = self.j("PUT", "ortnamn/kavlinge/platser", {**val, "version": d["version"]})
         s = self.sida("/ortnamn/kavlinge/")
-        self.assertIn("Kävlinge i Fläckebo socken, Västmanlands län", s)
+        self.assertIn("Kävlinge i Fläckebo, Västmanlands län", s)
         self.assertNotIn("Vet ej", s)
         self.assertEqual(I.hitta(json.loads(L.las("ortnamn.json")[0]), "kavlinge")["sections"], n["sections"])  # texten är orörd
         e = self.j("GET", "ortnamn/kavlinge/platser")
@@ -352,6 +352,12 @@ class Test(unittest.TestCase):
         self.j("PUT", "ortnamn/kavlinge/platser", {"huvud": d["huvud"], "p:x|1|2": "samma"}, 400)
         self.j("POST", f"angra/{h['id']}", {})
         self.assertEqual(L.las("ortnamn.json")[0], text)
+
+    def test_flyttad_plats_i_nyare_fil(self):
+        n = {"name": "Kävlinge", "sections": [{"text": "KÄVLINGE, Skåne"}], "platser": {"huvud": None, "annat": [], "samma": [
+            {"namn": "Kävlinge", "typ": "by, gård eller annan bebyggelse", "socken": "Fläckebo", "lan": "Västmanlands län", "e": 570300, "n": 6640100}]}}
+        las_register()
+        self.assertEqual([p["val"] for p in P.lista(n)["rader"] if p["socken"] == "Fläckebo"], ["samma"])
 
     def test_ny_fraga_om_en_viss_plats(self):
         las_register()
@@ -372,7 +378,7 @@ class Test(unittest.TestCase):
         h = self.j("POST", f"fragor/{f['id']}/svar", {**svar, "slug": "kavlinge"})
         s = self.sida("/ortnamn/kavlinge/")
         self.assertIn("En annan förklaring här.", s)
-        self.assertIn("Fläckebo socken", s)
+        self.assertIn("Fläckebo, Västmanlands län", s)
         self.j("POST", f"angra/{h['id']}", {})
 
     def test_ny_sida_stjal_inte_lankarna(self):

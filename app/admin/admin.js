@@ -141,7 +141,7 @@ function ursprung(finns, var_) {
   }).catch(() => { }); // listan är en hjälp, svaret går att skriva utan den
   return el("div", {}, plats, falten);
 }
-const platsnamn = p => [p.namn, p.socken && p.socken + " socken", p.lan].filter(Boolean).join(", ");
+const platsnamn = p => [p.namn, p.socken !== p.namn && p.socken, p.lan].filter(Boolean).join(", ");
 // Den tecknade assistenten. Syns bara när assistenten är inkopplad.
 const figur = () => { const d = el("div", { className: "figur", "aria-hidden": "true" }); d.innerHTML = '<svg viewBox="0 0 120 130"><path d="M14 128c0-34 18-46 46-46s46 12 46 46z" fill="#fff" stroke="#1B1914" stroke-width="4"/><path d="M48 82l12 20 12-20z" fill="#26402F" stroke="#1B1914" stroke-width="3"/><path d="M60 102v26" stroke="#1B1914" stroke-width="3"/><circle cx="60" cy="48" r="32" fill="#F0CFA8" stroke="#1B1914" stroke-width="4"/><path d="M27 46C24 14 44 6 62 8c22 1 34 14 31 38-6-4-9-12-10-18-14 8-38 8-50 4-1 6-3 11-6 14z" fill="#5B3A22" stroke="#1B1914" stroke-width="3"/><g fill="#fff" stroke="#1B1914" stroke-width="3"><circle cx="47" cy="51" r="11"/><circle cx="73" cy="51" r="11"/><path d="M58 51h4"/></g><circle cx="48" cy="52" r="3.5"/><circle cx="72" cy="52" r="3.5"/><path d="M50 69q10 7 20 0" fill="none" stroke="#1B1914" stroke-width="3" stroke-linecap="round"/><path d="M82 106h13v14H82z" fill="#E9C46A" stroke="#1B1914" stroke-width="3"/></svg>'; return d; };
 const kortlank = (till, rubrik, under) => el("a", { href: till, className: "kort" }, el("strong", {}, rubrik), under && el("span", {}, under));
@@ -340,7 +340,7 @@ async function platserna(slug) {
     const val = (v, t) => el("label", {}, el("input", { type: "radio", name: "p:" + p.id, value: v, checked: v === p.val }), el("span", {}, t));
     const knappar = el("div", { className: "trev", role: "radiogroup", "aria-label": "Ursprung för " + platsnamn(p) }, val("samma", "Samma ursprung"), val("annat", "Annat"), val("", "Vet ej"));
     const byt = el("button", { type: "button", className: "ljus liten", klick: () => { huvud.value = p.id; huvud.dispatchEvent(new Event("input", { bubbles: true })); } }, "Det är den här jag förklarar");
-    const ruta = el("div", { className: "kort plats", hidden: i >= 15 }, el("strong", {}, p.namn), el("span", {}, [p.typ, p.socken && p.socken + " socken", p.lan].filter(Boolean).join(", ")), p.namns && el("span", {}, `. ${p.namns} nämns i din text.`),
+    const ruta = el("div", { className: "kort plats", hidden: i >= 15 }, el("strong", {}, p.namn), el("span", {}, [p.typ, p.socken !== p.namn && p.socken, p.lan].filter(Boolean).join(", ")), p.namns && el("span", {}, `. ${p.namns} nämns i din text.`),
       el("p", { className: "markt" }, "Det här är platsen du förklarar"), knappar, el("div", { className: "rad" }, el("button", { type: "button", className: "ljus liten", klick: () => { visaPa(r); svg.scrollIntoView({ block: "center" }); } }, "Visa på kartan"), byt));
     const r = { p, prick, ruta, knappar, byt };
     prick.addEventListener("click", () => { visaAlla(ruta.hidden); visaPa(r); ruta.scrollIntoView({ block: "center" }); });

@@ -18,10 +18,10 @@ LANDSKAP = {"Skåne": "12", "Blekinge": "10", "Halland": "13", "Småland": "06 0
             "Bohuslän": "14", "Dalsland": "14", "Östergötland": "05", "Värmland": "17", "Närke": "18", "Södermanland": "04 01", "Sörmland": "04 01",
             "Uppland": "03 01", "Västmanland": "19 18", "Dalarna": "20", "Gästrikland": "21", "Hälsingland": "21", "Medelpad": "22",
             "Ångermanland": "22", "Jämtland": "23", "Härjedalen": "23", "Västerbotten": "24", "Norrbotten": "25", "Lappland": "24 25"}
-TYP = {"BEBTÄTTX": "tätort", "BEBTX": "by, gård eller annan bebyggelse", "TRAKTTX": "trakt", "VATTTX": "sjö", "VATTDRTX": "vattendrag",
+TYP = {"BEBTÄTTX": "tätort", "BEBTX": "by, gård eller annan bebyggelse", "TRAKTTX": "trakt", "VATTTX": "sjö eller annat vatten", "VATTDRTX": "vattendrag",
        "VATTDELTX": "del av sjö eller hav", "TERRTX": "namn i terrängen", "SANKTX": "sankmark", "ANLTX": "anläggning", "KYRKATX": "kyrka",
-       "NATTX": "naturskyddat område", "GLACIÄRTX": "glaciär", "SOCKENTX": "socken", "KOMMUNTX": "kommun"}
-VATTEN = {"sjö", "vattendrag", "del av sjö eller hav"}
+       "KULTURTX": "kulturplats", "NATTX": "naturskyddat område", "GLACIÄRTX": "glaciär", "SOCKENTX": "socken", "KOMMUNTX": "kommun"}
+VATTEN = {"sjö eller annat vatten", "vattendrag", "del av sjö eller hav"}
 RANG = {"tätort": 0, "by, gård eller annan bebyggelse": 1, "trakt": 2}
 VATTENLED = ("ån", "sjön", "viken", "bäcken", "fjärden", "älven", "tjärnen")  # Kävlinge -> Kävlingeån
 FALT = ("namn", "typ", "socken", "lan", "e", "n")
@@ -134,6 +134,11 @@ def avstand(a, b):
     return math.hypot(a["e"] - b["e"], a["n"] - b["n"])
 
 
+def _nara(p, q):
+    """Hur långt isär (meter) samma namn får stå och ändå räknas som samma plats."""
+    return 25000 if p["typ"] in VATTEN else 5000 if p["typ"] == q["typ"] == "tätort" else 2000
+
+
 def _sok(namnen):
     """Alla platser med något av namnen, och vatten som är bildade på dem. Dubbletter i registret slås ihop."""
     if not antal():
@@ -150,11 +155,14 @@ def _sok(namnen):
     ut, sedda = [], {}
     for p in sorted(r, key=lambda p: (RANG.get(p["typ"], 9), p["namn"], p["n"], p["e"])):
         vat = p["typ"] in VATTEN
-        if p.pop("norm") in vatten and not vat:
+        n = p.pop("norm")
+        if n in vatten and not vat:
             continue
+        if vat and n.endswith(("ån", "älven", "bäcken")):
+            p["typ"] = "vattendrag"
         # Samma namn står ofta flera gånger i registret, för olika kartor och längs hela vattendrag.
         grupp = sedda.setdefault((norm(p["namn"]), vat), [])
-        if any(avstand(p, q) < (25000 if vat else 2000) for q in grupp):
+        if any(avstand(p, q) < _nara(p, q) for q in grupp):
             continue
         grupp.append(p)
         ut.append(p)
@@ -172,25 +180,39 @@ def _socken_i(p, text):
     return bool(p["socken"]) and bool(re.search(rf"\b{re.escape(p['socken'])}s?\s+(?:socken|sn|s:n)\b", text, re.I))
 
 
+def _gissa(rader, ledtrad):
+    """Platsen Nils förklarar, om det finns ett enda rimligt val. Han ser gissningen och kan ändra den."""
+    forst = _lan_i(ledtrad)
+    ort = [p for p in rader if p["typ"] in ("tätort", "by, gård eller annan bebyggelse")]
+    vatten = [p for p in rader if p["typ"] in VATTEN]
+    if re.search(r"\b(sjö|sjön|sjönamn|älv|vattendrag|å)\b(?! och)", ledtrad[:60]) or not ort:
+        ort = vatten or ([] if ort else rader)
+    nara = [p for p in ort if _socken_i(p, ledtrad)] or ([p for p in ort if p["lan"] in forst[0][1]] if forst else ort)
+    for urval in ([p for p in nara if p["typ"] == "tätort"], [p for p in nara if norm(p["socken"]) == norm(p["namn"])], nara):
+        if len(urval) == 1:
+            return urval[0]
+        if urval:
+            nara = urval
+    return None
+
+
 def lista(ortnamn, extra=""):
     """Platserna för ett ortnamn i den ordning Martin och Nils har bestämt (docs/admin-design.md 4.6)."""
     sparat = ortnamn.get("platser") or {}
     val = {nyckel(p): u for u in ("samma", "annat") for p in sparat.get(u, [])}
     rader = {nyckel(p): p for p in [sparat.get("huvud"), *sparat.get("samma", []), *sparat.get("annat", [])] if p}
+    sparade = list(rader.values())
     for p in _sok([ortnamn["name"], *ortnamn.get("aliases", [])]):
-        rader.setdefault(nyckel(p), p)
+        # Flyttas ett namn lite i en nyare fil ska platsen Nils har markerat inte dyka upp två gånger.
+        if not any(q["namn"] == p["namn"] and (q["typ"] in VATTEN) == (p["typ"] in VATTEN) and avstand(p, q) < _nara(p, q) for q in sparade):
+            rader.setdefault(nyckel(p), p)
     rader = [{k: p.get(k, "") for k in FALT} for p in rader.values()]
     texter = " ".join(s["text"] for s in ortnamn["sections"])
     ledtrad = f"{ortnamn.get('region') or ''} {ortnamn['sections'][0]['text'][:200]}"
     huvud, gissat = sparat.get("huvud"), False
     if not huvud and rader:
-        forst = _lan_i(ledtrad)
-        land = [p for p in rader if p["typ"] not in VATTEN and nyckel(p) not in val]
-        nara = [p for p in land if _socken_i(p, ledtrad)] or [p for p in land if forst and p["lan"] in forst[0][1]]
-        tat = [p for p in nara if p["typ"] == "tätort"]
-        # Gissa bara när det finns ett enda rimligt val. Nils ser gissningen och kan ändra den.
-        kandidat = tat if len(tat) == 1 else nara if len(nara) == 1 else []
-        huvud, gissat = (kandidat[0], True) if kandidat else (None, False)
+        huvud = _gissa([p for p in rader if nyckel(p) not in val and norm(p["namn"]) == norm(ortnamn["name"])], ledtrad)
+        gissat = bool(huvud)
     namnda = _lan_i(f"{ortnamn.get('region') or ''} {texter}")
     for p in rader:
         k = nyckel(p)

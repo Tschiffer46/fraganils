@@ -18,7 +18,7 @@ BANNER = ('<div style="background:#8A3A1F;color:#fff;text-align:center;padding:8
 GALLER_OCKSA = """  {% if n.platser and n.platser.samma %}
   <section class="forms">
     <h2>Förklaringen gäller också</h2>
-    <p>{% for g in n.platser.samma|groupby("lan") %}{% if g.list|length == 1 %}{{ g.list[0].namn }}{% if g.list[0].socken %} i {{ g.list[0].socken }} socken{% endif %}, {{ g.grouper }}{% else %}{{ g.list|length }} platser i {{ g.grouper }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    <p>{% for g in n.platser.samma|groupby("lan") %}{% if g.list|length == 1 %}{{ g.list[0].namn }}{% if g.list[0].socken and g.list[0].socken != g.list[0].namn %} i {{ g.list[0].socken }}{% endif %}, {{ g.grouper }}{% else %}{{ g.list|length }} platser i {{ g.grouper }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
     <p class="src">Platserna kommer från ortnamnsregistret, © Lantmäteriet.</p>
   </section>
 
