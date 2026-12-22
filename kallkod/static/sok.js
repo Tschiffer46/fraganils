@@ -37,7 +37,7 @@
         if (!hits.length) {
           var li = document.createElement("li");
           var a = document.createElement("a");
-          a.href = root + "fraga/";
+          a.href = root + "fraga/?namn=" + encodeURIComponent(input.value.trim());
           a.textContent = "Inget svar än – fråga Nils om " + input.value.trim();
           li.appendChild(a); list.appendChild(li);
         }
