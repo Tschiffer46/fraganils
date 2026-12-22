@@ -55,8 +55,8 @@ Båda måste gå igenom utan fel. Annars blir pull requesten röd.
 
 ## Regler för innehållet
 
-- **Nils texter återges ordagrant.** Rätta inte stavning eller formuleringar i hans texter om inte Martin uttryckligen ber om det.
-- Personer som ställt frågor visas bara med förnamn. Byggskriptet sköter det, men skriv aldrig in efternamn själv.
+- **Nils texter återges ordagrant.** Vad som får rättas, och hur, står i `kallkod/CLAUDE.md`, avsnitt 1.
+- Personer som ställt frågor visas **så som de själva skrev sitt namn**. Det beslutade Nils den 20 december 2026. Korta inte namnen och lägg inte till något.
 - **Bilder:** förminska till högst 1600 px på längsta sidan och under 600 kB (JPEG, kvalitet ca 80) innan du lägger in dem i `kallkod/static/`. Använd filnamn med små bokstäver, utan å/ä/ö och mellanslag, t.ex. `nils-ystad-1972.jpg`. Skriv alltid en bildtext och en alt-text. Fråga Martin vem som tagit bilden om det är oklart.
 - Alla interna länkar ska vara relativa, som i befintliga mallar.
 - Ändra inte adresserna (sökvägarna) till befintliga sidor. Gamla länkar från qvistig.se måste fortsätta fungera.
