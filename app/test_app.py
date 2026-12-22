@@ -1,8 +1,8 @@
 """Kör: python3 -m unittest app.test_app"""
-import base64, hashlib, json, os, pathlib, urllib.error,  subprocess, sys, tempfile, unittest
+import base64, hashlib, json, os, pathlib, sqlite3, struct, subprocess, sys, tempfile, unittest, urllib.error, zipfile
 os.environ.update(DATA=tempfile.mkdtemp(), OSAKER_KAKA="1", TESTLAGE="1")
 os.environ.pop("ANTHROPIC_API_KEY", None)
-from . import innehall as I, lagring as L, server as S  # noqa: E402
+from . import innehall as I, lagring as L, platser as P, server as S  # noqa: E402
 
 ROT = pathlib.Path(__file__).resolve().parent.parent
 H = {"X-Fraganils": "1"}
@@ -13,6 +13,36 @@ def klient(vem="Thomas"):
     vag = S.ny_lank(vem).replace(L.BAS_URL, "")
     assert c.get(vag).status_code == 200 and c.post(vag).status_code == 303
     return c
+
+
+def gpkg(fil, rader, srs=3006, falt=("ortnamn", "detaljtyp", "sockenstadnamn", "lanskod")):
+    """En låtsasfil i samma format som Lantmäteriets. Raderna är (namn, typ, socken, län, öst, nord)."""
+    c = sqlite3.connect(fil)
+    c.execute("create table gpkg_contents(table_name text, data_type text)")
+    c.execute("create table gpkg_geometry_columns(table_name text, column_name text, srs_id int)")
+    c.execute("insert into gpkg_contents values('ortnamn','features')")
+    c.execute("insert into gpkg_geometry_columns values('ortnamn','geom',?)", (srs,))
+    c.execute(f"create table ortnamn(fid integer primary key, geom blob, {','.join(falt)})")
+    for i, (*text, e, n) in enumerate(rader):
+        punkt = struct.pack("<BIdd", 1, 1, e, n)
+        if i % 3 == 1:  # MultiPoint med ram, för att prova båda varianterna
+            punkt = struct.pack("<4d", e, e, n, n) + struct.pack("<BII", 1, 4, 1) + punkt
+        c.execute("insert into ortnamn values(null,?,?,?,?,?)", (b"GP\0" + bytes([1 | (2 if i % 3 == 1 else 0)]) + struct.pack("<i", srs) + punkt, *text))
+    c.commit()
+    c.close()
+
+
+REGISTER = [("Kävlinge", "BEBTX", "Kävlinge", "12", 383500, 6184500), ("Kävlinge", "BEBTÄTTX", "Kävlinge", "12", 383000, 6184000),
+            ("Kävlinge", "BEBTX", "Fläckebo", "19", 570000, 6640000), ("Kävlinge", "BEBTX", "Hörby", "12", 420000, 6190000),
+            ("Kävlingeån", "VATTDRTX", "Kävlinge", "12", 385000, 6183000), ("Kävlingeån", "VATTDRTX", "Löddeköpinge", "12", 379000, 6182000),
+            ("Kävlinge kyrka", "KYRKATX", "Kävlinge", "12", 383200, 6184100), ("Lund", "BEBTÄTTX", "Lund", "12", 386000, 6175000)]
+REGISTER += [("Berga", "BEBTX", f"Socken{i}", "08", 520000 + i * 5000, 6300000 + i * 3000) for i in range(20)] + [("Berga", "BEBTÄTTX", "Högsby", "08", 560000, 6340000)]
+
+
+def las_register():
+    with tempfile.TemporaryDirectory() as t:
+        gpkg(t + "/a.gpkg", REGISTER)
+        return P.las_in(t + "/a.gpkg")
 
 
 class Test(unittest.TestCase):
@@ -197,7 +227,7 @@ class Test(unittest.TestCase):
         self.j("PUT", "ortnamn/kavlinge", {**self.j("GET", "ortnamn/kavlinge"), "former": "utan årtal"}, 400)
         self.j("POST", "ortnamn", {"namn": "Berga", "plats": "Småland", "text": "BERGA av 'berg'."})
         self.j("POST", "ortnamn", {"namn": "Berga", "plats": "Uppland", "text": "BERGA igen."})
-        self.assertIn("BERGA igen.", self.sida("/ortnamn/berga-2/"))
+        self.assertIn("BERGA igen.", self.sida("/ortnamn/berga-uppland/"))
         d = self.j("GET", "text/bakom_namnet")
         self.j("PUT", "text/bakom_namnet", {"text": d["text"] + "\n\nNY RAD I PROVET HÄR", "version": d["version"]})
         self.assertIn("provet", self.sida("/bakom-namnet/").lower())
@@ -218,8 +248,9 @@ class Test(unittest.TestCase):
         L.kor("delete from besok")
         for v, ua in (("/ortnamn/kavlinge/", W), ("/ortnamn/kavlinge/", W), ("/", W), ("/", {"User-Agent": "Googlebot"}), ("/finns-inte", W), ("/static/site.css", W), ("/", {**W, "Sec-Fetch-Dest": "iframe"})):
             self.c.get(v, headers=v and ua)
+        self.c.get("/ortnamn/", headers={**W, "Referer": L.BAS_URL + "/"})  # klick inne på sidan är inget nytt besök
         s = self.j("GET", "start")["statistik"]
-        self.assertEqual((s["idag"], s["manad"], s["mest"]), (3, 3, "Kävlinge"))
+        self.assertEqual((s["sidor"], s["besok"], s["mest"]), (4, 3, {"namn": "Kävlinge", "antal": 2}))
 
     def test_anteckningar_och_samtal_ar_privata(self):
         self.j("PUT", "anteckningar", {"text": "Hemligt"})
@@ -272,6 +303,110 @@ class Test(unittest.TestCase):
         self.j("POST", "ortnamn", {"namn": "Kista", "slug": "", "text": "En annan Kista."})
         self.assertIn("En annan Kista.", self.sida("/ortnamn/kista-2/"))
         self.assertIn("Samma ursprung, mer text.", self.sida("/ortnamn/kista/"))
+
+    def test_register_las_in(self):
+        self.assertEqual(las_register(), len(REGISTER))
+        with tempfile.TemporaryDirectory() as t:
+            gpkg(t + "/b.gpkg", REGISTER[:3], falt=("NAMN", "OBJEKTTYP", "sockennamn", "kommunkod"))
+            with zipfile.ZipFile(t + "/b.zip", "w") as z:
+                z.write(t + "/b.gpkg", "ortnamn_sverige.gpkg")
+            self.assertEqual(P.las_in(t + "/b.zip"), 3)
+            las_register()
+            gpkg(t + "/c.gpkg", REGISTER, srs=3021)
+            pathlib.Path(t + "/d.gpkg").write_text("<html>Logga in</html>")
+            gpkg(t + "/e.gpkg", REGISTER, falt=("a", "b", "c", "d"))
+            for f in "cde":
+                with self.assertRaises(I.Fel):
+                    P.las_in(f"{t}/{f}.gpkg")
+            self.assertEqual(P.antal(), len(REGISTER))  # den gamla listan gäller fortfarande
+        self.assertEqual([p.name for p in L.DATA.iterdir() if p.name.startswith("tmp")], [])
+
+    def test_platser_samma_annat_vet_ej(self):
+        las_register()
+        L.spara("ortnamn.json", (ROT / "kallkod/content/ortnamn.json").read_text(encoding="utf-8"), None, "Thomas", "prov")
+        text = L.las("ortnamn.json")[0]
+        n = I.hitta(json.loads(text), "kavlinge")
+        d = self.j("GET", "ortnamn/kavlinge/platser")
+        r = d["rader"]
+        # Tätorten i Skåne är huvudpost, Västmanland nämns i texten, dubbletterna är borta och kyrkan är inte med.
+        self.assertEqual([(p["namn"], p["socken"]) for p in r], [("Kävlinge", "Kävlinge"), ("Kävlinge", "Hörby"), ("Kävlinge", "Fläckebo"), ("Kävlingeån", "Löddeköpinge")])
+        self.assertTrue(r[0]["huvud"] and d["gissat"])
+        vast = next(p for p in r if p["socken"] == "Fläckebo")
+        self.assertEqual(vast["namns"], "Västmanland")
+        val = {"huvud": d["huvud"], "p:" + vast["id"]: "samma", "p:" + r[-1]["id"]: "annat"}
+        p = self.j("PUT", "ortnamn/kavlinge/platser", {**val, "version": d["version"], "prov": True})
+        self.assertIn("Förklaringen gäller också", self.sida(p["url"]))
+        self.assertNotIn("Förklaringen gäller också", self.sida("/ortnamn/kavlinge/"))
+        h = self.j("PUT", "ortnamn/kavlinge/platser", {**val, "version": d["version"]})
+        s = self.sida("/ortnamn/kavlinge/")
+        self.assertIn("Kävlinge i Fläckebo socken, Västmanlands län", s)
+        self.assertNotIn("Vet ej", s)
+        self.assertEqual(I.hitta(json.loads(L.las("ortnamn.json")[0]), "kavlinge")["sections"], n["sections"])  # texten är orörd
+        e = self.j("GET", "ortnamn/kavlinge/platser")
+        self.assertFalse(e["gissat"])
+        self.assertEqual({p["val"] for p in e["rader"]}, {"", "samma", "annat"})
+        # Markeringarna finns kvar även om registret försvinner.
+        P._fil().unlink()
+        self.assertEqual(len(self.j("GET", "ortnamn/kavlinge/platser")["rader"]), 3)
+        self.j("PUT", "ortnamn/kavlinge/platser", {"huvud": "x|1|2"}, 400)
+        self.j("PUT", "ortnamn/kavlinge/platser", {"huvud": d["huvud"], "p:x|1|2": "samma"}, 400)
+        self.j("POST", f"angra/{h['id']}", {})
+        self.assertEqual(L.las("ortnamn.json")[0], text)
+
+    def test_ny_fraga_om_en_viss_plats(self):
+        las_register()
+        self.c.post("/api/fraga", data={"namn": "Kävlinge", "var": "Västmanland", "fornamn": "Bo"})
+        f = self.j("GET", "fragor")["fragor"][0]
+        d = self.j("GET", "ortnamn/kavlinge/platser?plats=V%C3%A4stmanland")
+        self.assertEqual(d["rader"][0]["socken"], "Fläckebo")  # den frågan gäller står först
+        svar = {"text": "En annan förklaring här.", "namn": "Kävlinge", "plats": "Västmanland", "slug": "", "finns": "kavlinge", "plats_id": d["rader"][0]["id"]}
+        fore = self.sida("/ortnamn/kavlinge/")
+        self.j("POST", f"fragor/{f['id']}/svar", {**svar, "plats_id": d["huvud"], "slug": "kavlinge", "prov": True})
+        h = self.j("POST", f"fragor/{f['id']}/svar", svar)
+        self.assertIn("En annan förklaring här.", self.sida("/ortnamn/kavlinge-vastmanland/"))
+        self.assertEqual(fore.split("<nav class=\"related")[0], self.sida("/ortnamn/kavlinge/").split("<nav class=\"related")[0])
+        namn = json.loads(L.las("ortnamn.json")[0])
+        self.assertEqual(I.hitta(namn, "kavlinge")["platser"]["annat"][0]["socken"], "Fläckebo")
+        self.assertEqual(I.hitta(namn, "kavlinge-vastmanland")["platser"]["huvud"]["socken"], "Fläckebo")
+        self.j("POST", f"angra/{h['id']}", {})
+        h = self.j("POST", f"fragor/{f['id']}/svar", {**svar, "slug": "kavlinge"})
+        s = self.sida("/ortnamn/kavlinge/")
+        self.assertIn("En annan förklaring här.", s)
+        self.assertIn("Fläckebo socken", s)
+        self.j("POST", f"angra/{h['id']}", {})
+
+    def test_ny_sida_stjal_inte_lankarna(self):
+        """Skriver Nils KÄVLINGE i en annan text ska länken gå till den gamla sidan även när ett nytt Kävlinge finns."""
+        h1 = self.j("POST", "ortnamn", {"namn": "Provort", "text": "Se KÄVLINGE."})
+        h2 = self.j("POST", "ortnamn", {"namn": "Kävlinge", "slug": "", "plats": "Halland", "text": "Annan."})
+        self.assertIn("ortnamn/kavlinge/\">KÄVLINGE", self.sida("/ortnamn/provort/"))
+        for h in (h2, h1):
+            self.j("POST", f"angra/{h['id']}", {})
+
+    def test_skicka_lanken_och_fraga_martin(self):
+        self.c.post("/api/fraga", data={"namn": "Kävlinge", "fornamn": "Pia", "epost": "pia@exempel.se"})
+        f = self.j("GET", "fragor")["fragor"][0]
+        self.assertEqual(f["finns"][0]["ar"], "2020")
+        text = L.las("ortnamn.json")
+        self.j("POST", f"fragor/{f['id']}/lank", {"slug": "kavlinge"})
+        self.assertEqual(L.las("ortnamn.json"), text)
+        self.assertIn("/ortnamn/kavlinge/", L.fraga("select text from utskick where till='pia@exempel.se'")[0]["text"])
+        self.j("POST", f"fragor/{f['id']}/lank", {"slug": "kavlinge"}, 400)
+        self.j("POST", "martin", {"text": "Hur gör jag?"})
+        self.assertEqual(L.fraga("select till, resultat from utskick order by id desc limit 1")[0], {"till": "Martin", "resultat": "inte skickat (testläge)"})
+        self.j("POST", "martin", {"text": " "}, 400)
+
+    def test_ordning_i_ortnamnslistan(self):
+        L.kor("update fragor set status='undanlagd' where status='ny'")
+        self.c = klient("Nils")
+        d = self.j("GET", "ortnamn/tyreso") if any(n["slug"] == "tyreso" for n in self.j("GET", "ortnamn")["namn"]) else None
+        slug = "tyreso" if d else "kista"
+        d = d or self.j("GET", "ortnamn/kista")
+        h = self.j("PUT", f"ortnamn/{slug}", {**d, "plats": "Provplats"})
+        self.c.post("/api/fraga", data={"namn": "Kävlinge"})
+        n = self.j("GET", "ortnamn")["namn"]
+        self.assertEqual((n[0]["slug"], n[0]["ny"], n[1]["slug"], n[1]["senast"]), ("kavlinge", True, slug, True))
+        self.j("POST", f"angra/{h['id']}", {})
 
     def test_kod_i_text_stoppas(self):
         self.j("POST", "ortnamn", {"namn": "Skurk", "text": "x</script><script>alert(1)</script>"}, 400)

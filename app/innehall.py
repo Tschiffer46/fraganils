@@ -167,9 +167,13 @@ def nytt_ortnamn(namn, d, datum, sort="fraga", fragare=None):
     if not bas:
         raise Fel("Ortnamnet måste innehålla bokstäver.")
     upptagna, i = {x["slug"] for x in namn}, 2
-    while slug in upptagna:  # samma namn på flera platser, till exempel Berga
+    if slug in upptagna and slugify(d.get("plats") or ""):  # samma namn på flera platser: /ortnamn/berga-uppland/
+        slug = bas = f"{bas}-{slugify(d['plats'])}"[:60].strip("-")
+    while slug in upptagna:
         slug, i = f"{bas}-{i}", i + 1
-    namn.append({"name": n[0].upper() + n[1:], "slug": slug, "aliases": [],
+    # Finns namnet redan läggs den nya sidan före. Då går länkarna i Nils andra texter fortfarande till den gamla sidan.
+    plats = next((j for j, x in enumerate(namn) if x["name"].upper() == n.upper()), len(namn))
+    namn.insert(plats, {"name": n[0].upper() + n[1:], "slug": slug, "aliases": [],
                  "region": rad(d.get("plats"), "Platsen", tom=True) or None,
                  "old_forms": former(d.get("former")), "sections": [_delar(d, datum, sort, fragare)]})
     return slug

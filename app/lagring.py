@@ -15,6 +15,16 @@ LAS = threading.RLock()
 BANNER = ('<div style="background:#8A3A1F;color:#fff;text-align:center;padding:8px 16px;font-weight:700">TESTVERSION. '
           'Inget här syns på fraganils.se. <a style="color:#fff" href="/admin/" target="_top">Till skrivbordet</a></div>')
 
+GALLER_OCKSA = """  {% if n.platser and n.platser.samma %}
+  <section class="forms">
+    <h2>Förklaringen gäller också</h2>
+    <p>{% for g in n.platser.samma|groupby("lan") %}{% if g.list|length == 1 %}{{ g.list[0].namn }}{% if g.list[0].socken %} i {{ g.list[0].socken }} socken{% endif %}, {{ g.grouper }}{% else %}{{ g.list|length }} platser i {{ g.grouper }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    <p class="src">Platserna kommer från ortnamnsregistret, © Lantmäteriet.</p>
+  </section>
+
+  {% endif %}
+"""
+
 SCHEMA = """
 create table if not exists dokument(namn text primary key, text text not null, version integer not null);
 create table if not exists historik(id integer primary key, namn text, fore text, vem text, nar text, vad text, fraga integer, angrad integer default 0);
@@ -100,6 +110,14 @@ def _anpassa_mallar(kalla):
     # Fälla för skräppostrobotar: människor ser inte fältet, robotar fyller i det.
     ny = re.sub(r'(<form class="ask"[^>]*>)', r'\1\n    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Lämna tomt<input name="webbplats" tabindex="-1" autocomplete="off"></label></div>', ny, count=1)
     p.write_text(ny, encoding="utf-8")
+    # "Förklaringen gäller också" visas på ortnamnets sida när Nils har markerat fler platser.
+    p = kalla / "templates" / "namn.html"
+    t = p.read_text(encoding="utf-8")
+    if "n.platser" not in t:
+        fore = next((x for x in ("  {% if timeline %}", '  <div class="cta">') if x in t), None)
+        if not fore:
+            raise Fel("Sidan för ortnamn har byggts om så att servern inte känner igen den. Säg till Thomas.")
+        p.write_text(t.replace(fore, GALLER_OCKSA + fore, 1), encoding="utf-8")
 
 
 def bygg(andrade):

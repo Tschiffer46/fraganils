@@ -3,7 +3,7 @@ import datetime, functools, hashlib, html, io, json, os, re, secrets, smtplib, s
 from email.message import EmailMessage
 from flask import Flask, Response, abort, g, jsonify, redirect, request, send_from_directory
 from werkzeug.utils import safe_join
-from . import assistent, innehall as I, kopia, lagring as L
+from . import assistent, innehall as I, kopia, lagring as L, platser as P
 from .innehall import Fel
 
 app = Flask(__name__, static_folder=None)
@@ -220,15 +220,16 @@ def adminfil(p):
 
 @api("start")
 def start():
-    igar = (L.nu() - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
-    manad = (L.nu() - datetime.timedelta(days=30)).strftime("%Y-%m-%d")
-    summa = lambda fran, till: L.fraga("select coalesce(sum(antal),0) as n from besok where dag>=? and dag<=?", fran, till)[0]["n"]
-    mest = L.fraga("select vag from besok where dag>=? and vag like '/ortnamn/_%' group by vag order by sum(antal) desc, vag limit 1", manad)
+    dag = lambda bak: (L.nu() - datetime.timedelta(days=bak)).strftime("%Y-%m-%d")
+    summa = lambda villkor: L.fraga(f"select coalesce(sum(antal),0) as n from besok where dag>=? and {villkor}", dag(6))[0]["n"]
+    mest = L.fraga("select vag, sum(antal) as n from besok where dag>=? and vag like '/ortnamn/_%' group by vag order by n desc, vag limit 1", dag(6))
     namn = {n["slug"]: n["name"] for n in json.loads(L.las("ortnamn.json")[0])} if mest else {}
-    return {"statistik": {"idag": summa(L.nu().strftime("%Y-%m-%d"), "9999"), "igar": summa(igar, igar), "manad": summa(manad, "9999"),
-                          "mest": namn.get(mest[0]["vag"].split("/")[2]) if mest else None},
-            "vem": g.vem, "nya": L.fraga("select count(*) as n from fragor where status='ny'")[0]["n"],
-            "assistent": assistent.pa(), "test": L.TEST, "kategorier": I.KATEGORIER, "texter": TEXTER}
+    mest = [{"namn": namn[m["vag"].split("/")[2]], "antal": m["n"]} for m in mest if m["vag"].split("/")[2] in namn]
+    nya = {r["typ"]: r["n"] for r in L.fraga("select typ, count(*) as n from fragor where status='ny' group by typ")}
+    return {"statistik": {"sidor": summa("vag!='#besok'"), "besok": summa("vag='#besok'"), "mest": mest[0] if mest else None,
+                          "svar": L.fraga("select count(*) as n from historik where fraga is not null and angrad=0 and nar>=?", L.nu().strftime("%Y-%m-01"))[0]["n"]},
+            "vem": g.vem, "fragor": nya.get("fraga", 0), "kommentarer": nya.get("kommentar", 0),
+            "platser": P.antal(), "assistent": assistent.pa(), "test": L.TEST, "kategorier": I.KATEGORIER, "texter": TEXTER}
 
 
 @api("fragor")
@@ -237,9 +238,49 @@ def fragor():
     rader = L.fraga("select * from fragor order by id desc limit 300")
     for r in rader:
         s = I.slugify(r["namn"])
-        r["finns"] = [{"slug": n["slug"], "namn": n["name"], "plats": n["region"] or ""} for n in namn
+        r["finns"] = [{"slug": n["slug"], "namn": n["name"], "plats": n["region"] or "", "ar": max([x["date"] or "" for x in n["sections"]] or [""])[:4]} for n in namn
                       if I.slugify(n["name"]) == s or s in [I.slugify(a) for a in n["aliases"]]]
     return {"fragor": rader, "version": L.las("ortnamn.json")[1]}
+
+
+def svar_i(namn, d, idag, **arg):
+    """Lägger svaret på sidan som finns eller på en ny sida, och markerar platsen på den sida som fanns."""
+    slug = I.mer_om_ortnamn(namn, d["slug"], d, idag, **arg) if d.get("slug") else I.nytt_ortnamn(namn, d, idag, **arg)
+    if d.get("plats_id") and d.get("finns"):
+        gammal = I.hitta(namn, d.get("slug") or d["finns"])
+        lista = P.lista(gammal)
+        if d.get("slug") and d["plats_id"] == lista["huvud"]:
+            return slug  # frågan gällde just den plats Nils redan förklarar
+        if d["plats_id"] == lista["huvud"] and not lista["gissat"]:
+            raise Fel("Den platsen är den som sidan redan förklarar. Välj ”Samma ursprung” eller en annan plats.")
+        huvud = "" if d["plats_id"] == lista["huvud"] else lista["huvud"]
+        P.satt(gammal, huvud, {d["plats_id"]: "samma" if d.get("slug") else "annat"})
+        if not d.get("slug"):
+            P.satt(I.hitta(namn, slug), d["plats_id"], {})
+    return slug
+
+
+@api("fragor/<int:i>/lank", ["POST"])
+def skicka_lanken(i):
+    """Svaret finns redan: frågeställaren får länken och Nils befintliga text."""
+    r = L.fraga("select * from fragor where id=? and status!='besvarad'", i)
+    if not r:
+        raise Fel("Frågan är redan besvarad.")
+    r, n = r[0], I.hitta(json.loads(L.las("ortnamn.json")[0]), indata().get("slug"))
+    L.kor("update fragor set status='besvarad', slug=? where id=?", n["slug"], i)
+    if r["epost"]:
+        mejla(r["epost"], f"Nils har redan svarat om {n['name']}",
+              f"Hej{' ' + r['fran'] if r['fran'] else ''}!\n\nDu skrev till Fråga Nils om {r['namn']}. Nils Hörnqvist har redan förklarat namnet. Läs svaret här:\n{L.BAS_URL}/ortnamn/{n['slug']}/\n\nVänliga hälsningar\nFråga Nils")
+    return {}
+
+
+@api("martin", ["POST"])
+def till_martin():
+    text = I.krav(indata().get("text"), "Meddelandet", 10000)
+    if not L.TEST and not os.environ.get("MARTIN_EPOST"):
+        raise Fel("Martins e-postadress är inte inlagd än. Säg till Thomas.")
+    mejla(os.environ.get("MARTIN_EPOST") or "Martin", f"Fråga från {g.vem} på skrivbordet", f"{g.vem} skriver:\n\n{text}")
+    return {}
 
 
 @api("fragor/<int:i>/svar", ["POST"])
@@ -252,7 +293,7 @@ def svara(i):
         raise Fel("Frågan är redan besvarad. Ändra svaret under Ortnamn.")
     fraga_ = r["typ"] == "fraga"
     arg = dict(sort="fraga" if fraga_ else "inlagg", fragare=(r["fran"] or None) if fraga_ else None)
-    slug = I.mer_om_ortnamn(namn, d["slug"], d, idag, **arg) if d.get("slug") else I.nytt_ortnamn(namn, d, idag, **arg)
+    slug = svar_i(namn, d, idag, **arg)
     ut = spara("ortnamn.json", I.json_text(namn), d, f"Svarade om {I.hitta(namn, slug)['name']}", f"/ortnamn/{slug}/", fraga_id=i, slug=slug)
     if not d.get("prov") and r["epost"]:
         mejla(r["epost"], f"Nils har svarat om {r['namn']}",
@@ -274,10 +315,19 @@ def ortnamn():
     text, version = L.las("ortnamn.json")
     namn = json.loads(text)
     if request.method == "GET":
-        return {"version": version, "namn": sorted(({"slug": n["slug"], "namn": n["name"], "plats": n["region"] or ""} for n in namn),
-                                                   key=lambda n: n["namn"].lower().replace("å", "{").replace("ä", "|").replace("ö", "}"))}
+        # Ordning: namn med nya frågor, namn man själv ändrade senast, resten A–Ö.
+        nya = {I.slugify(r["namn"]) for r in L.fraga("select namn from fragor where status='ny'")}
+        senast = []
+        for h_ in L.fraga("select vad from historik where vem=? and namn='ortnamn.json' and angrad=0 order by id desc limit 60", g.vem):
+            m = re.match(r"(?:Svarade om|Skrev mer om|Nytt ortnamn:|Ändrade|Platserna för) (.+)", h_["vad"])
+            if m and m[1] not in senast:
+                senast.append(m[1])
+        plats = {n: i for i, n in enumerate(senast[:10])}
+        rad = lambda n: {"slug": n["slug"], "namn": n["name"], "plats": n["region"] or "", "ny": I.slugify(n["name"]) in nya, "senast": n["name"] in plats}
+        return {"version": version, "namn": sorted(map(rad, namn), key=lambda n: (
+            not n["ny"], plats.get(n["namn"], 99), n["namn"].lower().replace("å", "{").replace("ä", "|").replace("ö", "}")))}
     d, idag = indata(), L.nu().strftime("%Y-%m-%d")
-    slug = I.mer_om_ortnamn(namn, d["slug"], d, idag, sort="lista") if d.get("slug") else I.nytt_ortnamn(namn, d, idag, sort="lista")
+    slug = svar_i(namn, d, idag, sort="lista")
     return spara("ortnamn.json", I.json_text(namn), d, f"{'Skrev mer om' if d.get('slug') else 'Nytt ortnamn:'} {I.hitta(namn, slug)['name']}", f"/ortnamn/{slug}/")
 
 
@@ -292,6 +342,18 @@ def ett_ortnamn(slug):
     d = indata()
     I.andra_ortnamn(namn, slug, d)
     return spara("ortnamn.json", I.json_text(namn), d, f"Ändrade {n['name']}", f"/ortnamn/{slug}/")
+
+
+@api("ortnamn/<slug>/platser", ["GET", "PUT"])
+def platser(slug):
+    text, version = L.las("ortnamn.json")
+    namn = json.loads(text)
+    n = I.hitta(namn, slug)
+    if request.method == "GET":
+        return {"version": version, "namn": n["name"], **P.lista(n, I.rad(request.args.get("plats"), "Platsen", tom=True))}
+    d = indata()
+    P.satt(n, d.get("huvud") or "", {k[2:]: v for k, v in d.items() if k.startswith("p:")})
+    return spara("ortnamn.json", I.json_text(namn), d, f"Platserna för {n['name']}", f"/ortnamn/{slug}/")
 
 
 SIDA = {"limerickar": "/limerickar/", "fundror": "/fundror/", "minifakta": "/mini-fakta/"}
@@ -414,7 +476,7 @@ def utskick():
     return {"utskick": L.fraga("select * from utskick order by id desc limit 50"),
             "enheter": [{**e, "har": e["id"] == g.session} for e in
                         L.fraga("select rowid as id, vem, enhet, senast from sessioner where utgar>? order by vem, senast desc", L.tid())],
-            "kopia": kopia.pa(), "kopior": L.fraga("select * from kopior order by id desc limit 5")}
+            "platser": P.antal(), "kopia": kopia.pa(), "kopior": L.fraga("select * from kopior order by id desc limit 5")}
 
 
 @api("enheter/<int:i>", ["DELETE"])
@@ -483,8 +545,11 @@ def rakna():
     """Räknar lästa sidor per dag. Inga kakor, inga IP-adresser, inget om vem som läser."""
     if ROBOT.search(request.headers.get("User-Agent", "")) or (g.vem and not L.TEST):
         return
+    # Ett besök är när någon kommer in utifrån, inte när man klickar vidare på sidan.
+    inifran = (request.headers.get("Referer") or "").startswith((L.BAS_URL + "/", request.host_url))
     try:
-        L.kor("insert into besok values(?,?,1) on conflict(dag,vag) do update set antal=antal+1", L.nu().strftime("%Y-%m-%d"), request.path)
+        for vag in [request.path] + ([] if inifran else ["#besok"]):
+            L.kor("insert into besok values(?,?,1) on conflict(dag,vag) do update set antal=antal+1", L.nu().strftime("%Y-%m-%d"), vag)
     except Exception as e:  # statistiken får aldrig stoppa sidan
         print("STATISTIKFEL", e, flush=True)
 

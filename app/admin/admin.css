@@ -23,12 +23,27 @@ fieldset{border:0;padding:0;margin:26px 0}legend{font-weight:700;padding:0;margi
 .val input{width:34px;height:34px;flex:none;accent-color:var(--gron)}.val:has(:checked){border-color:var(--gron);background:#DDEBDD}
 .val strong{display:block}
 .kort{display:block;width:100%;background:#fff;color:var(--text);border:3px solid var(--linje);border-radius:18px;padding:20px 24px;margin:0 0 16px;text-decoration:none;white-space:pre-line}
-.kort:hover{background:var(--sand)}
+a.kort:hover{background:var(--sand)}
 .kort strong{display:block;font-size:28px}.kort span{color:var(--dov)}
-.stora{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:30px 0}
-.stora a{display:flex;align-items:center;justify-content:center;min-height:110px;font-size:30px;border-radius:22px}
+.stora{display:grid;gap:16px;margin:24px 0}
+.stora a{display:flex;align-items:center;justify-content:center;min-height:92px;font-size:28px;border-radius:22px}
 .stora b{background:var(--guld);color:var(--text);border-radius:24px;padding:4px 18px;margin-left:14px}
 .statistik{text-align:center;background:var(--sand);border-radius:18px;padding:16px 22px}
+.statistik p{margin:0}
+.halsning{display:flex;gap:28px;align-items:center;justify-content:center;margin:34px 0 10px}.halsning h1,.halsning p{text-align:left;margin-bottom:.3em}.halsning h1{font-size:clamp(34px,5vw,46px)}
+.figur{width:130px;flex:none;margin:0 auto 10px}.figur svg{display:block;width:100%}.halsning .figur{margin:0}
+.gul{background:#FFF7D1}.citat{margin:14px 0 0}.redan{background:var(--sand);border-radius:14px;padding:14px 20px;margin:16px 0 0}
+.kort .rad{margin:20px 0 0;justify-content:flex-start}.liten{font-size:24px;padding:10px 24px;min-height:60px}
+[hidden]{display:none!important}
+.karta{display:block;height:min(80vh,820px);max-width:100%;margin:20px auto;background:#D5E3EB;border:3px solid var(--linje);border-radius:18px}
+.karta .land{fill:#F1F3E4;stroke:var(--linje);stroke-width:3}
+.karta circle{cursor:pointer;stroke:#1B1914;stroke-width:3;fill:#B9B4A8}.karta circle[data-val=huvud]{fill:var(--guld);r:18px;stroke-width:5}.karta circle[data-val=samma]{fill:#2F7D4F}.karta circle[data-val=annat]{fill:#fff;stroke:var(--rost);stroke-width:6}.karta circle.vald{r:26px;stroke-width:8}
+.tecken{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center}.tecken i{display:inline-block;width:26px;height:26px;border-radius:50%;border:3px solid #1B1914;margin-right:10px;vertical-align:-4px;background:#B9B4A8}
+.tecken [data-val=huvud]{background:var(--guld)}.tecken [data-val=samma]{background:#2F7D4F}.tecken [data-val=annat]{background:#fff;border:5px solid var(--rost)}
+.plats .markt{display:none;font-weight:700;margin:12px 0 0}.plats[data-val=huvud]{background:#FFF7D1}.plats[data-val=huvud] .markt{display:block}.plats[data-val=samma]{background:#DDEBDD}.plats.vald{outline:6px solid var(--guld)}
+.trev{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.plats[data-val=annat]{border-color:var(--rost)}.trev label{position:relative;margin:0;font-weight:400;flex:1 1 auto;cursor:pointer}
+.trev input{position:absolute;opacity:0;width:1px;height:1px}.trev span{display:block;text-align:center;color:var(--text);background:#fff;border:3px solid var(--linje);border-radius:16px;padding:12px 20px}
+.trev :checked+span{background:var(--gron);border-color:var(--gron);color:#fff;font-weight:700}.trev :focus-visible+span{outline:5px solid var(--guld);outline-offset:3px}
 .fraga{background:var(--sand);border-radius:18px;padding:24px 28px;margin-bottom:28px;white-space:pre-line}
 .fraga p:last-child,.klart p:last-child,.fel p:last-child{margin:0}
 .klart{background:#DDEBDD;border:4px solid var(--gron);border-radius:18px;padding:24px 28px;margin-bottom:28px;text-align:center}
@@ -37,4 +52,4 @@ details{margin:26px 0}summary{cursor:pointer;font-weight:700;padding:14px 0;colo
 iframe{width:100%;height:70vh;border:4px solid var(--gron);border-radius:14px;background:#fff}
 .svar{white-space:pre-line}.du{background:var(--sand);border-radius:18px;padding:20px 26px;margin:28px 0 20px;white-space:pre-line}
 .mitt{text-align:center}ul{padding-left:1.2em}li{margin-bottom:.5em}
-@media(max-width:600px){.rad>*{width:100%}.stora a{min-height:84px;font-size:26px}}
+@media(max-width:600px){.rad>*{width:100%}.halsning{flex-direction:column}.halsning h1,.halsning p{text-align:center}.trev label{flex-basis:100%}.stora a{min-height:84px;font-size:26px}}
