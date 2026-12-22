@@ -9,6 +9,9 @@ En separat instans på **test.fraganils.se**. Dagens sajt på fraganils.se (cont
 - Mallar, stilar och bilder kommer från repot. De ändras som vanligt via pull requests.
 - Besökarnas frågor och e-postadresser finns bara i databasen på servern.
 - Ingen har lösenord. Man loggar in med en engångslänk och är sedan inloggad i ett år.
+- Texterna kopieras varje natt till grenen `innehall-test` (`innehall` i skarpt läge) i samma format som `kallkod/content/`. Grenen är bara till för läsning. Frågor, e-postadresser, anteckningar och samtal med assistenten följer aldrig med.
+- Anteckningar och samtal med assistenten visas bara för den som skrev dem.
+- Statistiken räknar lästa sidor per dag, utan kakor och utan uppgifter om besökaren.
 - I testläge (`TESTLAGE=1`) är hela sajten låst, osynlig för sökmotorer och skickar inga mejl till Nils eller besökare.
 
 | Fil | Vad |
@@ -17,7 +20,12 @@ En separat instans på **test.fraganils.se**. Dagens sajt på fraganils.se (cont
 | `innehall.py` | läser och ändrar texterna |
 | `lagring.py` | databasen, bygget, ångra |
 | `assistent.py` | forskningsassistenten (kräver `ANTHROPIC_API_KEY`) |
+| `kopia.py` | nattlig kopia av databasen på servern och av texterna till GitHub |
 | `admin/` | skrivbordet: ren HTML, CSS och JavaScript |
+
+## Nils önskemål som skrivbordet följer
+
+All text minst 24 px, hög kontrast, inga flikar, allt i mitten. Startsida med hälsning och stora knappar. Listor visar 15 och har "Visa alla". Finns ortnamnet redan väljer man "Samma ursprung" eller "Annat ursprung", och ortnamn går inte att radera. Frågeställares namn visas som de skrev dem.
 
 ## Provköra och testa
 
@@ -39,5 +47,5 @@ OSAKER_KAKA=1 BAS_URL=http://localhost:8000 python3 -m app.server lank Martin
 
 1. Kopiera in det senaste innehållet från `main`.
 2. Sätt `TESTLAGE=0`, `BAS_URL=https://fraganils.se` och mejlinställningarna, även `AVISERING_TILL` (Nils adress).
-3. Ordna daglig säkerhetskopia av databasen.
+3. Ordna så att databasens nattliga kopia (`/data/kopior`) även hamnar utanför servern.
 4. Peka om fraganils.se i Nginx Proxy Manager. Den gamla containern ligger kvar som reserv.

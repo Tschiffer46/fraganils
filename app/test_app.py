@@ -1,5 +1,5 @@
 """Kör: python3 -m unittest app.test_app"""
-import json, os, pathlib, re, subprocess, sys, tempfile, unittest
+import base64, hashlib, json, os, pathlib, urllib.error,  subprocess, sys, tempfile, unittest
 os.environ.update(DATA=tempfile.mkdtemp(), OSAKER_KAKA="1", TESTLAGE="1")
 os.environ.pop("ANTHROPIC_API_KEY", None)
 from . import innehall as I, lagring as L, server as S  # noqa: E402
@@ -102,6 +102,7 @@ class Test(unittest.TestCase):
         m = L.fraga("select * from utskick where till='eva@exempel.se'")
         self.assertEqual(len(m), 1)
         self.assertIn("inte skickat", m[0]["resultat"])
+        self.assertIn(text, m[0]["text"])  # hela svaret följer med i mejlet
         self.j("POST", f"fragor/{f['id']}/svar", svar, 400)
         self.j("POST", f"angra/{r['id']}", {})
         self.assertEqual(self.c.get("/ortnamn/hjarup/").status_code, 404)
@@ -191,6 +192,66 @@ class Test(unittest.TestCase):
         for n in list(namn):
             I.andra_ortnamn(namn, n["slug"], {"texter": [s["text"] for s in n["sections"]], "plats": n["region"], "former": I.former_text(n["old_forms"])})
         self.assertEqual(json.loads(fore), namn)
+
+    def test_statistik_utan_kakor(self):
+        W = {"User-Agent": "Mozilla/5.0"}
+        L.kor("delete from besok")
+        for v, ua in (("/ortnamn/kavlinge/", W), ("/ortnamn/kavlinge/", W), ("/", W), ("/", {"User-Agent": "Googlebot"}), ("/finns-inte", W), ("/static/site.css", W), ("/", {**W, "Sec-Fetch-Dest": "iframe"})):
+            self.c.get(v, headers=v and ua)
+        s = self.j("GET", "start")["statistik"]
+        self.assertEqual((s["idag"], s["manad"], s["mest"]), (3, 3, "Kävlinge"))
+
+    def test_anteckningar_och_samtal_ar_privata(self):
+        self.j("PUT", "anteckningar", {"text": "Hemligt"})
+        L.kor("insert into assistent(samtal,fraga,status,vem,nar) values(1,'x','klar','Thomas','2026-01-01')")
+        self.assertEqual(self.j("GET", "anteckningar")["text"], "Hemligt")
+        self.assertEqual(len(self.j("GET", "assistent")["samtal"]), 1)
+        self.c = klient("Martin")
+        self.assertEqual(self.j("GET", "anteckningar")["text"], "")
+        self.assertEqual(self.j("GET", "assistent")["samtal"], [])
+
+    def test_kopia_till_github(self):
+        lager, refs, anrop = {}, {}, []
+
+        def gh(metod, vag, data=None):
+            anrop.append((metod, vag))
+            if metod == "GET" and vag.startswith("git/ref/"):
+                if "x" not in refs:
+                    raise urllib.error.HTTPError(vag, 404, "", {}, None)
+                return {"object": {"sha": refs["x"]}}
+            if metod == "GET":
+                return {"tree": {"sha": lager[vag.split("/")[-1]]["tree"]}}
+            if vag.startswith("git/refs"):
+                self.assertTrue((data.get("ref") or vag).endswith("heads/innehall-test"))
+                refs["x"] = data["sha"]
+                return {}
+            sha = hashlib.sha1(json.dumps(data, sort_keys=True).encode()).hexdigest()
+            lager[sha] = data
+            return {"sha": sha}
+        self.c.post("/api/fraga", data={"namn": "Ort", "epost": "hemlig@exempel.se"})
+        orig, S.kopia._gh = S.kopia._gh, gh
+        os.environ["GITHUB_KOPIA_NYCKEL"] = "prov"
+        try:
+            self.assertIn("innehall-test", S.kopia.till_github())
+            self.assertEqual(S.kopia.till_github(), "inget nytt att kopiera")
+            allt = b"".join(base64.b64decode(b["content"]) for b in lager.values() if "content" in b)
+            self.assertIn("KÄVLINGE".encode(), allt)
+            self.assertNotIn(b"hemlig@exempel.se", allt)
+            self.j("POST", "kopia", {})
+            self.assertIn("inget nytt", self.j("GET", "utskick")["kopior"][0]["resultat"])
+        finally:
+            S.kopia._gh = orig
+            del os.environ["GITHUB_KOPIA_NYCKEL"]
+        self.assertEqual(len(list((L.DATA / "kopior").glob("*.db"))), 1)
+
+    def test_samma_eller_annat_ursprung(self):
+        fore = len(json.loads(L.las("ortnamn.json")[0]))
+        self.j("POST", "ortnamn", {"namn": "Kista", "slug": "kista", "text": "Samma ursprung, mer text."})
+        self.assertEqual(len(json.loads(L.las("ortnamn.json")[0])), fore)
+        self.assertIn("Samma ursprung, mer text.", self.sida("/ortnamn/kista/"))
+        self.j("POST", "ortnamn", {"namn": "Kista", "slug": "", "text": "En annan Kista."})
+        self.assertIn("En annan Kista.", self.sida("/ortnamn/kista-2/"))
+        self.assertIn("Samma ursprung, mer text.", self.sida("/ortnamn/kista/"))
 
     def test_kod_i_text_stoppas(self):
         self.j("POST", "ortnamn", {"namn": "Skurk", "text": "x</script><script>alert(1)</script>"}, 400)

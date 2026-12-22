@@ -22,7 +22,10 @@ create table if not exists fragor(id integer primary key, typ text, namn text, p
 create table if not exists sessioner(hash text primary key, vem text, utgar text);
 create table if not exists lankar(hash text primary key, vem text, utgar text);
 create table if not exists utskick(id integer primary key, till text, amne text, text text, nar text, resultat text);
-create table if not exists assistent(id integer primary key, fraga text, svar text, kallor text, status text, vem text, nar text);
+create table if not exists assistent(id integer primary key, samtal integer, fraga text, svar text, kallor text, status text, vem text, nar text);
+create table if not exists anteckningar(vem text primary key, text text);
+create table if not exists besok(dag text, vag text, antal integer, primary key(dag, vag));
+create table if not exists kopior(id integer primary key, nar text, resultat text);
 """
 
 

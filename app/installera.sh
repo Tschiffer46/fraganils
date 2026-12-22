@@ -8,6 +8,8 @@ LEDIGT=$(df --output=avail -BM "$HOME" | tail -1 | tr -dc 0-9)
 [ "$LEDIGT" -gt 2000 ] || { echo "Bara ${LEDIGT} MB ledigt på disken. Inget är ändrat."; exit 1; }
 if [ -d "$MAPP/.git" ]; then git -C "$MAPP" fetch -q --depth 1 origin "$GREN" && git -C "$MAPP" reset -q --hard FETCH_HEAD
 else git clone -q --depth 1 --branch "$GREN" "$REPO" "$MAPP"; fi
+# Mallar, stilar och bilder tas alltid från main, så att Martins senaste ändringar är med.
+git -C "$MAPP" fetch -q --depth 1 origin main && git -C "$MAPP" checkout -q FETCH_HEAD -- kallkod scripts
 cd "$MAPP/app"
 [ -f .env ] || { cp env.exempel .env; chmod 600 .env; }
 docker compose up -d --build --quiet-pull

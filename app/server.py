@@ -3,7 +3,7 @@ import datetime, functools, hashlib, html, io, json, os, re, secrets, smtplib, s
 from email.message import EmailMessage
 from flask import Flask, Response, abort, g, jsonify, redirect, request, send_from_directory
 from werkzeug.utils import safe_join
-from . import assistent, innehall as I, lagring as L
+from . import assistent, innehall as I, kopia, lagring as L
 from .innehall import Fel
 
 app = Flask(__name__, static_folder=None)
@@ -195,7 +195,14 @@ def adminfil(p):
 
 @api("start")
 def start():
-    return {"vem": g.vem, "nya": L.fraga("select count(*) as n from fragor where status='ny'")[0]["n"],
+    igar = (L.nu() - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+    manad = (L.nu() - datetime.timedelta(days=30)).strftime("%Y-%m-%d")
+    summa = lambda fran, till: L.fraga("select coalesce(sum(antal),0) as n from besok where dag>=? and dag<=?", fran, till)[0]["n"]
+    mest = L.fraga("select vag from besok where dag>=? and vag like '/ortnamn/_%' group by vag order by sum(antal) desc, vag limit 1", manad)
+    namn = {n["slug"]: n["name"] for n in json.loads(L.las("ortnamn.json")[0])} if mest else {}
+    return {"statistik": {"idag": summa(L.nu().strftime("%Y-%m-%d"), "9999"), "igar": summa(igar, igar), "manad": summa(manad, "9999"),
+                          "mest": namn.get(mest[0]["vag"].split("/")[2]) if mest else None},
+            "vem": g.vem, "nya": L.fraga("select count(*) as n from fragor where status='ny'")[0]["n"],
             "assistent": assistent.pa(), "test": L.TEST, "kategorier": I.KATEGORIER, "texter": TEXTER}
 
 
@@ -224,7 +231,7 @@ def svara(i):
     ut = spara("ortnamn.json", I.json_text(namn), d, f"Svarade om {I.hitta(namn, slug)['name']}", f"/ortnamn/{slug}/", fraga_id=i, slug=slug)
     if not d.get("prov") and r["epost"]:
         mejla(r["epost"], f"Nils har svarat om {r['namn']}",
-              f"Hej{' ' + r['fran'] if r['fran'] else ''}!\n\nNils Hörnqvist har svarat om {r['namn']}. Läs svaret här:\n{L.BAS_URL}/ortnamn/{slug}/\n\nVänliga hälsningar\nQvistig")
+              f"Hej{' ' + r['fran'] if r['fran'] else ''}!\n\nDu skrev till Fråga Nils om {r['namn']}. Här är svaret från Nils Hörnqvist:\n\n{d['text'].strip()}\n\nDet finns också på sidan:\n{L.BAS_URL}/ortnamn/{slug}/\n\nVänliga hälsningar\nFråga Nils")
     return ut
 
 
@@ -244,9 +251,9 @@ def ortnamn():
     if request.method == "GET":
         return {"version": version, "namn": sorted(({"slug": n["slug"], "namn": n["name"], "plats": n["region"] or ""} for n in namn),
                                                    key=lambda n: n["namn"].lower().replace("å", "{").replace("ä", "|").replace("ö", "}"))}
-    d = indata()
-    slug = I.nytt_ortnamn(namn, d, L.nu().strftime("%Y-%m-%d"), sort="lista")
-    return spara("ortnamn.json", I.json_text(namn), d, f"Nytt ortnamn: {I.hitta(namn, slug)['name']}", f"/ortnamn/{slug}/")
+    d, idag = indata(), L.nu().strftime("%Y-%m-%d")
+    slug = I.mer_om_ortnamn(namn, d["slug"], d, idag, sort="lista") if d.get("slug") else I.nytt_ortnamn(namn, d, idag, sort="lista")
+    return spara("ortnamn.json", I.json_text(namn), d, f"{'Skrev mer om' if d.get('slug') else 'Nytt ortnamn:'} {I.hitta(namn, slug)['name']}", f"/ortnamn/{slug}/")
 
 
 @api("ortnamn/<slug>", ["GET", "PUT"])
@@ -353,11 +360,22 @@ def angra(i):
 @api("assistent", ["GET", "POST"])
 def assistenten():
     if request.method == "POST":
-        return {"id": assistent.starta(indata().get("text"), g.vem)}
-    r = L.fraga("select * from assistent order by id desc limit 30")
+        d = indata()
+        return {"samtal": assistent.starta(d.get("text"), g.vem, d.get("samtal"))}
+    # Var och en ser bara sina egna samtal.
+    r = L.fraga("select * from (select * from assistent where vem=? order by id desc limit 200) order by id", g.vem)
     for x in r:
         x["kallor"] = json.loads(x["kallor"] or "[]")
     return {"pa": assistent.pa(), "samtal": r}
+
+
+@api("anteckningar", ["GET", "PUT"])
+def anteckningar():
+    if request.method == "PUT":
+        L.kor("insert into anteckningar values(?,?) on conflict(vem) do update set text=excluded.text", g.vem, str(indata().get("text") or "")[:200000])
+        return {}
+    r = L.fraga("select text from anteckningar where vem=?", g.vem)
+    return {"text": r[0]["text"] if r else ""}
 
 
 def bara_skotare():
@@ -368,7 +386,15 @@ def bara_skotare():
 @api("utskick")
 def utskick():
     bara_skotare()
-    return {"utskick": L.fraga("select * from utskick order by id desc limit 50")}
+    return {"utskick": L.fraga("select * from utskick order by id desc limit 50"),
+            "kopia": kopia.pa(), "kopior": L.fraga("select * from kopior order by id desc limit 5")}
+
+
+@api("kopia", ["POST"])
+def kopiera_nu():
+    bara_skotare()
+    kopia.kor()
+    return {}
 
 
 @api("lank", ["POST"])
@@ -415,10 +441,28 @@ def halsa():
     return "ok"
 
 
+ROBOT = re.compile(r"bot|crawl|spider|slurp|preview|monitor|curl|wget|python|^$", re.I)
+
+
+def rakna():
+    """Räknar lästa sidor per dag. Inga kakor, inga IP-adresser, inget om vem som läser."""
+    if ROBOT.search(request.headers.get("User-Agent", "")) or (g.vem and not L.TEST):
+        return
+    try:
+        L.kor("insert into besok values(?,?,1) on conflict(dag,vag) do update set antal=antal+1", L.nu().strftime("%Y-%m-%d"), request.path)
+    except Exception as e:  # statistiken får aldrig stoppa sidan
+        print("STATISTIKFEL", e, flush=True)
+
+
 @app.get("/")
 @app.get("/<path:p>")
 def sajten(p=""):
-    return visa("aktuell", p)
+    r = app.make_response(visa("aktuell", p))
+    if r.status_code == 200 and r.mimetype == "text/html" and "Sec-Fetch-Dest" in request.headers and request.headers["Sec-Fetch-Dest"] != "document":
+        return r  # visas inuti skrivbordet, räknas inte
+    if r.status_code == 200 and r.mimetype == "text/html":
+        rakna()
+    return r
 
 
 if __name__ == "__main__":  # python -m app.server lank Thomas
@@ -431,3 +475,4 @@ if __name__ == "__main__":  # python -m app.server lank Thomas
         sys.exit("Användning: python -m app.server lank Nils|Martin|Thomas")
 else:
     L.starta()
+    kopia.starta()
