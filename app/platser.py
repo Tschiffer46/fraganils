@@ -188,7 +188,8 @@ def _gissa(rader, ledtrad):
     if re.search(r"\b(sjö|sjön|sjönamn|älv|vattendrag|å)\b(?! och)", ledtrad[:60]) or not ort:
         ort = vatten or ([] if ort else rader)
     nara = [p for p in ort if _socken_i(p, ledtrad)] or ([p for p in ort if p["lan"] in forst[0][1]] if forst else ort)
-    for urval in ([p for p in nara if p["typ"] == "tätort"], [p for p in nara if norm(p["socken"]) == norm(p["namn"])], nara):
+    ledd = bool(forst) or len(nara) < len(ort)  # texten säger var i landet platsen ligger
+    for urval in ([p for p in nara if p["typ"] == "tätort"], [p for p in nara if ledd and norm(p["socken"]) == norm(p["namn"])], nara):
         if len(urval) == 1:
             return urval[0]
         if urval:
