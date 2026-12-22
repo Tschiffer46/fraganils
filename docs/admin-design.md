@@ -30,7 +30,7 @@ Nils är 92 år. Han är kärnfysiker och har forskat på ortnamn i årtionden. 
 | **All kommunikation i text på skärmen.** Assistenten pratar aldrig med ljud. Nils kan prata (tal blir text i anteckningsblocket) eller skriva. | Krav från Nils. |
 | **Inget raderas.** Allt sparas som en ny version, och "Ångra" finns alltid. Ortnamn och platser tas aldrig bort, de markeras. | Inget ska kunna försvinna av misstag. |
 | **Öppnas av sig själv** när datorn startar, och han är inloggad hela tiden (inloggningslänken gäller ett år). | Ingen tröskel för att komma igång. |
-| **Nils text publiceras ordagrant.** Ingen rättning eller omformulering utan att han själv valt det. | Det är hans röst. |
+| **Nils text publiceras ordagrant.** Ingen omformulering. Uppenbara skrivfel visas markerade före publicering, och Nils rättar dem med ett klick. | Det är hans röst, men skrivfel från mobilen ska inte synas. |
 | **Frågeställare visas med namnet så som de skrev det.** E-postadresser visas aldrig. | Nils beslut 20 dec. |
 
 ## 3. Forskningsassistenten
