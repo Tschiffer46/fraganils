@@ -59,8 +59,14 @@ def satt_kaka(svar, s):
     return svar
 
 
+# Adresserna som ska leda till fraganils.se. Dagens sajt gör samma sak i server/nginx.conf.
+VIDARE = {"www.fraganils.se", "qvistig.se", "www.qvistig.se"}
+
+
 @app.before_request
 def vakt():
+    if not L.TEST and request.host.split(":")[0].lower() in VIDARE:
+        return redirect(L.BAS_URL + (request.full_path if request.query_string else request.path), 301)
     g.vem = inloggad()
     if request.path.startswith("/logga-in/") or request.path == "/halsa":
         return

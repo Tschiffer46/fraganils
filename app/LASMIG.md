@@ -59,9 +59,14 @@ OSAKER_KAKA=1 BAS_URL=http://localhost:8000 python3 -m app.server lank Martin
 - Ny inloggningslänk: `docker exec fraganils-test python -m app.server lank Thomas`
 - Börja om med en färsk kopia av texterna: `cd ~/fraganils-test/app && docker compose down -v`, kör sedan `installera.sh`. Det raderar allt i testversionen.
 
-## Innan den kan ersätta dagens sajt
+## Flytten till fraganils.se
 
-1. Kopiera in det senaste innehållet från `main`.
-2. Sätt `TESTLAGE=0`, `BAS_URL=https://fraganils.se` och mejlinställningarna, även `AVISERING_TILL` (Nils adress) och `MARTIN_EPOST`.
-3. Ordna så att databasens nattliga kopia (`/data/kopior`) även hamnar utanför servern.
-4. Peka om fraganils.se i Nginx Proxy Manager. Den gamla containern ligger kvar som reserv.
+Görs när Martin och Nils har provat. Martins villkor: Nils har provat själv, texterna kopieras till GitHub varje natt, frågeställaren får svar på mejl, gamla adresser fungerar och `CLAUDE.md` är uppdaterad.
+
+1. Kör installationskommandot, så att det senaste från `main` finns med.
+2. `docker exec fraganils-test python -m app.flytta` visar vad som byts och tas bort. Lägg till `--gor` för att göra det, och `--behall-platser` om Nils markeringar av platser ska följa med.
+3. I `.env`: `TESTLAGE=0`, `BAS_URL=https://fraganils.se`, mejlinställningarna, `AVISERING_TILL` och `MARTIN_EPOST`. Sedan `docker compose up -d`. Kopian till GitHub hamnar nu i grenen `innehall`.
+4. I Nginx Proxy Manager: ändra **Forward Hostname** till `fraganils-test` och porten till `8000` för värden med fraganils.se, www och qvistig.se. Servern skickar själv vidare från www och qvistig.se.
+5. Går något fel: ändra tillbaka till `fraganils` och `80`. Den gamla containern ligger kvar.
+
+Inloggningarna gäller per adress, så alla behöver en ny länk efter bytet. Databasen kopieras varje natt till Hetzner av `scripts/backup-databases.sh` i repot server-maintenance.

@@ -414,6 +414,42 @@ class Test(unittest.TestCase):
         self.assertEqual((n[0]["slug"], n[0]["ny"], n[1]["slug"], n[1]["senast"]), ("kavlinge", True, slug, True))
         self.j("POST", f"angra/{h['id']}", {})
 
+    def test_flytten(self):
+        """Provdata försvinner, texterna från main hämtas in, inloggning och anteckningar ligger kvar."""
+        from app import flytta as F
+        original = (ROT / "kallkod/content/ortnamn.json").read_text(encoding="utf-8")
+        las_register()
+        self.c.post("/api/fraga", data={"namn": "Provfråga"})
+        self.j("POST", "ortnamn", {"namn": "Bara i test", "text": "Prov."})
+        d = self.j("GET", "ortnamn/kavlinge/platser")
+        v = next(p for p in d["rader"] if p["socken"] == "Fläckebo")
+        self.j("PUT", "ortnamn/kavlinge/platser", {"huvud": d["huvud"], "p:" + v["id"]: "samma"})
+        fore = L.las("ortnamn.json")
+        r = F.flytta()
+        self.assertIn("Ortnamn som bara finns i testversionen försvinner: Bara i test", r)
+        self.assertEqual(L.las("ortnamn.json"), fore)
+        F.flytta(gor=True, behall=True)
+        n = json.loads(L.las("ortnamn.json")[0])
+        self.assertEqual(I.hitta(n, "kavlinge").pop("platser")["samma"][0]["socken"], "Fläckebo")
+        self.assertEqual(n, json.loads(original))
+        F.flytta(gor=True)
+        self.assertEqual(L.las("ortnamn.json")[0], original)
+        self.assertEqual([L.fraga(f"select count(*) as n from {t}")[0]["n"] for t in F.TOMS], [0] * len(F.TOMS))
+        self.assertEqual(self.j("GET", "start")["vem"], "Thomas")
+        self.assertEqual(self.c.get("/ortnamn/bara-i-test/").status_code, 404)
+        self.assertEqual(len(list(L.DATA.glob("fore-flytten-*.db"))), 2)
+
+    def test_gamla_domaner_skickas_vidare(self):
+        L.TEST, bas, L.BAS_URL = False, L.BAS_URL, "https://fraganils.se"
+        try:
+            for h in ("www.fraganils.se", "qvistig.se", "www.qvistig.se"):
+                r = self.c.get("/ortnamn/kavlinge/?a=1", headers={"Host": h})
+                self.assertEqual((r.status_code, r.headers["Location"]), (301, "https://fraganils.se/ortnamn/kavlinge/?a=1"))
+                self.assertEqual(self.c.get("/", headers={"Host": h}).headers["Location"], "https://fraganils.se/")
+            self.assertEqual(self.c.get("/", headers={"Host": "fraganils.se"}).status_code, 200)
+        finally:
+            L.TEST, L.BAS_URL = True, bas
+
     def test_kod_i_text_stoppas(self):
         self.j("POST", "ortnamn", {"namn": "Skurk", "text": "x</script><script>alert(1)</script>"}, 400)
 
