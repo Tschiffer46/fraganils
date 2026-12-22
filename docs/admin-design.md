@@ -85,7 +85,7 @@ Assistenten presenterar sig i fem steg. Den visar direkt att den har läst hans 
 ![Underlag](admin-design/underlag.jpg)
 
 - **Metoden steg för steg**, inte en träfflista: 1) de äldsta stavningarna och deras ordbildning, 2) namnets delar, 3) terrängen på kartan och grannarna, 4) hypoteser prövade mot 1–3. Ett steg i taget, med knappen **Nästa steg**. Se `docs/forskningsassistent-instruktion.md`.
-- **Uppslagsverkens tolkning är dold tills Nils har skrivit sin första tanke.** Det är medvetet, så att han inte styrs av den.
+- **Knappen "Visa vad källorna säger"** bredvid underlaget, som Nils slår av och på när han vill. Av betyder att uppslagsverkens tolkning inte syns. Det är en hjälp, inte ett prov. Valet sparas tills han ändrar det.
 - "Starkaste invändningen mot din tolkning" och olika ålder för olika hypoteser.
 - **Det är ett samtal.** Under underlaget finns en ruta där Nils kan fråga vidare eller pröva en idé ("Vad tror du om att efterleden kommer från …?"). Assistenten svarar i samma tråd och minns den, och tråden sparas med namnet så att han kan fortsätta en annan dag (se Pågående arbete). Snabbknappar: Ge mig den starkaste invändningen · Finns det fler tolkningar? · Leta parallella namn i trakten · Slå upp ett ord i Rietz eller Söderwall.
 - **Assistenten behöver riktiga källor som verktyg**, annars blir det gissningar: Lantmäteriets ortnamnsregister och karta (finns redan), Söderwalls ordbok (öppna data hos Språkbanken), Rietz dialektlexikon (på Projekt Runeberg), Isofs ortnamnsregister, SAOB och webbsökning.
