@@ -19,7 +19,7 @@ SCHEMA = """
 create table if not exists dokument(namn text primary key, text text not null, version integer not null);
 create table if not exists historik(id integer primary key, namn text, fore text, vem text, nar text, vad text, fraga integer, angrad integer default 0);
 create table if not exists fragor(id integer primary key, typ text, namn text, plats text, mer text, fran text, epost text, nar text, status text default 'ny', slug text);
-create table if not exists sessioner(hash text primary key, vem text, utgar text);
+create table if not exists sessioner(hash text primary key, vem text, utgar text, enhet text, senast text);
 create table if not exists lankar(hash text primary key, vem text, utgar text);
 create table if not exists utskick(id integer primary key, till text, amne text, text text, nar text, resultat text);
 create table if not exists assistent(id integer primary key, samtal integer, fraga text, svar text, kallor text, status text, vem text, nar text);
@@ -66,6 +66,11 @@ def starta():
     c = db()
     c.execute("pragma journal_mode=wal")
     c.executescript(SCHEMA)
+    # Databaser från den första testversionen saknar de här kolumnerna.
+    finns = {r["name"] for r in c.execute("pragma table_info(sessioner)")}
+    for k in ("enhet", "senast"):
+        if k not in finns:
+            c.execute(f"alter table sessioner add column {k} text")
     with c:
         for f in sorted((ROT / "kallkod" / "content").iterdir()):
             if f.suffix in (".json", ".txt"):

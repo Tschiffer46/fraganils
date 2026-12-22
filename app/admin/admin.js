@@ -92,12 +92,12 @@ function klarvy(text, r, tillbaka) {
   rita(ruta, el("div", { className: "rad" }, lank("Visa sidan", "#/sidan/" + encodeURIComponent(r.url)), lank("Tillbaka", tillbaka, "knapp ljus"), angra));
   window.scrollTo(0, 0);
 }
-function tabort(vad, gor) { // två steg, så att inget försvinner av misstag
+function tabort(vad, gor, rubrik = "Ta bort", ja = "Ja, ta bort " + vad, nej = "Nej, behåll") { // två steg, så att inget försvinner av misstag
   const b = el("button", { type: "button", className: "fara", klick: () => {
     b.replaceWith(el("span", { className: "rad", style: "margin:0" },
-      el("button", { type: "button", className: "fara", klick: e => { e.target.disabled = true; gor().catch(x => { vy.append(felruta(x.message)); e.target.disabled = false; }); } }, "Ja, ta bort " + vad),
-      el("button", { type: "button", className: "ljus", klick: visa }, "Nej, behåll")));
-  } }, "Ta bort");
+      el("button", { type: "button", className: "fara", klick: e => { e.target.disabled = true; gor().catch(x => { vy.append(felruta(x.message)); e.target.disabled = false; }); } }, ja),
+      el("button", { type: "button", className: "ljus", klick: visa }, nej)));
+  } }, rubrik);
   return b;
 }
 
@@ -231,6 +231,9 @@ const vyer = {
     const d = await api("utskick"), ut = el("div");
     const ny = vem => el("button", { className: "ljus", klick: async () => { const r = await api("lank", "POST", { vem }); ut.replaceChildren(el("div", { className: "klart" }, el("p", {}, `Inloggning för ${vem}. Gäller i tre dagar och kan användas en gång. Öppna den på den dator som ska vara inloggad.`), el("input", { readOnly: true, value: r.lank, "aria-label": "Inloggningslänk", klick: e => e.target.select() }))); } }, vem);
     rita(el("h1", {}, "Skötsel"), el("h2", {}, "Ny inloggningslänk till"), el("div", { className: "rad" }, ["Nils", "Martin", "Thomas"].map(ny)), ut,
+      el("h2", {}, "Inloggade enheter"), el("p", {}, "Inloggningen förnyas när enheten används och går ut efter ett år utan besök. Logga ut en enhet som har tappats bort, sålts eller lämnats bort."),
+      d.enheter.map(e => el("div", { className: "kort" }, el("strong", {}, `${e.vem}: ${e.enhet || "Okänd enhet"}${e.har ? " (den du använder nu)" : ""}`), el("span", {}, e.senast ? "Användes senast " + datum(e.senast) : "Inte använd sedan uppdateringen"),
+        el("div", { className: "rad", style: "margin-bottom:0" }, tabort("enheten", async () => { await api("enheter/" + e.id, "DELETE"); if (e.har) location.href = "/admin/"; else visa(); }, "Logga ut", "Ja, logga ut", "Nej")))),
       el("h2", {}, "Säkerhetskopia"), el("p", {}, d.kopia ? "Texterna kopieras till GitHub varje natt, och hela databasen på servern." : "Databasen kopieras på servern varje natt. Kopian till GitHub är inte inkopplad än."),
       el("div", { className: "rad" }, el("button", { className: "ljus", klick: async e => { e.target.disabled = true; try { await api("kopia", "POST"); } catch { } visa(); } }, "Kopiera nu"), el("a", { href: "/admin/api/innehall.zip", className: "knapp ljus" }, "Hämta texterna")),
       d.kopior.length ? el("ul", {}, d.kopior.map(k => el("li", {}, `${k.nar.slice(0, 16)}: ${k.resultat}`))) : null,

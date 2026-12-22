@@ -31,8 +31,32 @@ def ny_lank(vem):
 
 def inloggad():
     t = request.cookies.get(KAKA)
-    r = L.fraga("select vem from sessioner where hash=? and utgar>?", h(t), L.tid()) if t else []
-    return r[0]["vem"] if r else None
+    r = L.fraga("select rowid as id, vem, senast from sessioner where hash=? and utgar>?", h(t), L.tid()) if t else []
+    if not r:
+        return None
+    g.session = r[0]["id"]
+    if (r[0]["senast"] or "")[:10] != L.tid()[:10]:  # en gång om dagen räcker
+        L.kor("update sessioner set senast=?, utgar=?, enhet=? where hash=?", L.tid(), om_ett_ar(), enhet(), h(t))
+        g.fornya = t
+    return r[0]["vem"]
+
+
+def om_ett_ar():
+    return L.tid(L.nu() + datetime.timedelta(seconds=ETT_AR))
+
+
+def enhet():
+    """Till exempel "Mac, Chrome". Bara för att kunna känna igen enheten i listan."""
+    ua = request.headers.get("User-Agent", "")
+    hitta = lambda par: next((namn for ord_, namn in par if ord_ in ua), None)
+    return ", ".join(x for x in (
+        hitta((("iPhone", "iPhone"), ("iPad", "iPad"), ("Android", "Android"), ("Windows", "Windows"), ("Macintosh", "Mac"), ("CrOS", "Chromebook"), ("Linux", "Linux"))),
+        hitta((("Edg", "Edge"), ("Firefox", "Firefox"), ("FxiOS", "Firefox"), ("CriOS", "Chrome"), ("Chrome", "Chrome"), ("Safari", "Safari")))) if x) or "Okänd enhet"
+
+
+def satt_kaka(svar, s):
+    svar.set_cookie(KAKA, s, max_age=ETT_AR, httponly=True, secure=SAKER_KAKA, samesite="Lax")
+    return svar
 
 
 @app.before_request
@@ -52,6 +76,8 @@ def vakt():
 
 @app.after_request
 def huvuden(r):
+    if g.get("fornya") and not g.get("utloggad"):
+        satt_kaka(r, g.fornya)
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["X-Frame-Options"] = "SAMEORIGIN"
     r.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
@@ -85,13 +111,12 @@ def logga_in(t):
         anvand = c.execute("delete from lankar where hash=?", (h(t),)).rowcount
         s = secrets.token_urlsafe(32)
         if anvand:
-            c.execute("insert into sessioner values(?,?,?)", (h(s), vem, L.tid(L.nu() + datetime.timedelta(seconds=ETT_AR))))
+            c.execute("insert into sessioner(hash,vem,utgar,enhet,senast) values(?,?,?,?,?)", (h(s), vem, om_ett_ar(), enhet(), L.tid()))
     c.close()
     if not anvand:
         return redirect(request.path, 303)
-    svar = redirect("/admin/", 303)
-    svar.set_cookie(KAKA, s, max_age=ETT_AR, httponly=True, secure=SAKER_KAKA, samesite="Lax")
-    return svar
+    g.pop("fornya", None)  # en gammal inloggning på samma dator får inte skriva över den nya
+    return satt_kaka(redirect("/admin/", 303), s)
 
 
 # ---------- mejl ----------
@@ -387,7 +412,17 @@ def bara_skotare():
 def utskick():
     bara_skotare()
     return {"utskick": L.fraga("select * from utskick order by id desc limit 50"),
+            "enheter": [{**e, "har": e["id"] == g.session} for e in
+                        L.fraga("select rowid as id, vem, enhet, senast from sessioner where utgar>? order by vem, senast desc", L.tid())],
             "kopia": kopia.pa(), "kopior": L.fraga("select * from kopior order by id desc limit 5")}
+
+
+@api("enheter/<int:i>", ["DELETE"])
+def logga_ut(i):
+    bara_skotare()
+    L.kor("delete from sessioner where rowid=?", i)
+    g.utloggad = i == g.session
+    return {}
 
 
 @api("kopia", ["POST"])

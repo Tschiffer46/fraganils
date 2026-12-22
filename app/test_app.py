@@ -73,6 +73,26 @@ class Test(unittest.TestCase):
         self.assertEqual(b.get(vag).status_code, 410)
         self.assertEqual(b.post(vag).status_code, 410)
 
+    def test_inloggningen_fornyas(self):
+        L.kor("update sessioner set senast='2026-01-01 10:00:00', utgar=?", L.tid(L.nu() + S.datetime.timedelta(days=2)))
+        r = self.c.get("/admin/api/start", headers={"User-Agent": "Mozilla/5.0 (Macintosh) Chrome/140 Safari/537"})
+        self.assertIn("Max-Age=34560000", r.headers["Set-Cookie"])
+        e = [x for x in self.j("GET", "utskick")["enheter"] if x["har"]]
+        self.assertEqual((e[0]["vem"], e[0]["enhet"]), ("Thomas", "Mac, Chrome"))
+        self.assertGreater(L.fraga("select utgar from sessioner where rowid=?", e[0]["id"])[0]["utgar"], L.tid(L.nu() + S.datetime.timedelta(days=390)))
+        self.assertNotIn("Set-Cookie", self.c.get("/admin/api/start").headers)
+        L.kor("update sessioner set utgar='2026-01-01 10:00:00', senast='2025-01-01 10:00:00'")
+        self.assertEqual(self.c.get("/admin/api/start").status_code, 401)  # utgången förnyas inte
+
+    def test_logga_ut_enhet(self):
+        nils = klient("Nils")
+        i = [e["id"] for e in self.j("GET", "utskick")["enheter"] if e["vem"] == "Nils"]
+        self.assertEqual(nils.delete(f"/admin/api/enheter/{i[0]}", headers=H, json={}).status_code, 400)
+        for x in i:
+            self.j("DELETE", f"enheter/{x}", {})
+        self.assertEqual(nils.get("/admin/api/start").status_code, 401)
+        self.assertEqual(self.c.get("/admin/api/start").status_code, 200)
+
     def test_andringar_kraver_egen_sida(self):
         self.assertEqual(self.c.post("/admin/api/angra/1").status_code, 403)
 
