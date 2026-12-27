@@ -84,9 +84,16 @@ Assistenten presenterar sig i fem steg. Den visar direkt att den har läst hans 
 
 ![Underlag](admin-design/underlag.jpg)
 
-- Fyra block: gamla stavningar, terrängen, vad uppslagsverken säger och hypoteser prövade i fyra steg.
-- **Uppslagsverkens tolkning är dold tills Nils har skrivit sin första tanke.** Det är medvetet, så att han inte styrs av den.
+- **Fyra steg som i skissen**, inte en träfflista. De ligger under varandra med varsin rubrik, alltid i samma ordning. Se `docs/forskningsassistent-instruktion.md`.
+  1. **Gamla stavningar** och hur de kopplas till ordbildningen när namnet skapades.
+  2. **Terrängen**, med en **topografisk karta** direkt i steget, centrerad på platsen. Höjdkurvor, sankmark och vattendrag ska vara lätta att utläsa. Kartan går att zooma och förstora. En vägkarta räcker inte.
+  3. **Vad källorna säger.** Nils slår av och på steget med knappen **Visa vad källorna säger**. Det är en hjälp, inte ett prov. Valet sparas tills han ändrar det.
+  4. **Hypoteser**, härledda ur steg 1–3.
+- **Assistentens egna tankar** ligger i en egen ruta efter de fyra stegen, tydligt märkt FÖRSLAG, så att de inte blandas ihop med beläggen.
+- **Skrivrutan för Nils tolkning finns på samma sida**, så att han kan se stavningar och karta medan han skriver.
 - "Starkaste invändningen mot din tolkning" och olika ålder för olika hypoteser.
+- **Det är ett samtal.** Under underlaget finns en ruta där Nils kan fråga vidare eller pröva en idé ("Vad tror du om att efterleden kommer från …?"). Assistenten svarar i samma tråd och minns den, och tråden sparas med namnet så att han kan fortsätta en annan dag (se Pågående arbete). Snabbknappar: Ge mig den starkaste invändningen · Finns det fler tolkningar? · Leta parallella namn i trakten · Slå upp ett ord i Rietz eller Söderwall.
+- **Assistenten behöver riktiga källor som verktyg**, annars blir det gissningar: Lantmäteriets ortnamnsregister och karta (finns redan), Söderwalls ordbok (öppna data hos Språkbanken), Rietz dialektlexikon (på Projekt Runeberg), Isofs ortnamnsregister, SAOB och webbsökning.
 - Slutar alltid med **"Vad tror du, Nils?"**.
 
 ### 4.6 Namnsidan i redigeringsläge · `admin-design/namn.jpg`

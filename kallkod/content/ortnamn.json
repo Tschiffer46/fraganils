@@ -963,6 +963,23 @@
   ]
  },
  {
+  "name": "Burön",
+  "slug": "buron",
+  "aliases": [],
+  "region": "Örnsköldsviks kommun",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Petra",
+    "date": "2026-12-25",
+    "text": "Burön i Öviks skärgård har som förled ’bur(ar)’=fiskebod(ar) eller fasta burar (som i kräftburar) som vittjades dagligen.",
+    "sources": []
+   }
+  ]
+ },
+ {
   "name": "Byxelkrok",
   "slug": "byxelkrok",
   "aliases": [],
@@ -1245,6 +1262,28 @@
     "asked_by": null,
     "date": null,
     "text": "' ampn',= vatten(drag)",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Emtunga",
+  "slug": "emtunga",
+  "aliases": [],
+  "region": "Vara kommun",
+  "old_forms": [
+   {
+    "form": "Emptongen",
+    "year": "1550"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Elisabeth",
+    "date": "2026-12-27",
+    "text": "Emtunga (’Emptongen’ 1550) har förleden ’aelmpt=svan’ och slutled ’tånge=kilformad äng/åker’ och totalt ung. ’svanbetet’ (i likhet med nutida tranor som mellanlandar vid Hornborgasjöns strandmarker för bete). Har själv sett stora svanflockar (20-30 stk) komma inflygande över Hallandskusten.",
     "sources": []
    }
   ]
@@ -6514,6 +6553,23 @@
   ]
  },
  {
+  "name": "Själevad",
+  "slug": "sjalevad",
+  "aliases": [],
+  "region": "Örnsköldsviks kommun",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Petra",
+    "date": "2026-12-27",
+    "text": "SJÄLEVAD har förleden 'själ' dialektalt för 'säl' och efterled 'ava'=utbuktning av älv. Lokalt uttalas ortnamnet SJÄLA. I samma trakt finns ÖVERSJÄLA, dvs 'norr om SJÄLA'. I ortnamn betyder 'över' =norr om, och orten har alltså namn efter huvudorten. Förekomst av säl i den inre skärgården antyds också av 'SJÄLSKÄRET' i IDBYFJÄRDEN.",
+    "sources": []
+   }
+  ]
+ },
+ {
   "name": "Täby",
   "slug": "taby",
   "aliases": [],
@@ -6887,6 +6943,30 @@
     "asked_by": null,
     "date": null,
     "text": "VEDYXA är ursprungligen ´ved-husa´,dvs ´husen i skogen`.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "name": "Velinga",
+  "slug": "velinga",
+  "aliases": [
+   "Velinge"
+  ],
+  "region": "Tidaholms kommun",
+  "old_forms": [
+   {
+    "form": "Widhlungum",
+    "year": "1225"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Rahm Bengt",
+    "date": "2026-12-25",
+    "text": "VELINGA(E), ’(de) Widhlungum 1225’ har som förled ’wid’=’skog’, efterled dativ av ’lunger’ som betyder ’sandås, grusmark’. Totalt ungefär ’platsen på åsen där skogsboarna bor’.",
     "sources": []
    }
   ]
