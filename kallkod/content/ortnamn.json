@@ -1250,6 +1250,28 @@
   ]
  },
  {
+  "name": "Emtunga",
+  "slug": "emtunga",
+  "aliases": [],
+  "region": "Vara kommun",
+  "old_forms": [
+   {
+    "form": "Emptongen",
+    "year": "1550"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Elisabeth",
+    "date": "2026-12-27",
+    "text": "Emtunga (’Emptongen’ 1550) har förleden ’aelmpt=svan’ och slutled ’tånge=kilformad äng/åker’ och totalt ung. ’svanbetet’ (i likhet med nutida tranor som mellanlandar vid Hornborgasjöns strandmarker för bete). Har själv sett stora svanflockar (20-30 stk) komma inflygande över Hallandskusten.",
+    "sources": []
+   }
+  ]
+ },
+ {
   "name": "Eslöv",
   "slug": "eslov",
   "aliases": [],
