@@ -6892,6 +6892,30 @@
   ]
  },
  {
+  "name": "Velinga",
+  "slug": "velinga",
+  "aliases": [
+   "Velinge"
+  ],
+  "region": "Tidaholms kommun",
+  "old_forms": [
+   {
+    "form": "Widhlungum",
+    "year": "1225"
+   }
+  ],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Rahm Bengt",
+    "date": "2026-12-25",
+    "text": "VELINGA(E), ’(de) Widhlungum 1225’ har som förled ’wid’=’skog’, efterled dativ av ’lunger’ som betyder ’sandås, grusmark’. Totalt ungefär ’platsen på åsen där skogsboarna bor’.",
+    "sources": []
+   }
+  ]
+ },
+ {
   "name": "Vetlanda",
   "slug": "vetlanda",
   "aliases": [],
