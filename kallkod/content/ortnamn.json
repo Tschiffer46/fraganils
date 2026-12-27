@@ -963,6 +963,23 @@
   ]
  },
  {
+  "name": "Burön",
+  "slug": "buron",
+  "aliases": [],
+  "region": "Örnsköldsviks kommun",
+  "old_forms": [],
+  "sections": [
+   {
+    "source_page": "Frågor och svar",
+    "kind": "fraga",
+    "asked_by": "Petra",
+    "date": "2026-12-25",
+    "text": "Burön i Öviks skärgård har som förled ’bur(ar)’=fiskebod(ar) eller fasta burar (som i kräftburar) som vittjades dagligen.",
+    "sources": []
+   }
+  ]
+ },
+ {
   "name": "Byxelkrok",
   "slug": "byxelkrok",
   "aliases": [],
