@@ -32,9 +32,10 @@ create table if not exists fragor(id integer primary key, typ text, namn text, p
 create table if not exists sessioner(hash text primary key, vem text, utgar text, enhet text, senast text);
 create table if not exists lankar(hash text primary key, vem text, utgar text);
 create table if not exists utskick(id integer primary key, till text, amne text, text text, nar text, resultat text);
-create table if not exists assistent(id integer primary key, samtal integer, fraga text, svar text, kallor text, status text, vem text, nar text);
+create table if not exists assistent(id integer primary key, samtal integer, fraga text, svar text, kallor text, status text, vem text, nar text, steg text);
 create table if not exists anteckningar(vem text primary key, text text);
 create table if not exists besok(dag text, vag text, antal integer, primary key(dag, vag));
+create table if not exists utkast(vem text, nyckel text, vag text, rubrik text, data text, start text, nar text, ms integer, primary key(vem, nyckel));
 create table if not exists kopior(id integer primary key, nar text, resultat text);
 """
 
@@ -76,11 +77,10 @@ def starta():
     c = db()
     c.execute("pragma journal_mode=wal")
     c.executescript(SCHEMA)
-    # Databaser från den första testversionen saknar de här kolumnerna.
-    finns = {r["name"] for r in c.execute("pragma table_info(sessioner)")}
-    for k in ("enhet", "senast"):
-        if k not in finns:
-            c.execute(f"alter table sessioner add column {k} text")
+    # Databaser från den första testversionen saknar några kolumner.
+    for tabell, k in (("sessioner", "enhet"), ("sessioner", "senast"), ("assistent", "steg")):
+        if k not in {r["name"] for r in c.execute(f"pragma table_info({tabell})")}:
+            c.execute(f"alter table {tabell} add column {k} text")
     with c:
         for f in sorted((ROT / "kallkod" / "content").iterdir()):
             if f.suffix in (".json", ".txt"):

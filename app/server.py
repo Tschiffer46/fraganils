@@ -235,7 +235,32 @@ def start():
     return {"statistik": {"sidor": summa("vag!='#besok'"), "besok": summa("vag='#besok'"), "mest": mest[0] if mest else None,
                           "svar": L.fraga("select count(*) as n from historik where fraga is not null and angrad=0 and nar>=?", L.nu().strftime("%Y-%m-01"))[0]["n"]},
             "vem": g.vem, "fragor": nya.get("fraga", 0), "kommentarer": nya.get("kommentar", 0),
+            "utkast": L.fraga("select nyckel, vag, rubrik, data, start, nar, ms from utkast where vem=? order by nar desc", g.vem),
+            "kopiafel": None if g.vem == "Nils" else kopia.fel(),
             "platser": P.antal(), "assistent": assistent.pa(), "test": L.TEST, "kategorier": I.KATEGORIER, "texter": TEXTER}
+
+
+@api("utkast", ["PUT", "DELETE"])
+def utkast():
+    """Det som är påbörjat men inte publicerat. Var och en ser bara sitt eget."""
+    d = indata()
+    nyckel = I.rad(d.get("nyckel"), "Utkastet", 200, tom=False)
+    if request.method == "DELETE":
+        L.kor("delete from utkast where vem=? and nyckel=?", g.vem, nyckel)
+        return {}
+    data, start_, vag, rubrik = (str(d.get(k) or "") for k in ("data", "start", "vag", "rubrik"))
+    if len(data) > 300000 or len(start_) > 300000 or not re.fullmatch(r"#/[\w/~%.-]{1,200}", vag):
+        raise Fel("Det gick inte att spara. Kopiera din text och säg till Martin.")
+    try:
+        if not isinstance(json.loads(data), dict):
+            raise ValueError
+    except ValueError:
+        raise Fel("Det gick inte att spara. Ladda om sidan.")
+    # Ett långsamt svar från ett äldre fönster får inte skriva över något nyare.
+    L.kor("""insert into utkast values(?,?,?,?,?,?,?,?) on conflict(vem,nyckel) do update set vag=excluded.vag, rubrik=excluded.rubrik,
+             data=excluded.data, start=excluded.start, nar=excluded.nar, ms=excluded.ms where excluded.ms>=utkast.ms""",
+          g.vem, nyckel, vag, rubrik[:120], data, start_, L.tid(), int(d.get("ms") or 0))
+    return {"nar": L.tid()}
 
 
 @api("fragor")
@@ -274,6 +299,7 @@ def skicka_lanken(i):
         raise Fel("Frågan är redan besvarad.")
     r, n = r[0], I.hitta(json.loads(L.las("ortnamn.json")[0]), indata().get("slug"))
     L.kor("update fragor set status='besvarad', slug=? where id=?", n["slug"], i)
+    L.kor("delete from utkast where vem=? and nyckel=?", g.vem, f"fraga:{i}")
     if r["epost"]:
         mejla(r["epost"], f"Nils har redan svarat om {n['name']}",
               f"Hej{' ' + r['fran'] if r['fran'] else ''}!\n\nDu skrev till Fråga Nils om {r['namn']}. Nils Hörnqvist har redan förklarat namnet. Läs svaret här:\n{L.BAS_URL}/ortnamn/{n['slug']}/\n\nVänliga hälsningar\nFråga Nils")
@@ -294,7 +320,8 @@ def svara(i):
     d, r = indata(), L.fraga("select * from fragor where id=?", i)
     if not r:
         raise Fel("Frågan finns inte längre.")
-    r, namn, idag = r[0], json.loads(L.las("ortnamn.json")[0]), L.nu().strftime("%Y-%m-%d")
+    text, d["version"] = L.las("ortnamn.json")  # svaret läggs till det som finns nu, så en annan publicering stör inte
+    r, namn, idag = r[0], json.loads(text), L.nu().strftime("%Y-%m-%d")
     if r["status"] == "besvarad":
         raise Fel("Frågan är redan besvarad. Ändra svaret under Ortnamn.")
     fraga_ = r["typ"] == "fraga"
@@ -332,7 +359,8 @@ def ortnamn():
         rad = lambda n: {"slug": n["slug"], "namn": n["name"], "plats": n["region"] or "", "ny": I.slugify(n["name"]) in nya, "senast": n["name"] in plats}
         return {"version": version, "namn": sorted(map(rad, namn), key=lambda n: (
             not n["ny"], plats.get(n["namn"], 99), n["namn"].lower().replace("å", "{").replace("ä", "|").replace("ö", "}")))}
-    d, idag = indata(), L.nu().strftime("%Y-%m-%d")
+    d, idag = {**indata(), "version": version}, L.nu().strftime("%Y-%m-%d")
+    finns_redan(d, [s["text"] for n in namn for s in n["sections"]])
     slug = svar_i(namn, d, idag, sort="lista")
     return spara("ortnamn.json", I.json_text(namn), d, f"{'Skrev mer om' if d.get('slug') else 'Nytt ortnamn:'} {I.hitta(namn, slug)['name']}", f"/ortnamn/{slug}/")
 
@@ -362,6 +390,13 @@ def platser(slug):
     return spara("ortnamn.json", I.json_text(namn), d, f"Platserna för {n['name']}", f"/ortnamn/{slug}/")
 
 
+def finns_redan(d, texter):
+    """Trycker någon Publicera igen efter att nätet hackat får samma text inte hamna på sidan två gånger."""
+    vik = lambda t: " ".join(str(t or "").split())
+    if vik(d.get("text")) and vik(d["text"]) in map(vik, texter):
+        raise Fel("Den här texten finns redan på sidan.")
+
+
 SIDA = {"limerickar": "/limerickar/", "fundror": "/fundror/", "minifakta": "/mini-fakta/"}
 
 
@@ -374,12 +409,14 @@ def lista(sort):
         data = json.loads(text)
         if request.method == "GET":
             return {"version": version, "poster": data["facts"]}
-        d = indata()
+        d = {**indata(), "version": version}
+        finns_redan(d, [f["text"] for f in data["facts"]])
         data["facts"].append(I.faktum(d))
         return spara(FILER[sort], I.json_text(data), d, f"Nytt mini-faktum: {d['title']}", f"{SIDA[sort]}#fakta-{len(data['facts'])}")
     if request.method == "GET":
         return {"version": version, "poster": [{"nr": s["nr"], "text": s["text"]} for s in I.stycken(sort, text)]}
-    d = indata()
+    d = {**indata(), "version": version}
+    finns_redan(d, [s["text"] for s in I.stycken(sort, text)])
     return spara(FILER[sort], I.nytt_stycke(sort, text, d.get("text")), d, f"Ny {SORT[sort]}", SIDA[sort])
 
 
@@ -458,7 +495,7 @@ def assistenten():
     # Var och en ser bara sina egna samtal.
     r = L.fraga("select * from (select * from assistent where vem=? order by id desc limit 200) order by id", g.vem)
     for x in r:
-        x["kallor"] = json.loads(x["kallor"] or "[]")
+        x["kallor"], x["steg"] = json.loads(x["kallor"] or "[]"), json.loads(x["steg"] or "[]")
     return {"pa": assistent.pa(), "samtal": r}
 
 

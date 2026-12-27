@@ -32,6 +32,14 @@ a.kort:hover{background:var(--sand)}
 .statistik p{margin:0}
 .halsning{display:flex;gap:28px;align-items:center;justify-content:center;margin:34px 0 10px}.halsning h1,.halsning p{text-align:left;margin-bottom:.3em}.halsning h1{font-size:clamp(34px,5vw,46px)}
 .figur{width:130px;flex:none;margin:0 auto 10px}.figur svg{display:block;width:100%}.halsning .figur{margin:0}
+.figur.letar{width:200px;margin:20px auto}.steg{font-weight:700;font-size:26px;min-height:3.1em;margin:0;animation:fram .5s}
+.blad{animation:bladdra 2.5s ease-in-out infinite}.blick{animation:blick 2.5s ease-in-out infinite}
+@keyframes bladdra{0%,35%,100%{transform:none}15%{transform:translateY(-15px)}}
+@keyframes blick{0%,100%{transform:translate(-4px,4px)}50%{transform:translate(4px,4px)}}
+@keyframes fram{from{opacity:0}}
+.figur:not(.letar) .blick{animation:none}
+@media(prefers-reduced-motion:reduce){.blad,.blick,.steg{animation:none}}
+.redan p{margin:0 0 12px}p.redan{margin-top:16px}.fel .rad,.fel button{margin-top:16px}
 .gul{background:#FFF7D1}.citat{margin:14px 0 0}.redan{background:var(--sand);border-radius:14px;padding:14px 20px;margin:16px 0 0}
 .kort .rad{margin:20px 0 0;justify-content:flex-start}.liten{font-size:24px;padding:10px 24px;min-height:60px}
 [hidden]{display:none!important}

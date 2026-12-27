@@ -78,6 +78,16 @@ def kor():
             raise Fel("Kopieringen misslyckades" + kod + ". Säg till Thomas.")
 
 
+def fel():
+    """En mening till Martin och Thomas om nattens kopia inte har gått som den ska, annars None."""
+    r = L.fraga("select nar, resultat from kopior order by id desc limit 1")
+    if r and r[0]["resultat"].startswith("Misslyckades"):
+        return f"Kopian {r[0]['nar'][:16]} {r[0]['resultat'][0].lower() + r[0]['resultat'][1:]}."
+    if r and r[0]["nar"] < L.tid(L.nu() - datetime.timedelta(hours=30)):
+        return f"Texterna har inte kopierats sedan {r[0]['nar'][:16]}."
+    return None
+
+
 def _varje_natt():
     while True:
         nu = L.nu()

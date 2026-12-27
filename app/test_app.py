@@ -1,8 +1,8 @@
 """Kör: python3 -m unittest app.test_app"""
-import base64, hashlib, json, os, pathlib, sqlite3, struct, subprocess, sys, tempfile, unittest, urllib.error, zipfile
+import base64, datetime, hashlib, json, os, pathlib, sqlite3, struct, subprocess, sys, tempfile, unittest, urllib.error, zipfile
 os.environ.update(DATA=tempfile.mkdtemp(), OSAKER_KAKA="1", TESTLAGE="1")
 os.environ.pop("ANTHROPIC_API_KEY", None)
-from . import innehall as I, lagring as L, platser as P, server as S  # noqa: E402
+from . import innehall as I, kopia, lagring as L, platser as P, server as S  # noqa: E402
 
 ROT = pathlib.Path(__file__).resolve().parent.parent
 H = {"X-Fraganils": "1"}
@@ -213,8 +213,36 @@ class Test(unittest.TestCase):
     def test_samtidig_andring_stoppas(self):
         d = self.j("GET", "lista/fundror")
         r = self.j("POST", "lista/fundror", {"text": "Första", "version": d["version"]})
-        self.j("POST", "lista/fundror", {"text": "Andra", "version": d["version"]}, 400)
+        self.j("PUT", "lista/fundror/0", {"text": "Andra", "version": d["version"]}, 400)
+        # En ny text skriver inte över något, så den går igenom ändå. Men samma text hamnar inte där två gånger.
+        self.assertIn("finns redan", self.j("POST", "lista/fundror", {"text": "Första ", "version": d["version"]}, 400)["fel"])
+        r2 = self.j("POST", "lista/fundror", {"text": "Tredje", "version": d["version"]})
+        self.j("POST", f"angra/{r2['id']}", {})
         self.j("POST", f"angra/{r['id']}", {})
+
+    def test_pagaende_arbete(self):
+        u = {"nyckel": "ortnamn:ny", "vag": "#/ortnamn/ny", "rubrik": "Nytt ortnamn: Å", "data": '{"namn":"Å"}', "start": "[]", "ms": 1766860000000}
+        self.j("PUT", "utkast", u)
+        self.j("PUT", "utkast", {**u, "data": '{"namn":"Ål"}', "ms": u["ms"] + 5})
+        self.j("PUT", "utkast", {**u, "data": '{"namn":"gammalt fönster"}', "ms": u["ms"] + 1})
+        self.assertEqual([x["data"] for x in self.j("GET", "start")["utkast"]], ['{"namn":"Ål"}'])
+        for fel in ({"vag": "https://ond.se"}, {"vag": "javascript:alert(1)"}, {"data": "[1]"}, {"data": "{"}, {"nyckel": ""}):
+            self.j("PUT", "utkast", {**u, **fel}, 400)
+        self.assertEqual(klient("Martin").get("/admin/api/start", headers=H).get_json()["utkast"], [])
+        self.j("DELETE", "utkast", {"nyckel": "ortnamn:ny"})
+        self.assertEqual(self.j("GET", "start")["utkast"], [])
+
+    def test_varning_nar_nattkopian_inte_gar(self):
+        L.kor("delete from kopior")
+        self.assertIsNone(kopia.fel())
+        L.kor("insert into kopior(nar,resultat) values(?,?)", L.tid(L.nu() - datetime.timedelta(hours=40)), "Klart: databasen sparad")
+        self.assertIn("inte kopierats sedan", kopia.fel())
+        L.kor("insert into kopior(nar,resultat) values(?,?)", L.tid(), "Klart: databasen sparad")
+        self.assertIsNone(kopia.fel())
+        L.kor("insert into kopior(nar,resultat) values(?,?)", L.tid(), "Misslyckades (401)")
+        self.assertIn("misslyckades (401)", kopia.fel())
+        self.assertIsNone(klient("Nils").get("/admin/api/start", headers=H).get_json()["kopiafel"])
+        L.kor("delete from kopior")
 
     def test_minifakta_ortnamn_text_utvalt(self):
         d = self.j("GET", "lista/minifakta")

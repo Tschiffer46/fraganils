@@ -14,23 +14,72 @@ function el(typ, egen, ...barn) {
   e.append(...barn.flat().filter(b => b !== null && b !== undefined && b !== false));
   return e;
 }
-async function api(vag, metod, data) {
+async function api(vag, metod, data, stangs) {
   let s;
   try {
     s = await fetch("/admin/api/" + vag, {
       method: metod || "GET", headers: { "X-Fraganils": "1", ...(metod ? { "Content-Type": "application/json" } : {}) },
-      body: metod ? JSON.stringify(data || {}) : undefined
+      body: metod ? JSON.stringify(data || {}) : undefined, keepalive: !!stangs
     });
   } catch { throw new Error("Det gick inte att nå servern. Kontrollera internet och försök igen. Det du skrivit finns kvar."); }
   const j = await s.json().catch(() => ({}));
   if (!s.ok) throw new Error(j.fel || "Något gick fel. Försök igen.");
   return j;
 }
-const minne = { // utkast sparas i webbläsaren medan man skriver
+const minne = { // korta rutor (assistenten, frågan till Martin) sparas bara i webbläsaren
   las(k) { try { return JSON.parse(localStorage.getItem("utkast:" + k)); } catch { return null; } },
   spara(k, v) { try { localStorage.setItem("utkast:" + k, JSON.stringify(v)); } catch { } },
   bort(k) { try { localStorage.removeItem("utkast:" + k); } catch { } }
 };
+// Pågående arbete. Sparas i webbläsaren vid varje tangenttryck och på servern strax efter, så att det
+// finns kvar även om fönstret stängs, nätet försvinner eller Nils fortsätter på en annan dator.
+const utkast = {
+  vantar: new Map(), ur: 0, ko: Promise.resolve(),
+  plats: k => `pagar:${info.vem}:${k}`,
+  lokalt(k) { try { return JSON.parse(localStorage.getItem(this.plats(k))); } catch { return null; } },
+  skriv(k, u) { try { localStorage.setItem(this.plats(k), JSON.stringify(u)); } catch { } },
+  las(k) { return info.utkast.find(u => u.nyckel === k) || null; },
+  // Väljer det nyaste av webbläsarens och serverns. Det som servern har haft men inte har längre är publicerat eller borttaget.
+  jamfor() {
+    const har = new Map(info.utkast.map(u => [u.nyckel, u])), fore = this.plats("");
+    let nycklar = [];
+    try { nycklar = Object.keys(localStorage).filter(k => k.startsWith(fore)).map(k => k.slice(fore.length)); } catch { }
+    for (const k of nycklar) {
+      const u = this.lokalt(k), s = har.get(k);
+      if (u && !u.sparad && u.ms > (s ? s.ms : 0)) { har.set(k, u); this.vantar.set(k, u); }
+      else if (!s) try { localStorage.removeItem(this.plats(k)); } catch { }
+    }
+    info.utkast = [...har.values()].sort((a, b) => b.ms - a.ms);
+    if (this.vantar.size) this.spola().catch(() => { });
+  },
+  spara(u, klart) {
+    u.ms = Date.now(); u.sparad = false;
+    this.skriv(u.nyckel, u); this.vantar.set(u.nyckel, u);
+    clearTimeout(this.ur); this.ur = setTimeout(() => this.spola().then(() => klart(true), () => klart(false)), 1200);
+  },
+  spola(stangs) { // skickar allt som väntar, i tur och ordning
+    clearTimeout(this.ur);
+    const skicka = async () => {
+      for (const [k, u] of [...this.vantar]) {
+        const { sparad, nar, ...d } = u;
+        await api("utkast", "PUT", d, stangs && JSON.stringify(d).length < 60000);
+        if (this.vantar.get(k) === u) { this.vantar.delete(k); u.sparad = true; this.skriv(k, u); }
+      }
+    };
+    return stangs ? skicka() : (this.ko = this.ko.catch(() => { }).then(skicka));
+  },
+  bort(k) {
+    this.vantar.delete(k); info.utkast = info.utkast.filter(u => u.nyckel !== k);
+    try { localStorage.removeItem(this.plats(k)); } catch { }
+    return this.ko = this.ko.catch(() => { }).then(() => api("utkast", "DELETE", { nyckel: k }));
+  }
+};
+const stang = () => { if (info && utkast.vantar.size) utkast.spola(true).catch(() => { }); };
+window.addEventListener("pagehide", stang);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") stang(); });
+// Det ifyllda, jämförbart: tomma fält räknas inte.
+const lika = o => JSON.stringify(Object.entries(o).filter(([k, v]) => v && k !== "finns").sort(([a], [b]) => a < b ? -1 : 1));
+const marke = p => { let h = 5381; for (const c of (p.title || "") + "\n" + p.text) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return "~" + h.toString(36); };
 const felruta = t => el("div", { className: "fel", role: "alert" }, el("p", {}, t));
 const lank = (text, till, klass) => el("a", { href: till, className: klass || "knapp" }, text);
 const datum = s => { const d = new Date(s.replace(" ", "T")); return isNaN(d) ? s : d.toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" }); };
@@ -46,37 +95,101 @@ function falt(namn, rubrik, hjalp, typ, extra) {
   return [el("label", { htmlFor: id }, rubrik + " ", hjalp && el("small", {}, hjalp)), el(typ || "input", { id, name: namn, ...(extra || {}) })];
 }
 
-// Ett formulär med "Titta hur det blir" → "Publicera". Används överallt.
-function redigerare({ nyckel, delar, varden, version, skicka, klart, bort, vidAndring }) {
-  const f = el("form", { autocomplete: "off" }), fel = el("div"), titt = el("div");
+// En sida på webbplatsen i en ram. Rullar fram till raden `leta` och ramar in den, annars syns inte
+// en ny limerick längst ner på en lång sida och det ser ut som om inget har hänt.
+const enkel = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+function ram(url, leta, egen) {
+  const r = el("iframe", { src: url, ...egen }), q = enkel(leta || "").slice(0, 60);
+  r.addEventListener("load", () => {
+    try {
+      const d = r.contentDocument, gang = q && d.createTreeWalker(d.querySelector("main") || d.body, 4);
+      for (let n; gang && (n = gang.nextNode());) if (enkel(n.data).includes(q)) {
+        const e = n.parentElement.closest("p,li,article,blockquote,div") || n.parentElement;
+        e.style.outline = "5px solid #E9C46A"; e.style.outlineOffset = "8px";
+        r.contentWindow.scrollTo({ top: Math.max(0, e.getBoundingClientRect().top + r.contentWindow.scrollY - 90), behavior: "instant" });
+        break;
+      }
+    } catch { } // sidan visas ändå, från början
+  });
+  return r;
+}
+// Första raden som är ny eller ändrad.
+function nyRad(nu, fore) {
+  for (const [k, v] of Object.entries(nu)) if (/^(text\d*|title|limerick|fundra|hjarnretare)$/.test(k)) {
+    const gamla = new Set(String(fore[k] || "").split("\n")), rad = v.split("\n").find(x => x.trim() && !gamla.has(x));
+    if (rad) return rad.replace(/[*\\]/g, "").trim();
+  }
+  return "";
+}
+let senast = {}; // det som nyss publicerades, så att "Visa sidan" hittar dit
+
+// Ett formulär med "Titta hur det blir" → "Publicera". Används överallt. `gammal` är nyckeln som utkastet hade förut.
+function redigerare({ nyckel, gammal, rubrik, vag, delar, varden, version, skicka, klart, bort, vidAndring }) {
+  const f = el("form", { autocomplete: "off", noValidate: true }), fel = el("div"), titt = el("div"), lage = el("p", { className: "mitt dov", role: "status" });
   const las = () => Object.fromEntries(new FormData(f));
+  let resten = {}; // ur utkastet: fält som inte har hunnit komma fram än, till exempel listan över platser
+  const satt = v => { for (const [k, x] of Object.entries(v || {})) { const e = f.elements[k]; if (!e || x === null || x === undefined) continue; delete resten[k]; if (e instanceof RadioNodeList) for (const r of e) r.checked = r.value === x; /* e.value = "" fungerar inte i alla webbläsare */ else if (e.tagName !== "SELECT" || [...e.options].some(o => o.value === x)) e.value = x; } };
   f.append(...delar.flat().filter(Boolean));
-  const satt = v => { for (const [k, x] of Object.entries(v || {})) if (f.elements[k] && x !== null && x !== undefined) f.elements[k].value = x; };
   satt(varden);
-  const start = JSON.stringify(las()), utkast = minne.las(nyckel);
-  if (utkast && JSON.stringify(utkast) !== start) {
-    satt(utkast);
-    const ruta = el("p", { className: "dov" }, "Det du skrev senast finns kvar här. ",
-      el("button", { type: "button", className: "ljus", klick: () => { minne.bort(nyckel); satt(JSON.parse(start)); ruta.remove(); } }, "Börja om i stället"));
+  const start = las();
+  const titel = d => typeof rubrik === "function" ? rubrik(d) : rubrik;
+  let har = utkast.las(nyckel);
+  if (!har) for (const k of [nyckel, gammal].filter(Boolean)) { const d = minne.las(k); if (d) { har = { data: JSON.stringify(d), start: lika(start) }; minne.bort(k); utkast.spara({ nyckel, vag: vag || location.hash, rubrik: titel(d), ...har }, () => { }); break; } }
+  if (har && lika(JSON.parse(har.data)) !== lika(start)) {
+    resten = JSON.parse(har.data); satt({ ...resten });
+    const ruta = el("div", { className: "redan" }, el("p", {}, har.start && har.start !== lika(start) ? "Det du skrev senast finns kvar här. Texten på sidan har ändrats sedan du började, så titta noga innan du publicerar." : "Det du skrev senast finns kvar här."),
+      el("button", { type: "button", className: "ljus liten", klick: () => { utkast.bort(nyckel).catch(() => { }); visa(); } }, "Börja om från början"));
     f.prepend(ruta);
   }
-  f.addEventListener("input", () => { minne.spara(nyckel, las()); vidAndring && vidAndring(f); titt.replaceChildren(); rad.hidden = false; });
-  if (vidAndring) vidAndring(f);
+  const klocka = () => new Date().toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" });
+  const lagra = () => {
+    const d = { ...resten, ...las() };
+    if (lika(d) === lika(start)) { utkast.bort(nyckel).catch(() => { }); lage.textContent = ""; return false; }
+    lage.textContent = "Sparar …";
+    utkast.spara({ nyckel, vag: vag || location.hash, rubrik: titel(d), data: JSON.stringify(d), start: (har && har.start) || lika(start) },
+      ok => { lage.textContent = ok ? `Sparat kl. ${klocka()}. Inget är publicerat än.` : "Servern svarar inte just nu. Det du skrivit är sparat i den här datorn."; });
+    return true;
+  };
+  f.addEventListener("input", () => { vidAndring && vidAndring(f); lagra(); fel.replaceChildren(); f.querySelectorAll(".valfel").forEach(x => x.remove()); titt.replaceChildren(); rad.hidden = false; });
+  f.addEventListener("nyafalt", () => satt({ ...resten }));
+  if (vidAndring) { vidAndring(f); satt({ ...resten }); vidAndring(f); }
   const knapp = el("button", { type: "submit" }, "Titta hur det blir");
-  const rad = el("div", { className: "rad" }, knapp, bort);
-  f.append(rad);
+  const senare = el("button", { type: "button", className: "ljus", klick: async () => {
+    fel.replaceChildren();
+    if (!lagra()) return visaFel("Du har inte skrivit något nytt än.");
+    senare.disabled = true;
+    let ok = true; try { await utkast.spola(); } catch { ok = false; }
+    const hit = location.hash;
+    rita(el("div", { className: "klart", role: "status" }, el("h1", {}, "Sparat!"), el("p", {}, ok ? "Det ligger under ”Pågående arbete” på startsidan. Inget är publicerat." : "Servern svarar inte just nu, men det du skrivit är sparat i den här datorn. Det ligger under ”Pågående arbete” på startsidan.")),
+      el("div", { className: "rad" }, lank("Fortsätt skriva", vag || hit, "knapp ljus")));
+    window.scrollTo(0, 0);
+  } }, "Spara och fortsätt senare");
+  const rad = el("div", { className: "rad" }, knapp, senare, bort);
+  f.append(rad, lage);
+  const visaFel = (text, knapp_) => { fel.replaceChildren(el("div", { className: "fel", role: "alert" }, el("p", {}, text), knapp_)); fel.scrollIntoView({ block: "center" }); };
   async function gor(prov, b) {
-    fel.replaceChildren(); b.disabled = true; const forr = b.textContent; b.textContent = "Vänta lite …";
+    fel.replaceChildren(); f.querySelectorAll(".valfel").forEach(x => x.remove());
+    // Webbläsarens egen ruta om ett missat val är liten och försvinner. Säg det tydligt i stället.
+    const tomt = [...f.elements].find(x => x.willValidate && !x.checkValidity());
+    if (tomt) {
+      const grupp = tomt.closest("fieldset") || tomt, ruta = felruta("Du behöver välja ett av alternativen här först. Sedan kan du titta hur det blir.");
+      ruta.classList.add("valfel"); grupp.prepend(ruta); grupp.scrollIntoView({ block: "center" }); tomt.focus({ preventScroll: true });
+      return;
+    }
+    b.disabled = true; const forr = b.textContent; b.textContent = "Vänta lite …";
     try {
-      const r = await skicka({ ...las(), version, prov });
+      const r = await skicka({ ...las(), version, prov }), leta = nyRad(las(), start);
       if (prov) {
         const pub = el("button", { type: "button", klick: () => gor(false, pub) }, "Publicera");
-        titt.replaceChildren(el("h2", {}, "Så här blir det"), el("p", {}, "Inget är publicerat än. Ser det bra ut?"),
+        titt.replaceChildren(el("h2", {}, "Så här blir det"), el("p", { className: "mitt" }, "Inget är publicerat än. Ser det bra ut?"),
           el("div", { className: "rad" }, pub, el("button", { type: "button", className: "ljus", klick: () => { titt.replaceChildren(); rad.hidden = false; f.scrollIntoView(); } }, "Ändra mer")),
-          el("iframe", { src: r.url.replace(/#|$/, "?" + Date.now() + "$&"), title: "Så här blir sidan" }));
+          ram(r.url.replace(/#|$/, "?" + Date.now() + "$&"), leta, { title: "Så här blir sidan" }));
         rad.hidden = true; titt.scrollIntoView({ block: "start" });
-      } else { minne.bort(nyckel); klart(r); }
-    } catch (e) { fel.replaceChildren(felruta(e.message)); fel.scrollIntoView({ block: "center" }); }
+      } else { senast = { url: r.url, leta }; await utkast.bort(nyckel).catch(() => { }); klart(r); }
+    } catch (e) {
+      if (/^Någon annan/.test(e.message)) visaFel("Någon annan har publicerat något medan du skrev. Det du skrivit är sparat. Tryck på Fortsätt och titta en gång till.", el("button", { type: "button", klick: () => { lagra(); visa(); } }, "Fortsätt"));
+      else visaFel(e.message);
+    }
     b.disabled = false; b.textContent = forr;
   }
   f.addEventListener("submit", e => { e.preventDefault(); gor(true, knapp); });
@@ -104,6 +217,7 @@ function tabort(vad, gor, rubrik = "Ta bort", ja = "Ja, ta bort " + vad, nej = "
 async function hamtaInfo() {
   info = await api("start");
   document.getElementById("test").hidden = !info.test;
+  utkast.jamfor();
 }
 
 // ---------- vyer ----------
@@ -138,13 +252,24 @@ function ursprung(finns, var_) {
       if (typeof v === "string") for (const r of falten.querySelectorAll("[name=slug]")) r.checked = r.value === v;
     });
     plats.replaceChildren(el("label", { htmlFor: "f-plats_id" }, "Vilken plats gäller det?", el("small", {}, var_ ? `Den som frågar skrev: ${var_}` : "Platserna kommer från Lantmäteriet")), lista, el("input", { type: "hidden", name: "finns", value: finns[0].slug }));
+    plats.dispatchEvent(new Event("nyafalt", { bubbles: true }));
   }).catch(() => { }); // listan är en hjälp, svaret går att skriva utan den
   return el("div", {}, plats, falten);
 }
 const platsnamn = p => [p.namn, p.socken !== p.namn && p.socken, p.lan].filter(Boolean).join(", ");
 // Den tecknade assistenten. Syns bara när assistenten är inkopplad.
-const figur = () => { const d = el("div", { className: "figur", "aria-hidden": "true" }); d.innerHTML = '<svg viewBox="0 0 120 130"><path d="M14 128c0-34 18-46 46-46s46 12 46 46z" fill="#fff" stroke="#1B1914" stroke-width="4"/><path d="M48 82l12 20 12-20z" fill="#26402F" stroke="#1B1914" stroke-width="3"/><path d="M60 102v26" stroke="#1B1914" stroke-width="3"/><circle cx="60" cy="48" r="32" fill="#F0CFA8" stroke="#1B1914" stroke-width="4"/><path d="M27 46C24 14 44 6 62 8c22 1 34 14 31 38-6-4-9-12-10-18-14 8-38 8-50 4-1 6-3 11-6 14z" fill="#5B3A22" stroke="#1B1914" stroke-width="3"/><g fill="#fff" stroke="#1B1914" stroke-width="3"><circle cx="47" cy="51" r="11"/><circle cx="73" cy="51" r="11"/><path d="M58 51h4"/></g><circle cx="48" cy="52" r="3.5"/><circle cx="72" cy="52" r="3.5"/><path d="M50 69q10 7 20 0" fill="none" stroke="#1B1914" stroke-width="3" stroke-linecap="round"/><path d="M82 106h13v14H82z" fill="#E9C46A" stroke="#1B1914" stroke-width="3"/></svg>'; return d; };
+const FIGUR = '<path d="M14 128c0-34 18-46 46-46s46 12 46 46z" fill="#fff" stroke="#1B1914" stroke-width="4"/><path d="M48 82l12 20 12-20z" fill="#26402F" stroke="#1B1914" stroke-width="3"/><path d="M60 102v26" stroke="#1B1914" stroke-width="3"/><circle cx="60" cy="48" r="32" fill="#F0CFA8" stroke="#1B1914" stroke-width="4"/><path d="M27 46C24 14 44 6 62 8c22 1 34 14 31 38-6-4-9-12-10-18-14 8-38 8-50 4-1 6-3 11-6 14z" fill="#5B3A22" stroke="#1B1914" stroke-width="3"/><g fill="#fff" stroke="#1B1914" stroke-width="3"><circle cx="47" cy="51" r="11"/><circle cx="73" cy="51" r="11"/><path d="M58 51h4"/></g><g class="blick"><circle cx="48" cy="52" r="3.5"/><circle cx="72" cy="52" r="3.5"/></g><path d="M50 69q10 7 20 0" fill="none" stroke="#1B1914" stroke-width="3" stroke-linecap="round"/><path d="M82 106h13v14H82z" fill="#E9C46A" stroke="#1B1914" stroke-width="3"/>';
+// När den letar bläddrar den i en kortlåda. Rörelsen stängs av i admin.css för den som har minskade rörelser.
+const LADA = '<g class="kortlada"><g fill="#FFFDF6" stroke="#1B1914" stroke-width="3">' + [16, 32, 48, 64, 80].map((x, i) => `<g class="blad" style="animation-delay:${i * .5}s"><path d="M${x} 108h24v34h-24z"/><path d="M${x + 5} 116h14M${x + 5} 123h9" stroke-width="2"/></g>`).join("") + '</g><path d="M6 126h108v36H6z" fill="#B98555" stroke="#1B1914" stroke-width="4"/><path d="M42 136h36v13H42z" fill="#F3ECDD" stroke="#1B1914" stroke-width="3"/><circle cx="60" cy="155" r="3" fill="#1B1914"/></g>';
+const figur = letar => { const d = el("div", { className: "figur" + (letar ? " letar" : ""), "aria-hidden": "true" }); d.innerHTML = `<svg viewBox="0 0 120 ${letar ? 165 : 130}">${FIGUR}${letar ? LADA : ""}</svg>`; return d; };
 const kortlank = (till, rubrik, under) => el("a", { href: till, className: "kort" }, el("strong", {}, rubrik), under && el("span", {}, under));
+
+function pagaende(u) {
+  let d = {}; try { d = JSON.parse(u.data); } catch { }
+  const text = Object.entries(d).filter(([k, v]) => /^(text\d*|limerick|title)$/.test(k) && v).map(([, v]) => v)[0], nar = new Date(u.ms);
+  return el("div", { className: "kort" }, el("strong", {}, u.rubrik || "Text"), el("span", {}, `Sparat ${nar.toLocaleDateString("sv-SE", { day: "numeric", month: "long" })} kl. ${nar.toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" })}`), text ? el("p", { className: "citat" }, kort(text, 140)) : null,
+    el("div", { className: "rad" }, lank("Fortsätt", u.vag), tabort("det jag skrivit", async () => { await utkast.bort(u.nyckel); visa(); })));
+}
 
 const vyer = {
   async ""() {
@@ -154,6 +279,8 @@ const vyer = {
         el("p", {}, s.sidor ? ["Senaste 7 dagarna: ", el("b", {}, s.besok.toLocaleString("sv-SE")), " besök, ", el("b", {}, s.sidor.toLocaleString("sv-SE")), s.sidor === 1 ? " läst sida. " : " lästa sidor. "] : "Här ser du hur mycket sidan läses, så snart någon har varit inne. ", el("b", {}, s.svar), " av 10 frågor besvarade den här månaden."),
         s.mest && el("p", {}, "Det du skrev om ", el("b", {}, s.mest.namn), ` har lästs ${ganger(s.mest.antal)} den här veckan.`)),
       el("div", { className: "halsning" }, info.assistent && figur(), el("div", {}, el("h1", {}, `Hej ${info.vem}! Vad vill du göra i dag?`), el("p", {}, vantar ? `Du har fått ${vantar}.` : "Det finns inga nya frågor just nu."))),
+      info.kopiafel && el("div", { className: "fel" }, el("p", {}, info.kopiafel + " Titta under Skötsel, Säkerhetskopia.")),
+      info.utkast.length ? [el("h2", {}, "Pågående arbete"), ...info.utkast.map(pagaende)] : null,
       el("div", { className: "stora" },
         k("Gå till inkorgen", "#/fragor", n + m ? el("b", { "aria-label": n + m + " nya" }, n + m) : null),
         k("Lägg till ett nytt ortnamn", "#/ortnamn/ny"), k("Skriv en limerick", "#/lista/limerickar/ny"), k("Skriv en fundra", "#/lista/fundror/ny"), k("Lägg till ett mini-faktum", "#/lista/minifakta/ny"),
@@ -170,7 +297,8 @@ const vyer = {
   },
 
   async sidan(url) { // en sida på webbplatsen, visad här så att man alltid hittar tillbaka
-    rita(el("iframe", { src: decodeURIComponent(url).replace(/^\/*/, "/"), title: "Sidan som besökarna ser den", style: "height:80vh" }));
+    const till = decodeURIComponent(url).replace(/^\/*/, "/");
+    rita(ram(till, till === senast.url ? senast.leta : "", { title: "Sidan som besökarna ser den", style: "height:80vh" }));
   },
 
   async anteckningar() {
@@ -191,12 +319,12 @@ const vyer = {
       const f = x.typ === "fraga" && x.finns[0];
       return el("div", { className: "kort" }, rubrik(x), fran(x), x.mer ? el("p", { className: "citat" }, "”" + kort(x.mer, 400) + "”") : null,
         f && el("p", { className: "redan" }, `Du har redan förklarat ${f.namn}${f.ar ? " (" + f.ar + ")" : ""}. `, el("a", { href: "#/sidan/" + encodeURIComponent(`/ortnamn/${f.slug}/`) }, "Läs det")),
-        el("div", { className: "rad" }, f && skickaLanken(x, f), lank(f ? "Skriv ett svar till" : x.typ === "kommentar" ? "Läs och svara" : "Svara", "#/fragor/" + x.id, "knapp" + (f ? " ljus" : "")), el("button", { className: "ljus", klick: status(x, "undanlagd") }, "Spara till senare")));
+        el("div", { className: "rad" }, f && skickaLanken(x, f), lank(f ? "Skriv ett svar till" : x.typ === "kommentar" ? "Läs och svara" : "Svara", "#/fragor/" + x.id, "knapp" + (f ? " ljus" : "")), el("button", { className: "ljus", klick: status(x, "undanlagd") }, "Lägg åt sidan")));
     };
     const klar = x => el("a", { href: "#/fragor/" + x.id, className: "kort" }, rubrik(x), fran(x));
     const grupp = (titel, villkor, kort_) => { const r = d.fragor.filter(villkor); return r.length ? [el("h2", {}, `${titel} (${r.length})`), ...topp15(r.map(kort_))] : []; };
     const nya = [...grupp("Nya frågor", x => x.status === "ny" && x.typ === "fraga", oppen), ...grupp("Kommentarer att granska", x => x.status === "ny" && x.typ === "kommentar", oppen)];
-    rita(el("h1", {}, "Din inkorg"), nya.length ? nya : el("p", { className: "mitt" }, "Det finns inga nya frågor just nu."), grupp("Sparade till senare", x => x.status === "undanlagd", klar), grupp("Besvarade", x => x.status === "besvarad", klar));
+    rita(el("h1", {}, "Din inkorg"), nya.length ? nya : el("p", { className: "mitt" }, "Det finns inga nya frågor just nu."), grupp("Lagda åt sidan", x => x.status === "undanlagd", klar), grupp("Besvarade", x => x.status === "besvarad", klar));
   },
 
   async ortnamn(slug, del) {
@@ -216,30 +344,35 @@ const vyer = {
   },
 
   async lista(sort, i) {
-    const s = SORT[sort], d = await api("lista/" + sort), till = "#/lista/" + sort;
+    const s = SORT[sort], d = await api("lista/" + sort), till = "#/lista/" + sort, hel = i;
     const delar = sort === "minifakta" ? [falt("title", "Rubrik"), falt("cat", "Ämne", "avgör vilken bild som visas", "select"), falt("text", "Text", "", "textarea", { rows: s.rader })] : [falt("text", "Text", sort === "limerickar" ? "en rad för varje versrad, numret kommer av sig självt" : "numret kommer av sig självt", "textarea", { rows: s.rader })];
     if (sort === "minifakta") delar[1][1].append(...info.kategorier.map(k => el("option", { value: k }, AMNEN[k] || k)));
-    if (i === "ny") return rita(el("h1", {}, s.ny), redigerare({ nyckel: sort + ":ny", delar, version: d.version, skicka: x => api("lista/" + sort, "POST", x), klart: r => klarvy("Nu syns texten på sidan.", r, till) }));
+    if (i === "ny") return rita(el("h1", {}, s.ny), redigerare({ nyckel: sort + ":ny", rubrik: s.ny, delar, version: d.version, skicka: x => api("lista/" + sort, "POST", x), klart: r => klarvy("Nu syns texten på sidan.", r, till) }));
     if (i !== undefined) {
-      const p = d.poster[+i]; if (!p) throw new Error("Texten finns inte längre.");
+      // Märket kommer från texten. Numren flyttas när någon lägger till eller tar bort, och då skulle utkastet hamna på fel text.
+      if (i[0] === "~") i = d.poster.findIndex(p => marke(p) === hel);
+      const p = d.poster[+i], kvar = utkast.las(sort + ":" + hel);
+      if (!p && kvar) { const v = JSON.parse(kvar.data); return rita(el("h1", {}, kvar.rubrik), el("p", {}, "Texten på sidan har ändrats eller tagits bort sedan du började. Det du skrev finns kvar här, så att du kan kopiera det."), el("textarea", { rows: 10, readOnly: true, "aria-label": "Det du skrev", value: [v.title, v.text].filter(Boolean).join("\n\n") }), el("div", { className: "rad" }, tabort("det jag skrivit", async () => { await utkast.bort(kvar.nyckel); location.hash = till; }))); }
+      if (!p) throw new Error("Texten finns inte längre.");
+      const m = marke(p);
       return rita(el("h1", {}, p.title || `${s.en[0].toUpperCase() + s.en.slice(1)} ${p.nr}`), redigerare({
-        nyckel: `${sort}:${i}:${d.version}`, delar, varden: p, version: d.version, skicka: x => api(`lista/${sort}/${i}`, "PUT", x), klart: r => klarvy("Ändringen syns nu på sidan.", r, till),
-        bort: tabort(s.en === "mini-faktum" ? "mini-faktumet" : s.en === "fundra" ? "fundran" : "limericken", async () => klarvy("Texten är borttagen.", await api(`lista/${sort}/${i}`, "DELETE", { version: d.version }), till))
+        nyckel: `${sort}:${m}`, gammal: `${sort}:${i}:${d.version}`, vag: `${till}/${m}`, rubrik: `${s.en[0].toUpperCase() + s.en.slice(1)}: ${p.title || p.nr}`, delar, varden: p, version: d.version, skicka: x => api(`lista/${sort}/${i}`, "PUT", x), klart: r => klarvy("Ändringen syns nu på sidan.", r, till),
+        bort: tabort(s.en === "mini-faktum" ? "mini-faktumet" : s.en === "fundra" ? "fundran" : "limericken", async () => { const r = await api(`lista/${sort}/${i}`, "DELETE", { version: d.version }); if (utkast.las(`${sort}:${m}`)) await utkast.bort(`${sort}:${m}`).catch(() => { }); klarvy("Texten är borttagen.", r, till); })
       }));
     }
     rita(el("h1", {}, s.alla), el("div", { className: "rad" }, lank(s.ny, till + "/ny")), el("p", {}, "Tryck på en text för att ändra den."),
       // senaste först: nya limerickar och mini-fakta läggs sist på sidan, nya fundror först
-      topp15((r => sort === "fundror" ? r : r.reverse())(d.poster.map((p, n) => el("a", { href: `${till}/${n}`, className: "kort" }, el("strong", {}, p.title || p.nr), kort(p.text, 170))))));
+      topp15((r => sort === "fundror" ? r : r.reverse())(d.poster.map((p, n) => el("a", { href: `${till}/${marke(p)}`, className: "kort" }, el("strong", {}, p.title || p.nr), kort(p.text, 170))))));
   },
 
   async text(k) {
     const d = await api("text/" + k);
-    rita(el("h1", {}, info.texter[k]), redigerare({ nyckel: `text:${k}:${d.version}`, delar: [falt("text", "Hela texten", "tom rad ger nytt stycke", "textarea", { rows: 22 })], varden: d, version: d.version, skicka: x => api("text/" + k, "PUT", x), klart: r => klarvy("Ändringen syns nu på sidan.", r, "#/texter") }));
+    rita(el("h1", {}, info.texter[k]), redigerare({ nyckel: "text:" + k, gammal: `text:${k}:${d.version}`, rubrik: info.texter[k], delar: [falt("text", "Hela texten", "tom rad ger nytt stycke", "textarea", { rows: 22 })], varden: d, version: d.version, skicka: x => api("text/" + k, "PUT", x), klart: r => klarvy("Ändringen syns nu på sidan.", r, "#/texter") }));
   },
 
   async utvalt() {
     const d = await api("utvalt");
-    rita(el("h1", {}, "Utvalt på startsidan"), redigerare({ nyckel: "utvalt:" + d.version, delar: [falt("limerick", "Limerick", "", "textarea", { rows: 6 }), falt("fundra", "Fundra", "", "textarea", { rows: 4 }), falt("hjarnretare", "Hjärnretare", "", "textarea", { rows: 3 })], varden: d, version: d.version, skicka: x => api("utvalt", "PUT", x), klart: r => klarvy("Startsidan är ändrad.", r, "#/texter") }));
+    rita(el("h1", {}, "Utvalt på startsidan"), redigerare({ nyckel: "utvalt", gammal: "utvalt:" + d.version, rubrik: "Utvalt på startsidan", delar: [falt("limerick", "Limerick", "", "textarea", { rows: 6 }), falt("fundra", "Fundra", "", "textarea", { rows: 4 }), falt("hjarnretare", "Hjärnretare", "", "textarea", { rows: 3 })], varden: d, version: d.version, skicka: x => api("utvalt", "PUT", x), klart: r => klarvy("Startsidan är ändrad.", r, "#/texter") }));
   },
 
   async historik() {
@@ -256,13 +389,24 @@ const vyer = {
     const ruta = el("textarea", { id: "f-as", rows: 5, value: minne.las(nyckel) || "" }), fel = el("div");
     ruta.addEventListener("input", () => minne.spara(nyckel, ruta.value));
     const b = el("button", { klick: async () => { b.disabled = true; try { const r = await api("assistent", "POST", { text: ruta.value, samtal: nytt ? null : +id }); minne.bort(nyckel); if (nytt) location.hash = "#/assistent/" + r.samtal; else visa(); } catch (e) { fel.replaceChildren(felruta(e.message)); b.disabled = false; } } }, "Skicka");
-    const visaSvar = x => [el("div", { className: "du" }, x.fraga), x.status === "pågår" ? el("p", { role: "status", className: "mitt" }, "Letar. Det kan ta ett par minuter. Svaret kommer här av sig självt.") : el("div", {}, el("p", { className: "svar" }, markerad(x.svar)),
+    const steg = el("p", { role: "status", className: "steg" }, "Läser din fråga"), arbetar = el("div", { className: "mitt" }, figur(true), steg, el("p", { className: "dov" }, "Det kan ta några minuter. Du kan göra annat under tiden, svaret finns kvar här."));
+    const visaSvar = x => [el("div", { className: "du" }, x.fraga), x.status === "pågår" ? arbetar : el("div", {}, el("p", { className: "svar" }, markerad(x.svar)),
       x.kallor.length ? el("details", {}, el("summary", {}, `Visa källorna (${x.kallor.length})`), el("ul", {}, x.kallor.map(k => el("li", {}, el("a", { href: k.url, rel: "noreferrer" }, k.titel))))) : null)];
     const tidigare = [...alla.values()].reverse().filter(s => s[0].samtal !== +id);
-    rita(figur(), el("h1", {}, "Din forskningsassistent"), el("p", { className: "mitt" }, "Bara du ser mig. Jag kan ha fel, så kontrollera källorna."), nu.map(visaSvar).flat(),
+    rita(!pagar && figur(), el("h1", {}, "Din forskningsassistent"), el("p", { className: "mitt" }, "Bara du ser samtalen. Assistenten kan ha fel, så kontrollera källorna."), nu.map(visaSvar).flat(),
       !pagar && [el("label", { htmlFor: "f-as" }, nytt ? "Vad vill du veta?" : "Ditt svar"), ruta, el("div", { className: "rad" }, b, !nytt && lank("Nytt samtal", "#/assistent", "knapp ljus"))].filter(Boolean), fel,
       nytt && tidigare.length ? [el("h2", {}, "Tidigare samtal"), ...topp15(tidigare.map(s => kortlank("#/assistent/" + s[0].samtal, kort(s[0].fraga, 90), datum(s[0].nar))))] : null);
-    if (pagar) { const har = location.hash; setTimeout(() => { if (location.hash === har) visa(); }, 4000); }
+    if (!pagar) return;
+    // Visar vad som händer, en rad i taget. Bara raden byts, så att sidan inte hoppar.
+    arbetar.scrollIntoView({ block: "center" });
+    let visade = 0, rader = [], varv = 0;
+    const ur = setInterval(async () => {
+      if (!steg.isConnected) return clearInterval(ur);
+      if (visade < rader.length) { visade = Math.max(visade + 1, rader.length - 2); steg.replaceWith(steg); steg.textContent = rader[visade - 1]; }
+      if (varv++ % 2) return;
+      const n = await api("assistent").catch(() => null), x = n && n.samtal.filter(y => y.samtal === +id).pop();
+      if (x && x.status !== "pågår" && steg.isConnected) { clearInterval(ur); visa(); } else if (x) rader = x.steg;
+    }, 1800);
   },
 
   async skotsel() {
@@ -289,12 +433,12 @@ function enFraga(x, version) {
   const huvud = [el("h1", {}, (kom ? "Kommentar om " : "") + x.namn), el("div", { className: "fraga" }, el("p", {}, el("strong", {}, x.fran || "Någon"), ` skrev den ${datum(x.nar)}:`), el("p", {}, x.mer || (kom ? "" : `Vad betyder ${x.namn}?`)), x.plats && el("p", {}, "Plats: " + x.plats), x.epost && el("p", { className: "dov" }, x.status === "besvarad" ? "E-post: " + x.epost : "Får ett mejl när svaret finns: " + x.epost))];
   const lagg = s => async e => { e.target.disabled = true; try { await api(`fragor/${x.id}/status`, "POST", { status: s }); location.hash = "#/fragor"; } catch (f) { vy.append(felruta(f.message)); } };
   if (x.status === "besvarad") return rita(huvud, el("div", { className: "rad" }, lank("Visa svaret", "#/sidan/" + encodeURIComponent(`/ortnamn/${x.slug}/`)), lank("Ändra svaret", "#/ortnamn/" + x.slug, "knapp ljus")));
-  if (x.status === "undanlagd") return rita(huvud, el("div", { className: "rad" }, el("button", { klick: lagg("ny") }, "Ta fram igen")));
+  if (x.status === "undanlagd" && !utkast.las("fraga:" + x.id)) return rita(huvud, el("div", { className: "rad" }, el("button", { klick: lagg("ny") }, "Ta fram igen")));
   const val = x.finns.length ? [ursprung(x.finns, x.plats)] : [];
-  const bort = el("button", { type: "button", className: "ljus", klick: lagg("undanlagd") }, "Spara till senare");
+  const bort = el("button", { type: "button", className: "ljus", klick: lagg("undanlagd") }, "Lägg frågan åt sidan");
   const fraga = info.assistent && el("button", { type: "button", className: "ljus", klick: () => { minne.spara("assistent", `Vad är känt om ortnamnet ${x.namn}${x.plats ? " (" + x.plats + ")" : ""}?${x.mer ? "\n\nDen som frågar skriver: " + x.mer : ""}`); location.hash = "#/assistent"; } }, "Be assistenten leta källor");
   rita(huvud, fraga && el("div", { className: "rad" }, fraga), redigerare({
-    nyckel: "fraga:" + x.id, delar: [...ORTFALT().slice(0, 1), ...val, falt("namn", "Ortnamnet", "så som det ska stå på sidan", "input", { maxLength: 60 }), ...ORTFALT().slice(1)],
+    nyckel: "fraga:" + x.id, rubrik: `${kom ? "Svar på kommentar om" : "Svar om"} ${x.namn}`, delar: [...ORTFALT().slice(0, 1), ...val, falt("namn", "Ortnamnet", "så som det ska stå på sidan", "input", { maxLength: 60 }), ...ORTFALT().slice(1)],
     varden: { namn: x.namn, plats: x.plats }, version, bort, skicka: d => api(`fragor/${x.id}/svar`, "POST", d),
     klart: r => klarvy(x.epost ? `Svaret syns nu på sidan, och ${x.fran || "den som frågade"} ${info.test ? "skulle ha fått ett mejl. I testversionen skickas inget" : "får ett mejl"}.` : "Svaret syns nu på sidan.", r, "#/fragor")
   }));
@@ -307,12 +451,12 @@ async function nyttOrtnamn() {
     const finns = d.namn.filter(n => n.namn.toLowerCase() === q);
     val.replaceChildren(...(finns.length ? [ursprung(finns)] : []));
   };
-  rita(el("h1", {}, "Nytt ortnamn"), redigerare({ nyckel: "ortnamn:ny", vidAndring: kolla, delar: [falt("namn", "Ortnamnet", "", "input", { maxLength: 60 }), val, ...f], version: d.version, skicka: x => api("ortnamn", "POST", x), klart: r => klarvy("Texten syns nu på sidan.", r, "#/ortnamn") }));
+  rita(el("h1", {}, "Nytt ortnamn"), redigerare({ nyckel: "ortnamn:ny", rubrik: x => "Nytt ortnamn" + (x.namn ? ": " + x.namn : ""), vidAndring: kolla, delar: [falt("namn", "Ortnamnet", "", "input", { maxLength: 60 }), val, ...f], version: d.version, skicka: x => api("ortnamn", "POST", x), klart: r => klarvy("Texten syns nu på sidan.", r, "#/ortnamn") }));
 }
 async function ettOrtnamn(slug) {
   const d = await api("ortnamn/" + slug), n = d.texter.length;
   rita(el("h1", {}, d.namn), info.platser && el("div", { className: "rad" }, lank("Alla platser som heter " + d.namn, `#/ortnamn/${slug}/platser`, "knapp ljus")), redigerare({
-    nyckel: `ortnamn:${slug}:${d.version}`, version: d.version,
+    nyckel: "ortnamn:" + slug, gammal: `ortnamn:${slug}:${d.version}`, rubrik: "Ändra " + d.namn, version: d.version,
     delar: [...d.texter.map((t, i) => falt("text" + i, n > 1 ? `Text ${i + 1}` : "Text", "", "textarea", { rows: Math.min(16, 4 + Math.ceil(t.length / 60)) })), falt("plats", "Var ligger platsen?", "", "input", { maxLength: 120 }), falt("former", "Äldre skrivningar", "en per rad, till exempel Kyflinge 1300", "textarea", { rows: 4 })],
     varden: { ...Object.fromEntries(d.texter.map((t, i) => ["text" + i, t])), plats: d.plats, former: d.former },
     skicka: x => api("ortnamn/" + slug, "PUT", { ...x, texter: d.texter.map((_, i) => x["text" + i]) }), klart: r => klarvy("Ändringen syns nu på sidan.", r, "#/ortnamn")
@@ -364,7 +508,7 @@ async function platserna(slug) {
   };
   rita(el("h1", {}, "Alla platser som heter " + d.namn), el("p", { className: "mitt" }, "Gäller din förklaring även de andra? Bara du ser knapparna."),
     redigerare({
-      nyckel: `platser:${slug}:${d.version}`, version: d.version, vidAndring: farga,
+      nyckel: "platser:" + slug, gammal: `platser:${slug}:${d.version}`, rubrik: "Platser som heter " + d.namn, version: d.version, vidAndring: farga,
       delar: [huvud, svg, el("p", { className: "tecken" }, [["huvud", "Den du förklarar"], ["samma", "Samma ursprung"], ["annat", "Annat"], ["vetej", "Vet ej"]].map(([v, x]) => el("span", {}, el("i", { "data-val": v }), x))), el("p", { className: "mitt dov" }, "Platser: © Lantmäteriet"), gissat, ovrigaRad, el("div", { className: "platser" }, rader.map(r => r.ruta)), el("div", { className: "rad" }, fler)],
       skicka: x => api(`ortnamn/${slug}/platser`, "PUT", x), klart: r => klarvy("Dina val är sparade.", r, sida)
     }));
@@ -373,7 +517,7 @@ async function platserna(slug) {
 let tur = 0;
 async function visa() {
   const jag = ++tur, [namn, ...arg] = location.hash.replace(/^#\/?/, "").split("/");
-  try { await hamtaInfo(); if (jag === tur) await (vyer[namn] || vyer[""])(...arg.filter(Boolean)); }
+  try { if (info) await utkast.spola().catch(() => { }); await hamtaInfo(); if (jag === tur) await (vyer[namn] || vyer[""])(...arg.filter(Boolean)); }
   catch (e) { rita(el("h1", {}, "Det gick inte"), felruta(e.message), lank("Till start", "#/")); }
 }
 window.addEventListener("hashchange", () => { window.scrollTo(0, 0); visa().then(() => vy.focus({ preventScroll: true })); });

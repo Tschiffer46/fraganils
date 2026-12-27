@@ -3,7 +3,8 @@
 Visa vad som händer:  docker exec fraganils-test python -m app.flytta
 Gör det:              docker exec fraganils-test python -m app.flytta --gor
 
-Med --behall-platser följer Nils markeringar (Samma/Annat/Vet ej) med. Anteckningar och inloggningar ligger alltid kvar.
+Med --behall-platser följer Nils markeringar (Samma/Annat/Vet ej) med. Anteckningar, pågående arbete och inloggningar ligger alltid kvar,
+utom påbörjade svar på provfrågor.
 Databasen kopieras först, till /data/fore-flytten-<tid>.db.
 """
 import json, sqlite3, sys
@@ -49,6 +50,8 @@ def flytta(gor=False, behall=False):
                     fran.execute("update dokument set text=?, version=version+1 where namn=?", (text, namn))
                 for t in TOMS:
                     fran.execute(f"delete from {t}")
+                # Frågorna numreras om från 1. Ett gammalt utkast till ett svar skulle annars dyka upp vid en ny fråga.
+                fran.execute("delete from utkast where nyckel like 'fraga:%'")
         finally:
             till.close()
             fran.close()
