@@ -26,6 +26,7 @@ Nils är 92 år. Han är kärnfysiker och har forskat på ortnamn i årtionden. 
 | **Hög kontrast.** Ingen ljusgrå text på ljus bakgrund. | Samma skäl. |
 | **En spalt, mitt på skärmen.** Inga sidospalter med viktiga saker. | Allt ska synas där blicken redan är. |
 | **Inga flikar.** Visa i stället saker under varandra, eller med en stor knapp "Visa alla". | Flikar döljer saker. |
+| **Det syns när sidan fortsätter.** En fast rad längst ner med stora knappar, ↑ Uppåt och ↓ Ner. Nästa del sticker upp en bit, och längst ner står "Här slutar sidan". | Annars ser skärmen färdig ut fast det finns mer. |
 | **Stora knappar** med ikon och tydlig text. Inget som bara syns när man håller musen över. | Lätt att träffa och förstå. |
 | **All kommunikation i text på skärmen.** Assistenten pratar aldrig med ljud. Nils kan prata (tal blir text i anteckningsblocket) eller skriva. | Krav från Nils. |
 | **Inget raderas.** Allt sparas som en ny version, och "Ångra" finns alltid. Ortnamn och platser tas aldrig bort, de markeras. | Inget ska kunna försvinna av misstag. |
@@ -90,6 +91,8 @@ Assistenten presenterar sig i fem steg. Den visar direkt att den har läst hans 
   3. **Vad källorna säger.** Nils slår av och på steget med knappen **Visa vad källorna säger**. Det är en hjälp, inte ett prov. Valet sparas tills han ändrar det.
   4. **Hypoteser**, härledda ur steg 1–3.
 - **Assistentens egna tankar** ligger i en egen ruta efter de fyra stegen, tydligt märkt FÖRSLAG, så att de inte blandas ihop med beläggen.
+- **Varje steg ligger i en egen numrerad ruta**, och nedåtknappen säger vart den går, till exempel "↓ Ner till steg 3". "Assistentens egna tankar" har ingen siffra. Skissen `admin-design/steg.jpg` visar hur (kartan i den är påhittad).
+- **Hela svaret skrivs på en enda sida**, se 4.12.
 - **Skrivrutan för Nils tolkning finns på samma sida**, så att han kan se stavningar och karta medan han skriver.
 - "Starkaste invändningen mot din tolkning" och olika ålder för olika hypoteser.
 - **Det är ett samtal.** Under underlaget finns en ruta där Nils kan fråga vidare eller pröva en idé ("Vad tror du om att efterleden kommer från …?"). Assistenten svarar i samma tråd och minns den, och tråden sparas med namnet så att han kan fortsätta en annan dag (se Pågående arbete). Snabbknappar: Ge mig den starkaste invändningen · Finns det fler tolkningar? · Leta parallella namn i trakten · Slå upp ett ord i Rietz eller Söderwall.
@@ -148,6 +151,19 @@ En stor textruta och en knapp **Skicka**. Det blir ett mejl till Martin. Bekräf
 - **På sajten** håller assistenten i en skylt med en liten bild av skrivbordet, texten **Till skrivbordet** och en pil åt höger. Den visas bara för den som är inloggad.
 - **På skrivbordet** håller assistenten i en skylt med en liten bild av sajten, texten **Till Qvistig** och en pil åt vänster.
 - Överst på varje sida, alltid på samma plats. Hela skylten är klickbar. Text minst 24 px.
+
+### 4.12 En sida för att svara och skriva · `admin-design/svara.jpg`
+
+![En sida](admin-design/svara.jpg)
+
+Samma sida används när Nils svarar på en fråga och när han skriver om ett ortnamn på eget initiativ. Den ersätter de separata sidorna i 4.3–4.5 där de skiljer sig.
+
+- **Inga mellansteg.** "Svara" i inkorgen, eller ett ortnamn och **Forska och skriv**, leder direkt hit. Assistenten börjar ta fram de fyra stegen av sig själv. Nils kan skriva under tiden.
+- **Överst** ligger frågan kvar när man scrollar. Utan fråga står namnet och platsen där.
+- **Rutan är bara för Nils text.** Den heter "Ditt svar till [namn]" eller "Din text om [ortnamnet]", sparas automatiskt och töms aldrig.
+- **Tre knappar:** "Publicera och skicka svaret till [namn]" (eller "Publicera på sidan"), "Ställ en fråga till Assistenten" och "Spara och fortsätt senare".
+- Den första visar hur det blir, och Nils godkänner innan något publiceras.
+- "Ställ en fråga till Assistenten" öppnar en liten ruta, "Diskutera ditt svar med Assistenten" (eller "Diskutera din text med Assistenten").
 
 ## 5. I vilken ordning
 
