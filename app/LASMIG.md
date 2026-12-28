@@ -23,7 +23,7 @@ En separat instans på **test.fraganils.se**. Dagens sajt på fraganils.se (cont
 | `assistent.py` | forskningsassistenten (kräver `ANTHROPIC_API_KEY`) |
 | `platser.py` | platserna ur Lantmäteriets register och Nils markeringar |
 | `kopia.py` | nattlig kopia av databasen på servern och av texterna till GitHub |
-| `admin/` | skrivbordet: ren HTML, CSS och JavaScript |
+| `admin/` | skrivbordet: ren HTML, CSS och JavaScript (Martin får slå ihop ändringar här själv) |
 
 ## Designen
 
