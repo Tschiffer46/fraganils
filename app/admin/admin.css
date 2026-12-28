@@ -1,4 +1,5 @@
 /* Nils önskemål: all text minst 24 px, hög kontrast, inga flikar, allt i mitten av skärmen. */
+/* Färgerna för hela skrivbordet. Ändra här, så ändras de överallt. Behåll god kontrast mellan text och bakgrund. */
 :root{--papper:#FBF8F1;--text:#1B1914;--dov:#3F3B33;--gron:#26402F;--mork:#14241B;--guld:#E9C46A;--sand:#F3ECDD;--linje:#5C5546;--rost:#7A2F16}
 *{box-sizing:border-box}
 body{margin:0;background:var(--papper);color:var(--text);font:24px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
