@@ -1,5 +1,5 @@
 """Kör: python3 -m unittest app.test_app"""
-import base64, datetime, hashlib, json, os, pathlib, sqlite3, struct, subprocess, sys, tempfile, unittest, urllib.error, zipfile
+import base64, datetime, hashlib, json, os, pathlib, sqlite3, struct, subprocess, sys, tempfile, time, unittest, urllib.error, zipfile
 os.environ.update(DATA=tempfile.mkdtemp(), OSAKER_KAKA="1", TESTLAGE="1")
 os.environ.pop("ANTHROPIC_API_KEY", None)
 from . import innehall as I, kopia, lagring as L, platser as P, server as S  # noqa: E402
@@ -491,6 +491,95 @@ class Test(unittest.TestCase):
     def test_kan_inte_lasa_utanfor_sajten(self):
         for v in ("/../fraganils.db", "/%2e%2e/fraganils.db", "/..%2ffraganils.db", "/admin/prov/..%2f..%2ffraganils.db", "/admin/filer/..%2fserver.py", "//etc/passwd"):
             self.assertNotEqual(self.c.get(v).status_code, 200, v)
+
+    def lat_svara(self, svar="Klart."):
+        """En låtsad assistent. Returnerar det den har fått läsa."""
+        fatt = []
+
+        def lats(samtal, text, steg=None):
+            fatt.append(text)
+            if isinstance(svar, Exception):
+                raise svar
+            return svar, []
+        forr, S.assistent._fraga_claude = S.assistent._fraga_claude, lats
+        os.environ["ANTHROPIC_API_KEY"] = "prov"
+        L.kor("delete from assistent")
+
+        def ater():
+            S.assistent._fraga_claude = forr
+            os.environ.pop("ANTHROPIC_API_KEY", None)
+        self.addCleanup(ater)
+        return fatt
+
+    def klar(self, samtal):
+        for _ in range(200):
+            r = self.j("GET", f"assistent?samtal={samtal}")["samtal"]
+            if all(x["status"] != "pågår" for x in r):
+                return r
+            time.sleep(.02)
+        self.fail("assistenten blev aldrig klar")
+
+    def ny_fraga(self, **f):
+        self.c.post("/api/fraga", data={"fornamn": "Petra", **f})
+        return self.j("GET", "fragor")["fragor"][0]["id"]
+
+    def test_underlaget_tas_fram_en_gang(self):
+        fatt = self.lat_svara()
+        i = self.ny_fraga(namn="Provhult", var="Skåne", mer="Hette det något annat förr?")
+        u = self.j("POST", "underlag", {"fraga": i})
+        self.assertFalse(u["valj"])
+        self.klar(u["samtal"])
+        self.assertEqual(self.j("POST", "underlag", {"fraga": i})["samtal"], u["samtal"])
+        self.assertEqual(len(fatt), 1)
+        self.assertIn("Provhult (Skåne)", fatt[0])
+        self.assertIn("Hette det något annat förr?", fatt[0])
+        # Samma samtal fortsätter, och assistenten får med Nils text.
+        self.j("POST", "assistent", {"text": "Stämmer det?", "samtal": u["samtal"], "nilstext": "Mitt utkast."})
+        r = self.klar(u["samtal"])
+        self.assertEqual([x["fraga"] for x in r][1:], ["Stämmer det?"])
+        self.assertIn("Mitt utkast.", fatt[1])
+        # Någon annan ser inte samtalet, och får ett eget.
+        self.c = klient("Martin")
+        self.assertEqual(self.j("GET", f"assistent?samtal={u['samtal']}")["samtal"], [])
+        self.assertNotEqual(self.j("POST", "underlag", {"fraga": i})["samtal"], u["samtal"])
+
+    def test_plats_valjs_innan_assistenten_borjar(self):
+        las_register()
+        fatt = self.lat_svara()
+        for beg in ({"namn": "Berga"}, {"fraga": self.ny_fraga(namn="Berga")}):
+            u = self.j("POST", "underlag", beg)
+            self.assertEqual((u["valj"], u["samtal"], len(u["platser"])), (True, None, 21), beg)
+        self.assertEqual(fatt, [])
+        p = u["platser"][3]
+        u = self.j("POST", "underlag", {**beg, "plats_id": p["id"]})
+        self.klar(u["samtal"])
+        self.assertIn(p["socken"], fatt[0])
+        igen = self.j("POST", "underlag", beg)  # valet är sparat
+        self.assertEqual((igen["valj"], igen["samtal"], igen["plats_id"]), (False, u["samtal"], p["id"]))
+        self.assertEqual(len(fatt), 1)
+        u = self.j("POST", "underlag", {"namn": "Berga", "plats_id": "-"})
+        self.klar(u["samtal"])
+        self.assertEqual((u["valj"], u["plats_id"]), (False, ""))
+        self.assertTrue(self.j("POST", "underlag", {"namn": "Berga"})["valj"])
+        # En enda träff, eller en tydlig ledtråd, behöver inget val.
+        self.assertFalse(self.j("POST", "underlag", {"namn": "Lund"})["valj"])
+        self.assertFalse(self.j("POST", "underlag", {"fraga": self.ny_fraga(namn="Kävlinge", var="Skåne")})["valj"])
+
+    def test_gar_att_skriva_utan_assistent(self):
+        u = self.j("POST", "underlag", {"namn": "Kävlinge", "plats_id": "-"})  # ingen nyckel på servern
+        self.assertIsNone(u["samtal"])
+        self.assertIn("inte inkopplad", u["fel"])
+        self.assertTrue(u["finns"][0]["texter"][0])
+        self.j("POST", "underlag", {"namn": " "}, 400)
+        self.j("POST", "underlag", {"fraga": 99999}, 400)
+        fatt = self.lat_svara(RuntimeError("nere"))
+        s = self.j("POST", "underlag", {"namn": "Provby"})["samtal"]
+        self.assertEqual(self.klar(s)[0]["status"], "fel")
+        self.j("POST", "underlag", {"namn": "Provby"})
+        self.assertEqual(len(fatt), 1)  # försöker inte igen av sig självt
+        self.assertEqual(self.j("POST", "underlag", {"namn": "Provby", "igen": True})["samtal"], s)
+        self.assertEqual(len(self.klar(s)), 1)
+        self.assertEqual(len(fatt), 2)
 
     def test_assistenten_av_utan_nyckel(self):
         self.assertFalse(self.j("GET", "start")["assistent"])

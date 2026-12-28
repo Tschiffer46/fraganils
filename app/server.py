@@ -249,7 +249,7 @@ def utkast():
         L.kor("delete from utkast where vem=? and nyckel=?", g.vem, nyckel)
         return {}
     data, start_, vag, rubrik = (str(d.get(k) or "") for k in ("data", "start", "vag", "rubrik"))
-    if len(data) > 300000 or len(start_) > 300000 or not re.fullmatch(r"#/[\w/~%.-]{1,200}", vag):
+    if len(data) > 300000 or len(start_) > 300000 or not re.fullmatch(r"#/[\w/~%.-]{1,600}", vag):
         raise Fel("Det gick inte att spara. Kopiera din text och säg till Martin.")
     try:
         if not isinstance(json.loads(data), dict):
@@ -263,14 +263,19 @@ def utkast():
     return {"nar": L.tid()}
 
 
+def som_finns(namn, ord_):
+    """Sidorna som redan förklarar ett ortnamn."""
+    s = I.slugify(ord_)
+    return [{"slug": n["slug"], "namn": n["name"], "plats": n["region"] or "", "ar": max([x["date"] or "" for x in n["sections"]] or [""])[:4]} for n in namn
+            if I.slugify(n["name"]) == s or s in [I.slugify(a) for a in n["aliases"]]]
+
+
 @api("fragor")
 def fragor():
     namn = json.loads(L.las("ortnamn.json")[0])
     rader = L.fraga("select * from fragor order by id desc limit 300")
     for r in rader:
-        s = I.slugify(r["namn"])
-        r["finns"] = [{"slug": n["slug"], "namn": n["name"], "plats": n["region"] or "", "ar": max([x["date"] or "" for x in n["sections"]] or [""])[:4]} for n in namn
-                      if I.slugify(n["name"]) == s or s in [I.slugify(a) for a in n["aliases"]]]
+        r["finns"] = som_finns(namn, r["namn"])
     return {"fragor": rader, "version": L.las("ortnamn.json")[1]}
 
 
@@ -487,13 +492,58 @@ def angra(i):
     return {}
 
 
+@api("underlag", ["POST"])
+def underlag():
+    """Allt som sidan där Nils svarar och skriver behöver. Startar assistenten första gången sidan öppnas."""
+    d, r = indata(), {}
+    if d.get("fraga"):
+        r = L.fraga("select * from fragor where id=?", d["fraga"])
+        if not r:
+            raise Fel("Frågan finns inte längre.")
+        r = r[0]
+    ort = I.rad(r.get("namn") or d.get("namn"), "Ortnamnet", 60, tom=False)
+    slug = I.slugify(ort)
+    if not slug:
+        raise Fel("Ortnamnet måste innehålla bokstäver.")
+    vald, plats = str(d.get("plats_id") or "")[:200], r.get("plats") or ""  # "-" betyder att Nils inte vet vilken plats det är
+    nyckel = f"fraga:{r['id']}" if r else f"skriv:{slug}:{vald.strip('-')}"
+    namn, version = L.las("ortnamn.json")
+    namn = json.loads(namn)
+    finns = [{**f, "texter": [s["text"] for s in I.hitta(namn, f["slug"])["sections"]]} for f in som_finns(namn, ort)]
+    rader, maste = P.att_valja(ort, plats, r.get("mer") or "")
+    ut = {"nyckel": nyckel, "namn": ort, "finns": finns, "version": version, "platser": rader if len(rader) > 1 else [], "samtal": None, "fel": None}
+    har = L.fraga("select samtal, plats, plats_id from assistent where nyckel=? and vem=?", nyckel, g.vem)
+    if har and not vald and (r or not maste):
+        vald, plats = har[0]["plats_id"] or "", har[0]["plats"] or ""
+    else:
+        p = next((p for p in rader if p["id"] == vald), None)
+        if p:
+            plats = ", ".join(x for x in (p["socken"] if p["socken"] != p["namn"] else "", p["lan"]) if x)
+        elif not r and len(rader) == 1:
+            vald, plats = rader[0]["id"], ", ".join(x for x in (rader[0]["socken"] if rader[0]["socken"] != ort else "", rader[0]["lan"]) if x)
+    ut.update(plats=plats, plats_id=vald.strip("-"), valj=maste and not vald and assistent.pa())
+    if ut["valj"]:
+        return ut
+    text = f"Ta fram underlaget i fyra steg för ortnamnet {ort}{' (' + plats + ')' if plats else ''}."
+    if r.get("mer"):
+        text += f"\n\nDen som {'frågar' if r['typ'] == 'fraga' else 'kommenterar'} skriver: ”{r['mer']}”"
+    try:
+        ut["samtal"] = assistent.underlag(nyckel, text, g.vem, plats, vald, bool(d.get("igen")))
+    except Fel as e:  # Nils ska kunna skriva och publicera även utan assistenten
+        ut["samtal"], ut["fel"] = har[0]["samtal"] if har else None, str(e)
+    return ut
+
+
 @api("assistent", ["GET", "POST"])
 def assistenten():
     if request.method == "POST":
         d = indata()
-        return {"samtal": assistent.starta(d.get("text"), g.vem, d.get("samtal"))}
+        return {"samtal": assistent.starta(d.get("text"), g.vem, d.get("samtal"), d.get("nilstext"))}
     # Var och en ser bara sina egna samtal.
-    r = L.fraga("select * from (select * from assistent where vem=? order by id desc limit 200) order by id", g.vem)
+    if request.args.get("samtal"):
+        r = L.fraga("select * from assistent where vem=? and samtal=? order by id", g.vem, request.args["samtal"])
+    else:
+        r = L.fraga("select * from (select * from assistent where vem=? order by id desc limit 200) order by id", g.vem)
     for x in r:
         x["kallor"], x["steg"] = json.loads(x["kallor"] or "[]"), json.loads(x["steg"] or "[]")
     return {"pa": assistent.pa(), "samtal": r}

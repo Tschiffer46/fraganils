@@ -10,7 +10,7 @@ MODELL = os.environ.get("ASSISTENT_MODELL", "claude-opus-5-6")
 MAX_PER_DAG = int(os.environ.get("ASSISTENT_MAX_PER_DAG", "40"))
 
 # Följer docs/forskningsassistent-instruktion.md (Martins). Det som hör till saker som inte är byggda än är borttaget:
-# kartan, knappen "Visa vad källorna säger" och rättning med ett klick (issue #18 och #24). Assistenten ska inte
+# kartan, knappen "Visa vad källorna säger" och rättning med ett klick (issue #24). Assistenten ska inte
 # hänvisa till sådant Nils inte ser. Filen är publik: skriv inget privat om Nils här.
 UPPDRAG = """Du är forskningsassistent åt Nils Hörnqvist, kärnfysiker och ortnamnsforskare sedan årtionden. Han skriver ortnamnsförklaringar för webbplatsen Fråga Nils (fraganils.se). Hans motto är "Tänk själv!".
 
@@ -39,6 +39,7 @@ SANNINGSFILTER, DET VIKTIGASTE AV ALLT
 
 NILS TEXT ÄR HANS
 Skriv aldrig om Nils text om han inte ber dig. Uppenbara skrivfel samlar du och föreslår rättning av, alla på en gång. Ordval, tolkningar, äldre former och dialektord rör du aldrig. Ser du ett sakfel eller en inaktuell uppgift: peka på det och föreslå en ändring. Nils bestämmer.
+Nils skriver sin text i en egen ruta. När han frågar dig får du med det han har skrivit hittills, under raden "Nils text hittills". Den är underlag för samtalet: diskutera den, men skriv inte om den och be honom inte skicka den igen.
 
 FYRA SÄTT NILS ANVÄNDER DIG
 1. Ny fråga om ett ortnamn. Ge inte en träfflista. Lägg fram underlaget i fyra steg, alltid i den här ordningen och med de här rubrikerna i fetstil på egen rad:
@@ -62,7 +63,38 @@ def pa():
     return bool(os.environ.get("ANTHROPIC_API_KEY"))
 
 
-def starta(text, vem, samtal=None):
+START = threading.Lock()  # två fönster som öppnas samtidigt får inte starta samma underlag två gånger
+
+
+def underlag(nyckel, text, vem, plats="", plats_id="", igen=False):
+    """De fyra stegen för en fråga eller ett ortnamn. Tas fram en gång och sparas. Returnerar samtalet."""
+    with START:
+        r = L.fraga("select id, samtal, status from assistent where nyckel=? and vem=?", nyckel, vem)
+        if r and (not igen or r[0]["status"] == "pågår"):
+            return r[0]["samtal"]
+        _far_starta(vem, r[0]["samtal"] if r else None)
+        if r:  # samma samtal, så att det ni redan har diskuterat finns kvar
+            jid, samtal = r[0]["id"], r[0]["samtal"]
+            L.kor("update assistent set fraga=?, status='pågår', svar=null, kallor=null, steg=null, plats=?, plats_id=?, nar=? where id=?", text, plats, plats_id, L.tid(), jid)
+        else:
+            jid = samtal = L.kor("insert into assistent(samtal,fraga,status,vem,nar,nyckel,plats,plats_id) values(0,?,?,?,?,?,?,?)", text, "pågår", vem, L.tid(), nyckel, plats, plats_id)
+            L.kor("update assistent set samtal=? where id=?", jid, jid)
+    threading.Thread(target=_arbeta, args=(jid, samtal, text), daemon=True).start()
+    return samtal
+
+
+def _far_starta(vem, samtal):
+    if not pa():
+        raise Fel("Assistenten är inte inkopplad än.")
+    if samtal and L.fraga("select 1 from assistent where status='pågår' and samtal=?", samtal):
+        raise Fel("Assistenten arbetar redan med en fråga här. Vänta tills den är klar.")
+    if L.fraga("select count(*) as n from assistent where status='pågår' and vem=?", vem)[0]["n"] >= 3:
+        raise Fel("Assistenten arbetar redan med tre frågor. Vänta tills någon av dem är klar.")
+    if L.fraga("select count(*) as n from assistent where nar>=?", L.nu().strftime("%Y-%m-%d"))[0]["n"] >= MAX_PER_DAG:
+        raise Fel("Assistenten har svarat på så många frågor den får i dag. Försök igen i morgon.")
+
+
+def starta(text, vem, samtal=None, nilstext=""):
     if not pa():
         raise Fel("Assistenten är inte inkopplad än.")
     text = (text or "").strip()
@@ -70,18 +102,21 @@ def starta(text, vem, samtal=None):
         raise Fel("Skriv en fråga först.")
     if len(text) > 4000:
         raise Fel("Frågan är för lång.")
-    if L.fraga("select 1 from assistent where status='pågår' and vem=?", vem):
-        raise Fel("Assistenten arbetar redan med en fråga. Vänta tills den är klar.")
-    if L.fraga("select count(*) as n from assistent where nar>=?", L.nu().strftime("%Y-%m-%d"))[0]["n"] >= MAX_PER_DAG:
-        raise Fel("Assistenten har svarat på så många frågor den får i dag. Försök igen i morgon.")
     if samtal and not L.fraga("select 1 from assistent where samtal=? and vem=?", samtal, vem):
         raise Fel("Samtalet finns inte.")
-    jid = L.kor("insert into assistent(samtal,fraga,status,vem,nar) values(?,?,?,?,?)", samtal or 0, text, "pågår", vem, L.tid())
-    if not samtal:
-        samtal = jid
-        L.kor("update assistent set samtal=? where id=?", jid, jid)
-    threading.Thread(target=_arbeta, args=(jid, samtal, text), daemon=True).start()
+    nilstext = (nilstext or "").strip()[:20000]
+    with START:
+        _far_starta(vem, samtal)
+        jid = L.kor("insert into assistent(samtal,fraga,status,vem,nar,nilstext) values(?,?,?,?,?,?)", samtal or 0, text, "pågår", vem, L.tid(), nilstext)
+        if not samtal:
+            samtal = jid
+            L.kor("update assistent set samtal=? where id=?", jid, jid)
+    threading.Thread(target=_arbeta, args=(jid, samtal, _med_text(text, nilstext)), daemon=True).start()
     return samtal
+
+
+def _med_text(fraga, nilstext):
+    return f"{fraga}\n\nNils text hittills:\n{nilstext}" if nilstext else fraga
 
 
 def _arbeta(jid, samtal, text):
@@ -121,8 +156,8 @@ def _fraga_claude(samtal, text, steg=lambda rad: None):
     import anthropic
     klient = anthropic.Anthropic(timeout=300, max_retries=2)
     medd, delar, kallor = [], [], {}
-    for r in reversed(L.fraga("select fraga, svar from assistent where status='klar' and samtal=? order by id desc limit 12", samtal)):
-        medd += [{"role": "user", "content": r["fraga"]}, {"role": "assistant", "content": r["svar"]}]
+    for r in reversed(L.fraga("select fraga, svar, nilstext from assistent where status='klar' and samtal=? order by id desc limit 12", samtal)):
+        medd += [{"role": "user", "content": _med_text(r["fraga"], r["nilstext"])}, {"role": "assistant", "content": r["svar"]}]
     medd.append({"role": "user", "content": text})
     for _ in range(6):
         with klient.messages.stream(
