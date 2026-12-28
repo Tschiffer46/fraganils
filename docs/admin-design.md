@@ -141,6 +141,14 @@ Samma mönster som mini-fakta. Texten publiceras ordagrant. En limerick kan kopp
 
 En stor textruta och en knapp **Skicka**. Det blir ett mejl till Martin. Bekräfta tydligt att det har skickats.
 
+### 4.11 Skyltarna mellan sajten och skrivbordet · `admin-design/skyltar.svg`
+
+![Skyltarna](admin-design/skyltar.svg)
+
+- **På sajten** håller assistenten i en skylt med en liten bild av skrivbordet, texten **Till skrivbordet** och en pil åt höger. Den visas bara för den som är inloggad.
+- **På skrivbordet** håller assistenten i en skylt med en liten bild av sajten, texten **Till Qvistig** och en pil åt vänster.
+- Överst på varje sida, alltid på samma plats. Hela skylten är klickbar. Text minst 24 px.
+
 ## 5. I vilken ordning
 
 1. Svara på frågor från besökare (inkorgen och namnsidan).
