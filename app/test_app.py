@@ -610,6 +610,8 @@ class Test(unittest.TestCase):
                 if skickat:
                     break
                 time.sleep(.02)
+        self.assertRegex(skickat[0]["Message-ID"], r"^<.+@exempel\.se>$")
+        self.assertIsNotNone(skickat[0]["Date"].datetime.tzinfo)
         self.assertEqual((skickat[0]["To"], skickat[0]["Reply-To"]), ("nils@exempel.se", "martin@exempel.se"))
 
     def test_plats_valjs_innan_assistenten_borjar(self):
