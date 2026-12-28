@@ -57,7 +57,7 @@ OSAKER_KAKA=1 BAS_URL=http://localhost:8000 python3 -m app.server lank Martin
 
 Servern uppdaterar sig själv några minuter efter att något har slagits ihop i `testversion-admin`. `uppdatera.sh` körs av cron varannan minut och startar `installera.sh` när det finns något nytt. Senaste körningen står i `~/fraganils-test.log`. Efter tre misslyckade försök väntar den på nästa sammanslagning.
 
-- **Vem får slå ihop:** bara ändringar i `app/admin/` går att slå ihop utan Thomas. Resten av `app/` kräver hans godkännande (`.github/CODEOWNERS` och regeln `skydda-testversionen`).
+- **Vem får slå ihop:** bara ändringar i `app/admin/` går att slå ihop utan Thomas. Rör en ändring något annat blir `kontrollera-testversionen` röd, och då är det Thomas som slår ihop genom att gå förbi regeln `skydda-testversionen`. Det skyddar mot misstag, inte mot någon som medvetet ändrar själva kontrollen.
 - **Stäng av:** `crontab -e` på servern och ta bort raden med `uppdatera.sh`. Nästa körning av `installera.sh` lägger tillbaka den.
 - **Vid bytet:** bestäm om fraganils.se också ska uppdatera sig själv, eller om raden ska tas bort. Från bytet är det samma container.
 
