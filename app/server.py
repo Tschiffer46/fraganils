@@ -62,7 +62,7 @@ def satt_kaka(svar, s):
 
 
 # Adresserna som ska leda till fraganils.se. Dagens sajt gör samma sak i server/nginx.conf.
-VIDARE = {"www.fraganils.se", "qvistig.se", "www.qvistig.se"}
+VIDARE = {"www.fraganils.se", "qvistig.se", "www.qvistig.se", "test.fraganils.se"}
 
 
 @app.before_request

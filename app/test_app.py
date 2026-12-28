@@ -484,11 +484,23 @@ class Test(unittest.TestCase):
         self.assertEqual(self.j("GET", "start")["vem"], "Thomas")
         self.assertEqual(self.c.get("/ortnamn/bara-i-test/").status_code, 404)
         self.assertEqual(len(list(L.DATA.glob("fore-flytten-*.db"))), 2)
+        self.j("PUT", "anteckningar", {"text": "Kvar"})
+        L.kor("insert into utkast(vem,nyckel,data) values('Nils','skriv:x','{}')")
+        F.flytta(borja_om=True)
+        self.assertEqual(len(L.fraga("select 1 from utkast where nyckel='skriv:x'")), 1)
+        F.flytta(gor=True, borja_om=True)
+        L.TEST = False
+        try:
+            self.assertRaises(L.Fel, F.flytta, gor=True)
+        finally:
+            L.TEST = True
+        self.assertEqual([L.fraga(f"select count(*) as n from {t}")[0]["n"] for t in F.BORJA_OM], [0, 0, 0])
+        self.assertEqual(len(L.fraga("select 1 from anteckningar where text='Kvar'")), 1)
 
     def test_gamla_domaner_skickas_vidare(self):
         L.TEST, bas, L.BAS_URL = False, L.BAS_URL, "https://fraganils.se"
         try:
-            for h in ("www.fraganils.se", "qvistig.se", "www.qvistig.se"):
+            for h in ("www.fraganils.se", "qvistig.se", "www.qvistig.se", "test.fraganils.se"):
                 r = self.c.get("/ortnamn/kavlinge/?a=1", headers={"Host": h})
                 self.assertEqual((r.status_code, r.headers["Location"]), (301, "https://fraganils.se/ortnamn/kavlinge/?a=1"))
                 self.assertEqual(self.c.get("/", headers={"Host": h}).headers["Location"], "https://fraganils.se/")

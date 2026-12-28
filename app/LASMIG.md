@@ -55,11 +55,11 @@ OSAKER_KAKA=1 BAS_URL=http://localhost:8000 python3 -m app.server lank Martin
 
 ## På servern
 
-Servern uppdaterar sig själv några minuter efter att något har slagits ihop i `testversion-admin`. `uppdatera.sh` körs av cron varannan minut och startar `installera.sh` när det finns något nytt. Senaste körningen står i `~/fraganils-test.log`. Efter tre misslyckade försök väntar den på nästa sammanslagning.
+Servern uppdaterar sig själv några minuter efter att något har slagits ihop i `testversion-admin` (skrivbordet) eller `main` (mallar, utseende och bilder). `uppdatera.sh` körs av cron varannan minut och startar `installera.sh` när det finns något nytt. Senaste körningen står i `~/fraganils-test.log`. Den nya versionen provstartas först. Fungerar den inte ligger den gamla kvar. Efter tre misslyckade försök väntar den på nästa sammanslagning.
 
 - **Vem får slå ihop:** bara ändringar i `app/admin/` går att slå ihop utan Thomas. Rör en ändring något annat blir `kontrollera-testversionen` röd, och då är det Thomas som slår ihop genom att gå förbi regeln `skydda-testversionen`. Det skyddar mot misstag, inte mot någon som medvetet ändrar själva kontrollen.
 - **Stäng av:** `crontab -e` på servern och ta bort raden med `uppdatera.sh`. Nästa körning av `installera.sh` lägger tillbaka den.
-- **Vid bytet:** bestäm om fraganils.se också ska uppdatera sig själv, eller om raden ska tas bort. Från bytet är det samma container.
+- **Efter bytet:** samma container är fraganils.se, och den fortsätter att uppdatera sig själv. Varje uppdatering ger några sekunders avbrott.
 
 `installera.sh` går också att köra för hand. Texter och frågor ligger kvar vid en uppdatering.
 
@@ -70,12 +70,11 @@ Servern uppdaterar sig själv några minuter efter att något har slagits ihop i
 
 Görs när Martin och Nils har provat. Martins villkor: Nils har provat själv, texterna kopieras till GitHub varje natt, frågeställaren får svar på mejl, gamla adresser fungerar och `CLAUDE.md` är uppdaterad.
 
-1. Kör installationskommandot, så att det senaste från `main` finns med.
-2. `docker exec fraganils-test python -m app.flytta` visar vad som byts och tas bort. Lägg till `--gor` för att göra det, och `--behall-platser` om Nils markeringar av platser ska följa med.
-3. I `.env`: `TESTLAGE=0`, `BAS_URL=https://fraganils.se`, mejlinställningarna, `AVISERING_TILL` och `MARTIN_EPOST`. Sedan `docker compose up -d`. Kopian till GitHub hamnar nu i grenen `innehall`. `SMTP_FRAN` är `Fråga Nils <svar@fraganils.se>`.
-   - Svar till svar@fraganils.se ska komma fram till Nils. Brevlådan vidarebefordrar dem med en regel på mejlservern. Prova före bytet: mejla svar@fraganils.se från en privat adress och se att det kommer fram.
-   - Aviseringen om en ny fråga säger att Nils ska svara via länken. Svarar han på mejlet ändå går det till `MARTIN_EPOST`, så den måste vara ifylld.
-4. I Nginx Proxy Manager: ändra **Forward Hostname** till `fraganils-test` och porten till `8000` för värden med fraganils.se, www och qvistig.se. Servern skickar själv vidare från www och qvistig.se.
-5. Går något fel: ändra tillbaka till `fraganils` och `80`. Den gamla containern ligger kvar.
+1. Fyll i mejlinställningarna, `AVISERING_TILL` och `MARTIN_EPOST` i `.env`. `SMTP_FRAN` är `Fråga Nils <svar@fraganils.se>`.
+   - Svar till svar@fraganils.se vidarebefordras till Nils med en regel på mejlservern.
+   - Aviseringen om en ny fråga säger att Nils ska svara via länken. Svarar han på mejlet ändå går det till `MARTIN_EPOST`.
+2. `bash ~/fraganils-test/app/byt.sh` på servern visar vad som byts och tas bort. Med `--gor` görs det: databasen kopieras, provdata, påbörjade texter och inloggningar tas bort, texterna hämtas från `main`, testläget stängs av och den nya sajten kontrolleras. Besökarna ser fortfarande den gamla sajten.
+3. I Nginx Proxy Manager, för värdarna fraganils.se (med www) och qvistig.se (med www): **Forward Hostname** `fraganils-test`, port `8000`, och stäng av **Cache Assets** och **Block Common Exploits**, som för test.fraganils.se. Servern skickar själv vidare från www, qvistig.se och test.fraganils.se.
+4. Går något fel: ändra tillbaka till `fraganils` och `80`. Den gamla containern ligger kvar. Det som har skrivits på skrivbordet finns kvar i databasen.
 
 Inloggningarna gäller per adress, så alla behöver en ny länk efter bytet. Databasen kopieras varje natt till Hetzner av `scripts/backup-databases.sh` i repot server-maintenance.
