@@ -6,7 +6,22 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15;margin
 h1{font-size:clamp(40px,6vw,58px)}h2{font-size:34px;margin-top:1.5em}
 p{margin:0 0 1em}a{color:var(--gron)}
 .test{margin:0;background:var(--rost);color:#fff;text-align:center;font-weight:700;padding:8px 16px}
-main{max-width:900px;margin:auto;padding:30px 20px 100px;outline:0}
+main{max-width:900px;margin:auto;padding:30px 20px 60px;outline:0}
+html{overflow-anchor:none} /* sidan rullas av admin.js när assistentens svar kommer in ovanför det Nils skriver */
+.slut{text-align:center;color:var(--dov);margin:0;padding:20px 20px 140px}
+.pilar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:16px;justify-content:center;background:var(--sand);border-top:3px solid var(--linje);padding:14px 20px}
+.pilar button{flex:0 1 280px;padding:12px 20px}#ner{flex-basis:480px}
+.topp{position:sticky;top:0;z-index:4;background:var(--sand);border:3px solid var(--linje);border-radius:0 0 18px 18px;padding:14px 26px;margin:0 0 28px}
+.topp h1{font:700 30px/1.25 'Atkinson Hyperlegible',system-ui,sans-serif;text-align:left;margin:0}.topp p{margin:6px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.topp .kapad{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal}
+.topp.hel{position:static}.topp button{margin-top:4px;min-height:44px;padding:4px 0;border:0;background:none;text-decoration:underline}
+.stegruta{background:#fff;border:3px solid var(--linje);border-radius:18px;padding:22px 26px;margin:0 0 20px}
+.stegruta h2{display:flex;align-items:center;gap:16px;font:700 30px/1.25 'Atkinson Hyperlegible',system-ui,sans-serif;text-align:left;margin:0 0 14px}
+.stegruta h2 b{flex:none;width:56px;height:56px;border-radius:50%;background:var(--gron);color:#fff;display:grid;place-items:center}
+.stegruta .svar{margin:0}.helt{white-space:nowrap}
+.rad.tre>*{flex:1 1 300px}.rad.tre>:first-child{flex-basis:100%;font-size:28px}
+.diskutera,.forst{background:var(--sand);border:3px solid var(--linje);border-radius:18px;padding:22px 26px;margin:0 0 28px}.diskutera h2,.forst h2{margin-top:0}
+button.kort{font-weight:400;font-size:24px;text-align:left}button.kort:hover{background:var(--sand)}
 button,.knapp{display:inline-block;font:700 26px/1.3 'Atkinson Hyperlegible',system-ui,sans-serif;background:var(--gron);color:#fff;border:3px solid var(--gron);border-radius:36px;padding:16px 34px;min-height:72px;text-decoration:none;cursor:pointer;text-align:center}
 button:hover,.knapp:hover{background:var(--mork)}
 .ljus{background:#fff;color:var(--gron)}.ljus:hover{background:var(--sand)}

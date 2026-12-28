@@ -225,6 +225,16 @@ def lista(ortnamn, extra=""):
     return {"rader": rader, "huvud": nyckel(huvud) if huvud else "", "gissat": gissat}
 
 
+def att_valja(namn, plats="", mer=""):
+    """Platserna som heter exakt så, och om Nils behöver välja: (rader, måste välja).
+
+    Har den som frågar skrivit var platsen ligger, och det pekar ut en enda, behövs inget val."""
+    text = f"{plats} {mer}".strip()
+    rader = [p for p in lista({"name": namn, "region": plats, "sections": [{"text": mer}]}, plats)["rader"] if norm(p["namn"]) == norm(namn)]
+    ledtrad = bool(plats or _lan_i(mer) or any(_socken_i(p, mer) for p in rader))
+    return rader, len(rader) > 1 and not (ledtrad and _gissa(rader, text))
+
+
 def satt(ortnamn, huvud, val):
     """Sparar Nils markeringar. `val` är {id: "samma" | "annat" | ""}. Platser som inte är med lämnas som de är."""
     alla = {p["id"]: p for p in lista(ortnamn)["rader"]}

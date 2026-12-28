@@ -13,7 +13,7 @@ TEST = os.environ.get("TESTLAGE", "1") != "0"
 BAS_URL = os.environ.get("BAS_URL", "https://test.fraganils.se").rstrip("/")
 LAS = threading.RLock()
 BANNER = ('<div style="background:#8A3A1F;color:#fff;text-align:center;padding:8px 16px;font-weight:700">TESTVERSION. '
-          'Inget här syns på fraganils.se. <a style="color:#fff" href="/admin/" target="_top">Till skrivbordet</a></div>')
+          'Inget här syns på fraganils.se.</div>')
 
 GALLER_OCKSA = """  {% if n.platser and n.platser.samma %}
   <section class="forms">
@@ -32,7 +32,7 @@ create table if not exists fragor(id integer primary key, typ text, namn text, p
 create table if not exists sessioner(hash text primary key, vem text, utgar text, enhet text, senast text);
 create table if not exists lankar(hash text primary key, vem text, utgar text);
 create table if not exists utskick(id integer primary key, till text, amne text, text text, nar text, resultat text);
-create table if not exists assistent(id integer primary key, samtal integer, fraga text, svar text, kallor text, status text, vem text, nar text, steg text);
+create table if not exists assistent(id integer primary key, samtal integer, fraga text, svar text, kallor text, status text, vem text, nar text, steg text, nyckel text, plats text, plats_id text, nilstext text);
 create table if not exists anteckningar(vem text primary key, text text);
 create table if not exists besok(dag text, vag text, antal integer, primary key(dag, vag));
 create table if not exists utkast(vem text, nyckel text, vag text, rubrik text, data text, start text, nar text, ms integer, primary key(vem, nyckel));
@@ -78,7 +78,7 @@ def starta():
     c.execute("pragma journal_mode=wal")
     c.executescript(SCHEMA)
     # Databaser från den första testversionen saknar några kolumner.
-    for tabell, k in (("sessioner", "enhet"), ("sessioner", "senast"), ("assistent", "steg")):
+    for tabell, k in (("sessioner", "enhet"), ("sessioner", "senast"), ("assistent", "steg"), ("assistent", "nyckel"), ("assistent", "plats"), ("assistent", "plats_id"), ("assistent", "nilstext")):
         if k not in {r["name"] for r in c.execute(f"pragma table_info({tabell})")}:
             c.execute(f"alter table {tabell} add column {k} text")
     with c:
