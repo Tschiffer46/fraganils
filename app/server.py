@@ -1,6 +1,7 @@
 """Webbservern: sajten, frågeformuläret och Nils skrivbord (/admin/)."""
 import datetime, functools, hashlib, html, io, json, os, re, secrets, smtplib, sys, threading, zipfile
 from email.message import EmailMessage
+from email.utils import format_datetime, make_msgid
 from flask import Flask, Response, abort, g, jsonify, redirect, request, send_from_directory
 from werkzeug.utils import safe_join
 from . import assistent, innehall as I, kopia, lagring as L, platser as P
@@ -139,6 +140,9 @@ def mejla(till, amne, text, svar_till=""):
         try:
             m = EmailMessage()
             m["From"], m["To"] = os.environ.get("SMTP_FRAN") or os.environ["SMTP_ANVANDARE"], mottagare
+            # Utan datum och id räknas mejlet lätt som skräppost.
+            m["Date"] = format_datetime(L.nu())
+            m["Message-ID"] = make_msgid(domain=os.environ["SMTP_ANVANDARE"].rpartition("@")[2] or None)
             if svar_till and not L.TEST:
                 m["Reply-To"] = svar_till
             m["Subject"] = re.sub(r"\s+", " ", ("[TEST] " if L.TEST else "") + amne)
