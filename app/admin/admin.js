@@ -133,12 +133,38 @@ function falt(namn, rubrik, hjalp, typ, extra) {
 
 // En sida på webbplatsen i en ram. Rullar fram till raden `leta` och ramar in den, annars syns inte
 // en ny limerick längst ner på en lång sida och det ser ut som om inget har hänt.
+// Sidan hämtas här och läggs in som text (srcdoc). Servern framför appen svarar att sidor inte får visas i en ram
+// (X-Frame-Options: DENY), och med en vanlig adress i ramen blev den därför grå.
 const enkel = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 function ram(url, leta, egen) {
-  const r = el("iframe", { src: url, ...egen }), q = enkel(leta || "").slice(0, 60);
-  r.addEventListener("load", () => {
+  const r = el("iframe", egen), q = enkel(leta || "").slice(0, 60);
+  const hamta = async till => {
+    let text;
     try {
-      const d = r.contentDocument, gang = q && d.createTreeWalker(d.querySelector("main") || d.body, 4);
+      const s = await fetch(till);
+      if (!/text\/html/.test(s.headers.get("Content-Type"))) return window.open(till, "_blank", "noopener"); // en bild till exempel
+      const bas = el("base", { href: s.url.split("#")[0] }).outerHTML;
+      text = (await s.text()).replace(/<head[^>]*>/i, h => h + bas);
+    } catch { text = "<p style='font:24px sans-serif;padding:24px'>Sidan gick inte att hämta. Kontrollera internet och försök igen.</p>"; }
+    r.dataset.hopp = till.split("#")[1] || "";
+    r.srcdoc = text;
+  };
+  hamta(url);
+  r.addEventListener("load", () => {
+    if (!r.srcdoc) return; // den tomma ramen, innan sidan har hämtats
+    try {
+      const d = r.contentDocument;
+      d.addEventListener("click", e => { // länkar öppnas i samma ram, på samma sätt
+        const a = e.target.closest && e.target.closest("a[href]"); if (!a || e.defaultPrevented) return;
+        const u = new URL(a.href);
+        e.preventDefault();
+        if (u.origin !== location.origin) { if (/^https?:$/.test(u.protocol)) window.open(u.href, "_blank", "noopener"); }
+        else if (u.hash && u.pathname === new URL(d.baseURI).pathname) d.getElementById(decodeURIComponent(u.hash.slice(1)))?.scrollIntoView();
+        else hamta(u.href);
+      });
+      d.addEventListener("submit", e => e.preventDefault(), true); // formulären är bara till för att tittas på här
+      if (r.dataset.hopp) d.getElementById(decodeURIComponent(r.dataset.hopp))?.scrollIntoView();
+      const gang = q && d.createTreeWalker(d.querySelector("main") || d.body, 4);
       for (let n; gang && (n = gang.nextNode());) if (enkel(n.data).includes(q)) {
         const e = n.parentElement.closest("p,li,article,blockquote,div") || n.parentElement;
         e.style.outline = "5px solid #E9C46A"; e.style.outlineOffset = "8px";
