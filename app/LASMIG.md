@@ -48,13 +48,20 @@ Listan ligger i `/data/platser.db`. Den kan alltid läsas in på nytt och säker
 ```
 pip install -r app/requirements.txt
 python3 -m unittest app.test_app
+python3 -m app.test_skrivbordet   # öppnar sidorna i Chrome, kräver playwright
 OSAKER_KAKA=1 BAS_URL=http://localhost:8000 gunicorn -b 127.0.0.1:8000 --threads 8 app.server:app
 OSAKER_KAKA=1 BAS_URL=http://localhost:8000 python3 -m app.server lank Martin
 ```
 
 ## På servern
 
-`installera.sh` installerar och uppdaterar. Texter och frågor ligger kvar vid en uppdatering.
+Servern uppdaterar sig själv några minuter efter att något har slagits ihop i `testversion-admin`. `uppdatera.sh` körs av cron varannan minut och startar `installera.sh` när det finns något nytt. Senaste körningen står i `~/fraganils-test.log`. Efter tre misslyckade försök väntar den på nästa sammanslagning.
+
+- **Vem får slå ihop:** bara ändringar i `app/admin/` går att slå ihop utan Thomas. Resten av `app/` kräver hans godkännande (`.github/CODEOWNERS` och regeln `skydda-testversionen`).
+- **Stäng av:** `crontab -e` på servern och ta bort raden med `uppdatera.sh`. Nästa körning av `installera.sh` lägger tillbaka den.
+- **Vid bytet:** bestäm om fraganils.se också ska uppdatera sig själv, eller om raden ska tas bort. Från bytet är det samma container.
+
+`installera.sh` går också att köra för hand. Texter och frågor ligger kvar vid en uppdatering.
 
 - Ny inloggningslänk: `docker exec fraganils-test python -m app.server lank Thomas`
 - Börja om med en färsk kopia av texterna: `cd ~/fraganils-test/app && docker compose down -v`, kör sedan `installera.sh`. Det raderar allt i testversionen.
