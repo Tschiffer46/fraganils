@@ -127,7 +127,7 @@ def logga_in(t):
 
 
 # ---------- mejl ----------
-def mejla(till, amne, text):
+def mejla(till, amne, text, svar_till=""):
     """I testläge går inget till verkliga mottagare, bara till TEST_MEJL om den är satt."""
     rid = L.kor("insert into utskick(till,amne,text,nar,resultat) values(?,?,?,?,?)", till, amne, text, L.tid(), "väntar")
     mottagare = os.environ.get("TEST_MEJL", "") if L.TEST else till
@@ -139,6 +139,8 @@ def mejla(till, amne, text):
         try:
             m = EmailMessage()
             m["From"], m["To"] = os.environ.get("SMTP_FRAN") or os.environ["SMTP_ANVANDARE"], mottagare
+            if svar_till and not L.TEST:
+                m["Reply-To"] = svar_till
             m["Subject"] = re.sub(r"\s+", " ", ("[TEST] " if L.TEST else "") + amne)
             m.set_content((f"(Test. Skulle ha gått till {till}.)\n\n" if L.TEST else "") + text)
             with smtplib.SMTP(os.environ["SMTP_VARD"], int(os.environ.get("SMTP_PORT", "587")), timeout=20) as s:
@@ -178,9 +180,12 @@ def ta_emot():
         return sida("Något saknas", f"<p>{html.escape(str(e))}</p><p>Gå tillbaka och ändra, det du skrev finns kvar.</p>"), 400
     typ = "kommentar" if f.get("typ") == "kommentar" else "fraga"
     SENASTE[ip] = forra + [nu]
-    L.kor("insert into fragor(typ,namn,plats,mer,fran,epost,nar) values(?,?,?,?,?,?,?)", typ, namn, plats, mer, fran, epost, L.tid())
+    fid = L.kor("insert into fragor(typ,namn,plats,mer,fran,epost,nar) values(?,?,?,?,?,?,?)", typ, namn, plats, mer, fran, epost, L.tid())
     mejla(os.environ.get("AVISERING_TILL") or "Nils", f"{'Kommentar' if typ == 'kommentar' else 'Ny fråga'} om {namn}",
-          f"{fran or 'Någon'} har skrivit om {namn}{' (' + plats + ')' if plats else ''}.\n\n{mer}\n\nLäs och svara här: {L.BAS_URL}/admin/")
+          f"{fran or 'Någon'} har skrivit om {namn}{' (' + plats + ')' if plats else ''}.\n\nSVARA INTE PÅ DET HÄR MEJLET. Då kommer svaret inte fram till den som skrev.\n\n"
+          f"Öppna länken och svara där:\n{L.BAS_URL}/admin/#/fragor/{fid}\n\n{'Så här står det:' + chr(10) + mer if mer else ''}".rstrip(),
+          # Svarar Nils på mejlet ändå hamnar det hos Martin, som kan hjälpa till. Annars skulle det försvinna.
+          svar_till=os.environ.get("MARTIN_EPOST", ""))
     return tack
 
 
@@ -513,8 +518,11 @@ def underlag():
     namn = json.loads(namn)
     finns = [{**f, "texter": [s["text"] for s in I.hitta(namn, f["slug"])["sections"]]} for f in som_finns(namn, ort)]
     rader, maste = P.att_valja(ort, plats, r.get("mer") or "")
-    ut = {"nyckel": nyckel, "namn": ort, "finns": finns, "version": version, "platser": rader if len(rader) > 1 else [], "samtal": None, "fel": None}
+    ut = {"nyckel": nyckel, "namn": ort, "finns": finns, "version": version, "platser": rader if len(rader) > 1 else [], "samtal": None, "fel": None, "vantar": False}
     har = L.fraga("select samtal, plats, plats_id from assistent where nyckel=? and vem=?", nyckel, g.vem)
+    if r.get("typ") == "kommentar" and not har and not d.get("starta") and assistent.pa():
+        # Vid en kommentar börjar assistenten först när Nils ber om det (Martin i #38).
+        return {**ut, "plats": plats, "plats_id": "", "valj": False, "vantar": True, "samtal": assistent.utan_underlag(nyckel, g.vem)}
     if har and not vald and (r or not maste):
         vald, plats = har[0]["plats_id"] or "", har[0]["plats"] or ""
     else:
@@ -539,8 +547,15 @@ def underlag():
 @api("assistent", ["GET", "POST"])
 def assistenten():
     if request.method == "POST":
-        d = indata()
-        return {"samtal": assistent.starta(d.get("text"), g.vem, d.get("samtal"), d.get("nilstext"))}
+        d, om = indata(), {}
+        if d.get("fraga") and not d.get("samtal"):  # en kommentar där Nils frågar innan han har bett om underlaget
+            r = L.fraga("select * from fragor where id=?", d["fraga"])
+            if not r:
+                raise Fel("Frågan finns inte längre.")
+            r = r[0]
+            om = {"nyckel": f"fraga:{r['id']}", "bakgrund": f"Det gäller ortnamnet {r['namn']}{' (' + r['plats'] + ')' if r['plats'] else ''}."
+                  + (f" Den som {'frågar' if r['typ'] == 'fraga' else 'kommenterar'} skriver: ”{r['mer']}”" if r["mer"] else "")}
+        return {"samtal": assistent.starta(d.get("text"), g.vem, d.get("samtal"), d.get("nilstext"), **om)}
     # Var och en ser bara sina egna samtal.
     if request.args.get("samtal"):
         r = L.fraga("select * from assistent where vem=? and samtal=? order by id", g.vem, request.args["samtal"])
