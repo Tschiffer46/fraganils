@@ -72,15 +72,24 @@ def underlag(nyckel, text, vem, plats="", plats_id="", igen=False):
         r = L.fraga("select id, samtal, status from assistent where nyckel=? and vem=?", nyckel, vem)
         if r and (not igen or r[0]["status"] == "pågår"):
             return r[0]["samtal"]
-        _far_starta(vem, r[0]["samtal"] if r else None)
+        samtal = r[0]["samtal"] if r else utan_underlag(nyckel, vem)
+        _far_starta(vem, samtal)
         if r:  # samma samtal, så att det ni redan har diskuterat finns kvar
-            jid, samtal = r[0]["id"], r[0]["samtal"]
+            jid = r[0]["id"]
             L.kor("update assistent set fraga=?, status='pågår', svar=null, kallor=null, steg=null, plats=?, plats_id=?, nar=? where id=?", text, plats, plats_id, L.tid(), jid)
         else:
-            jid = samtal = L.kor("insert into assistent(samtal,fraga,status,vem,nar,nyckel,plats,plats_id) values(0,?,?,?,?,?,?,?)", text, "pågår", vem, L.tid(), nyckel, plats, plats_id)
-            L.kor("update assistent set samtal=? where id=?", jid, jid)
+            jid = L.kor("insert into assistent(samtal,fraga,status,vem,nar,nyckel,plats,plats_id) values(?,?,?,?,?,?,?,?)", samtal or 0, text, "pågår", vem, L.tid(), nyckel, plats, plats_id)
+            if not samtal:
+                samtal = jid
+                L.kor("update assistent set samtal=? where id=?", jid, jid)
     threading.Thread(target=_arbeta, args=(jid, samtal, text), daemon=True).start()
     return samtal
+
+
+def utan_underlag(nyckel, vem):
+    """Samtalet om en kommentar där Nils frågade något innan han bad om underlaget, eller None."""
+    r = L.fraga("select samtal from assistent where nyckel=? and vem=?", "samtal:" + nyckel, vem)
+    return r[0]["samtal"] if r else None
 
 
 def _far_starta(vem, samtal):
@@ -94,7 +103,8 @@ def _far_starta(vem, samtal):
         raise Fel("Assistenten har svarat på så många frågor den får i dag. Försök igen i morgon.")
 
 
-def starta(text, vem, samtal=None, nilstext=""):
+def starta(text, vem, samtal=None, nilstext="", nyckel=None, bakgrund=""):
+    """`nyckel` och `bakgrund` används när samtalet om en kommentar börjar utan underlag."""
     if not pa():
         raise Fel("Assistenten är inte inkopplad än.")
     text = (text or "").strip()
@@ -106,17 +116,21 @@ def starta(text, vem, samtal=None, nilstext=""):
         raise Fel("Samtalet finns inte.")
     nilstext = (nilstext or "").strip()[:20000]
     with START:
+        if nyckel and not samtal:
+            samtal = utan_underlag(nyckel, vem)
+        ny = nyckel and not samtal
         _far_starta(vem, samtal)
-        jid = L.kor("insert into assistent(samtal,fraga,status,vem,nar,nilstext) values(?,?,?,?,?,?)", samtal or 0, text, "pågår", vem, L.tid(), nilstext)
+        jid = L.kor("insert into assistent(samtal,fraga,status,vem,nar,nilstext,nyckel,bakgrund) values(?,?,?,?,?,?,?,?)", samtal or 0, text, "pågår", vem, L.tid(), nilstext,
+                    "samtal:" + nyckel if ny else None, bakgrund if ny else None)
         if not samtal:
             samtal = jid
             L.kor("update assistent set samtal=? where id=?", jid, jid)
-    threading.Thread(target=_arbeta, args=(jid, samtal, _med_text(text, nilstext)), daemon=True).start()
+    threading.Thread(target=_arbeta, args=(jid, samtal, _med_text(text, nilstext, bakgrund if ny else "")), daemon=True).start()
     return samtal
 
 
-def _med_text(fraga, nilstext):
-    return f"{fraga}\n\nNils text hittills:\n{nilstext}" if nilstext else fraga
+def _med_text(fraga, nilstext, bakgrund=""):
+    return "\n\n".join(x for x in (bakgrund, fraga, nilstext and f"Nils text hittills:\n{nilstext}") if x)
 
 
 def _arbeta(jid, samtal, text):
@@ -156,8 +170,8 @@ def _fraga_claude(samtal, text, steg=lambda rad: None):
     import anthropic
     klient = anthropic.Anthropic(timeout=300, max_retries=2)
     medd, delar, kallor = [], [], {}
-    for r in reversed(L.fraga("select fraga, svar, nilstext from assistent where status='klar' and samtal=? order by id desc limit 12", samtal)):
-        medd += [{"role": "user", "content": _med_text(r["fraga"], r["nilstext"])}, {"role": "assistant", "content": r["svar"]}]
+    for r in reversed(L.fraga("select fraga, svar, nilstext, bakgrund from assistent where status='klar' and samtal=? order by id desc limit 12", samtal)):
+        medd += [{"role": "user", "content": _med_text(r["fraga"], r["nilstext"], r["bakgrund"])}, {"role": "assistant", "content": r["svar"]}]
     medd.append({"role": "user", "content": text})
     for _ in range(6):
         with klient.messages.stream(

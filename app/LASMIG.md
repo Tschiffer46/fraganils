@@ -65,7 +65,9 @@ Görs när Martin och Nils har provat. Martins villkor: Nils har provat själv, 
 
 1. Kör installationskommandot, så att det senaste från `main` finns med.
 2. `docker exec fraganils-test python -m app.flytta` visar vad som byts och tas bort. Lägg till `--gor` för att göra det, och `--behall-platser` om Nils markeringar av platser ska följa med.
-3. I `.env`: `TESTLAGE=0`, `BAS_URL=https://fraganils.se`, mejlinställningarna, `AVISERING_TILL` och `MARTIN_EPOST`. Sedan `docker compose up -d`. Kopian till GitHub hamnar nu i grenen `innehall`.
+3. I `.env`: `TESTLAGE=0`, `BAS_URL=https://fraganils.se`, mejlinställningarna, `AVISERING_TILL` och `MARTIN_EPOST`. Sedan `docker compose up -d`. Kopian till GitHub hamnar nu i grenen `innehall`. `SMTP_FRAN` är `Fråga Nils <svar@fraganils.se>`.
+   - Svar till svar@fraganils.se ska komma fram till Nils. Brevlådan vidarebefordrar dem med en regel på mejlservern. Prova före bytet: mejla svar@fraganils.se från en privat adress och se att det kommer fram.
+   - Aviseringen om en ny fråga säger att Nils ska svara via länken. Svarar han på mejlet ändå går det till `MARTIN_EPOST`, så den måste vara ifylld.
 4. I Nginx Proxy Manager: ändra **Forward Hostname** till `fraganils-test` och porten till `8000` för värden med fraganils.se, www och qvistig.se. Servern skickar själv vidare från www och qvistig.se.
 5. Går något fel: ändra tillbaka till `fraganils` och `80`. Den gamla containern ligger kvar.
 

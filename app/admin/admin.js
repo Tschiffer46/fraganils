@@ -533,7 +533,8 @@ async function skrivsida(x, begaran) {
   const mer = x && el("p", { className: "kapad" }, `${x.fran || "Någon"}: ”${x.mer || `Vad betyder ${x.namn}?`}”`);
   const topp = el("div", { className: "topp" }, el("h1", {}, (kom ? "Kommentar om " : "") + u.namn + (u.plats ? ", " + u.plats : "")), mer);
   const helFraga = () => { if (mer && mer.scrollHeight > mer.clientHeight + 2) { const b = el("button", { type: "button", className: "ljus liten", klick: () => { const hel = topp.classList.toggle("hel"); mer.classList.toggle("kapad", !hel); b.textContent = hel ? "Visa mindre" : "Visa hela frågan"; pilar(); } }, "Visa hela frågan"); topp.append(b); } };
-  const byt = id => x ? skrivsida(x, { ...begaran, plats_id: id, igen: true }).catch(e => vy.append(felruta(e.message))) : (location.hash = `#/skriv/${adress(u.namn)}/${adress(id)}`);
+  // Det Nils har hunnit skriva sparas och hämtas igen, så att det finns kvar när sidan ritas om.
+  const byt = id => x ? utkast.spola().catch(() => { }).then(hamtaInfo).then(() => skrivsida(x, { ...begaran, starta: true, plats_id: id, igen: true })).catch(e => vy.append(felruta(e.message))) : (location.hash = `#/skriv/${adress(u.namn)}/${adress(id)}`);
   if (u.valj) { valjPlats(u, topp, byt); return helFraga(); }
 
   const din = x ? "svar" : "text", nyckel = u.nyckel, vag = x ? "#/fragor/" + x.id : har;
@@ -548,19 +549,31 @@ async function skrivsida(x, begaran) {
 
   // Samtalet: de fyra stegen först, sedan det de har diskuterat. Ritas om för sig, så att rutan aldrig töms.
   const yta = el("div", { tabIndex: -1, className: "samtal" }), nytt = el("div", { role: "status" });
+  const underlag = r => /^(fraga|skriv):/.test(r.nyckel || ""); // de fyra stegen, till skillnad från Nils egna frågor
   const utan = "Du kan skriva och publicera ändå.";
   let samtal = u.samtal;
   const forsok = () => el("button", { type: "button", className: "ljus", klick: async e => {
     e.target.disabled = true;
-    try { const r = await api("underlag", "POST", { ...begaran, igen: true }); samtal = r.samtal; if (r.fel) throw new Error(r.fel); await hamta(); }
+    try { const r = await api("underlag", "POST", { ...begaran, starta: true, igen: true }); samtal = r.samtal; if (r.fel) throw new Error(r.fel); await hamta(); }
     catch (f) { yta.append(felruta(f.message)); e.target.disabled = false; }
   } }, "Låt assistenten försöka igen");
+  // Vid en kommentar börjar assistenten först när Nils trycker på knappen.
+  const bestall = u.vantar && el("div", { className: "rad" }, el("button", { type: "button", className: "ljus", klick: async e => {
+    const b = e.target; b.disabled = true; bestall.querySelector(".fel")?.remove();
+    try {
+      const r = await api("underlag", "POST", { ...begaran, starta: true });
+      if (r.valj) return valjPlats(r, topp, byt);
+      if (r.fel) throw new Error(r.fel);
+      samtal = r.samtal; await hamta();
+    } catch (f) { bestall.append(felruta(`${f.message} ${utan}`)); }
+    b.disabled = false;
+  } }, "Be Assistenten ta fram underlag"));
   const ritaSamtal = rader => {
     // Texten Nils håller på med ska stå stilla på skärmen när något kommer in ovanför den.
     const ruta = form.isConnected && form.querySelector("#f-text"), y = ruta && ruta.getBoundingClientRect().top, still = ruta && (form.contains(document.activeElement) || y < innerHeight * .3);
     const vantan = rader.some(r => r.status === "pågår") && arbetar(samtal, nya => { ritaSamtal(nya); if (form.contains(document.activeElement)) saga(); });
-    yta.replaceChildren(...rader.map(r => [r.nyckel ? null : el("div", { className: "du" }, r.fraga),
-      r.status === "pågår" ? vantan : r.status === "fel" ? el("div", { className: "fel" }, el("p", {}, `${r.svar} ${utan}`), r.nyckel ? forsok() : null) : svaret(r)]).flat().filter(Boolean));
+    yta.replaceChildren(...[!rader.some(underlag) && bestall, ...rader.map(r => [underlag(r) ? null : el("div", { className: "du" }, r.fraga),
+      r.status === "pågår" ? vantan : r.status === "fel" ? el("div", { className: "fel" }, el("p", {}, `${r.svar} ${utan}`), underlag(r) ? forsok() : null) : svaret(r)])].flat().filter(Boolean));
     if (still) window.scrollBy({ top: ruta.getBoundingClientRect().top - y, behavior: "instant" });
     pilar();
   };
@@ -576,8 +589,8 @@ async function skrivsida(x, begaran) {
   const skickaFraga = el("button", { type: "button", klick: async () => {
     ffel.replaceChildren(); skickaFraga.disabled = true;
     try {
-      if (!samtal) throw new Error("Assistenten går inte att nå just nu. " + utan);
-      await api("assistent", "POST", { text: undran.value, samtal, nilstext: form.querySelector("#f-text").value });
+      if (!samtal && !u.vantar) throw new Error("Assistenten går inte att nå just nu. " + utan);
+      samtal = (await api("assistent", "POST", { text: undran.value, samtal, fraga: x && x.id, nilstext: form.querySelector("#f-text").value })).samtal;
       undran.value = ""; minne.bort(fk); diskutera.hidden = true; nytt.replaceChildren(); yta.focus({ preventScroll: true });
       await hamta(); const du = yta.querySelectorAll(".du"); if (du.length) du[du.length - 1].scrollIntoView({ block: "start" });
     } catch (e) { ffel.replaceChildren(felruta(e.message)); }
@@ -598,9 +611,10 @@ async function skrivsida(x, begaran) {
     klart: r => { minne.bort(fk); klarvy(x && x.epost ? `Svaret syns nu på sidan, och ${vem} ${info.test ? "skulle ha fått ett mejl. I testversionen skickas inget" : "får ett mejl"}.` : `${x ? "Svaret" : "Texten"} syns nu på sidan.`, r, x ? "#/fragor" : "#/ortnamn"); }
   });
   form.querySelector(".under").before(diskutera);
-  const bytPlats = info.assistent && u.platser.length ? el("div", { className: "rad" }, el("button", { type: "button", className: "ljus liten", klick: () => { valjPlats(u, topp, byt); } }, "Fel plats? Välj en annan")) : null;
+  const bytPlats = info.assistent && !u.vantar && u.platser.length ? el("div", { className: "rad" }, el("button", { type: "button", className: "ljus liten", klick: () => { valjPlats(u, topp, byt); } }, "Fel plats? Välj en annan")) : null;
   rita(topp, bytPlats, u.finns.map(n => el("details", { open: true, className: "forut" }, el("summary", {}, `Det här har du redan skrivit om ${n.namn}${n.plats ? " (" + n.plats + ")" : ""}`), n.texter.map(t => el("p", { className: "svar" }, t)))), yta, form);
   helFraga();
+  if (bestall) yta.append(bestall);
   if (samtal) await hamta().catch(e => yta.replaceChildren(felruta(`${e.message} ${utan}`)));
   if (u.fel) yta.append(info.assistent ? el("div", { className: "fel" }, el("p", {}, `${u.fel} ${utan}`), forsok()) : el("p", { className: "mitt dov" }, `${u.fel} ${utan}`));
   pilar();

@@ -1,5 +1,5 @@
 """Kör: python3 -m unittest app.test_app"""
-import base64, datetime, hashlib, json, os, pathlib, sqlite3, struct, subprocess, sys, tempfile, time, unittest, urllib.error, zipfile
+import base64, datetime, hashlib, json, os, pathlib, sqlite3, struct, subprocess, sys, tempfile, time, unittest, unittest.mock, urllib.error, zipfile
 os.environ.update(DATA=tempfile.mkdtemp(), OSAKER_KAKA="1", TESTLAGE="1")
 os.environ.pop("ANTHROPIC_API_KEY", None)
 from . import innehall as I, kopia, lagring as L, platser as P, server as S  # noqa: E402
@@ -560,6 +560,57 @@ class Test(unittest.TestCase):
         self.c = klient("Martin")
         self.assertEqual(self.j("GET", f"assistent?samtal={u['samtal']}")["samtal"], [])
         self.assertNotEqual(self.j("POST", "underlag", {"fraga": i})["samtal"], u["samtal"])
+
+    def test_kommentar_vantar_pa_knappen(self):
+        las_register()
+        fatt = self.lat_svara()
+        i = self.ny_fraga(namn="Provtorp", var="Skåne", mer="Jag tror något annat.", typ="kommentar")
+        u = self.j("POST", "underlag", {"fraga": i})
+        self.assertEqual((u["vantar"], u["valj"], u["samtal"], fatt), (True, False, None, []))
+        # Nils kan fråga något direkt. Assistenten får veta vad det gäller, och samtalet hittas igen.
+        s = self.j("POST", "assistent", {"text": "Kan det stämma?", "fraga": i, "nilstext": "Mitt svar."})["samtal"]
+        self.klar(s)
+        for bit in ("Provtorp (Skåne)", "Jag tror något annat.", "Kan det stämma?", "Mitt svar."):
+            self.assertIn(bit, fatt[0])
+        u = self.j("POST", "underlag", {"fraga": i})
+        self.assertEqual((u["vantar"], u["samtal"]), (True, s))
+        # Knappen startar underlaget i samma samtal, en gång.
+        for _ in range(2):
+            u = self.j("POST", "underlag", {"fraga": i, "starta": True})
+            self.assertEqual((u["vantar"], u["samtal"]), (False, s))
+            self.klar(s)
+        self.assertEqual(len(fatt), 2)
+        self.assertFalse(self.j("POST", "underlag", {"fraga": i})["vantar"])
+        # Finns namnet på flera platser väljer Nils när han trycker på knappen, inte förr.
+        i = self.ny_fraga(namn="Berga", typ="kommentar")
+        self.assertFalse(self.j("POST", "underlag", {"fraga": i})["valj"])
+        self.assertTrue(self.j("POST", "underlag", {"fraga": i, "starta": True})["valj"])
+        self.assertEqual(len(fatt), 2)
+
+    def test_avisering_sager_svara_via_lanken(self):
+        i = self.ny_fraga(namn="Avisby", mer="Vad betyder det?")
+        m = L.fraga("select * from utskick order by id desc limit 1")[0]["text"]
+        self.assertIn("SVARA INTE PÅ DET HÄR MEJLET", m)
+        self.assertIn(f"{L.BAS_URL}/admin/#/fragor/{i}\n", m)
+        self.assertLess(m.index("SVARA INTE"), m.index("Vad betyder det?"))
+        # Skarpt: ett svar på aviseringen går till Martin.
+        skickat = []
+
+        class Post:
+            def __init__(self, *a, **k): pass
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+            def starttls(self): pass
+            def login(self, *a): pass
+            def send_message(self, m): skickat.append(m)
+        miljo = {"SMTP_VARD": "x", "SMTP_ANVANDARE": "svar@exempel.se", "SMTP_LOSENORD": "x", "MARTIN_EPOST": "martin@exempel.se", "AVISERING_TILL": "nils@exempel.se"}
+        with unittest.mock.patch.dict(os.environ, miljo), unittest.mock.patch.object(S.smtplib, "SMTP", Post), unittest.mock.patch.object(L, "TEST", False):
+            self.ny_fraga(namn="Avisby", mer="Igen")
+            for _ in range(200):
+                if skickat:
+                    break
+                time.sleep(.02)
+        self.assertEqual((skickat[0]["To"], skickat[0]["Reply-To"]), ("nils@exempel.se", "martin@exempel.se"))
 
     def test_plats_valjs_innan_assistenten_borjar(self):
         las_register()
