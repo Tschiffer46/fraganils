@@ -13,7 +13,7 @@ TEST = os.environ.get("TESTLAGE", "1") != "0"
 BAS_URL = os.environ.get("BAS_URL", "https://test.fraganils.se").rstrip("/")
 LAS = threading.RLock()
 BANNER = ('<div style="background:#8A3A1F;color:#fff;text-align:center;padding:8px 16px;font-weight:700">TESTVERSION. '
-          'Inget här syns på fraganils.se. <a style="color:#fff" href="/admin/" target="_top">Till skrivbordet</a></div>')
+          'Inget här syns på fraganils.se.</div>')
 
 GALLER_OCKSA = """  {% if n.platser and n.platser.samma %}
   <section class="forms">

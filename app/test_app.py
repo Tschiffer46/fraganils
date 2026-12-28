@@ -76,6 +76,24 @@ class Test(unittest.TestCase):
                     b = b.replace(b"\n" + L.BANNER.encode(), b"")
                 self.assertEqual((facit / f).read_bytes(), b, f)
 
+    def test_skyltarna(self):
+        for v, kod in (("/", 200), ("/ortnamn/kavlinge/", 200), ("/finns-inte", 404)):
+            r = self.c.get(v)
+            self.assertEqual((r.status_code, r.get_data(as_text=True).count("Till skrivbordet")), (kod, 1), v)
+            self.assertIn("no-store", r.headers["Cache-Control"])
+        # Inte i förhandsvisningen, och inte i skrivbordets egna rutor.
+        self.assertNotIn("Till skrivbordet", self.c.get("/", headers={"Sec-Fetch-Dest": "iframe"}).get_data(as_text=True))
+        self.assertIn("Till Qvistig", self.sida("/admin/"))
+        L.TEST = False
+        try:
+            r = S.app.test_client().get("/")  # besökare ser ingen skylt
+            self.assertNotIn("Till skrivbordet", r.get_data(as_text=True))
+            # En inloggad som har besökarens sida sparad i webbläsaren får ändå skylten.
+            r = self.c.get("/", headers={"If-None-Match": r.headers["ETag"]})
+            self.assertEqual((r.status_code, "skylt-skrivbordet" in r.get_data(as_text=True)), (200, True))
+        finally:
+            L.TEST = True
+
     def test_last_utan_inloggning(self):
         c = S.app.test_client()
         for v in ("/", "/fraga/", "/admin/", "/admin/api/fragor", "/admin/prov/", "/admin/api/innehall.zip"):

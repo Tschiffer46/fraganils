@@ -5,6 +5,7 @@ from flask import Flask, Response, abort, g, jsonify, redirect, request, send_fr
 from werkzeug.utils import safe_join
 from . import assistent, innehall as I, kopia, lagring as L, platser as P
 from .innehall import Fel
+from .skylt import skylt
 
 app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 1_000_000
@@ -216,7 +217,8 @@ def utan_snedstreck():
 
 @app.get("/admin/")
 def skrivbord():
-    return send_from_directory(os.path.join(app.root_path, "admin"), "index.html")
+    with open(os.path.join(app.root_path, "admin", "index.html"), encoding="utf-8") as f:
+        return f.read().replace("<!--skylt-->", skylt("Qvistig"), 1)
 
 
 @app.get("/admin/filer/<path:p>")
@@ -647,12 +649,27 @@ def rakna():
         print("STATISTIKFEL", e, flush=True)
 
 
+def med_skylt(p, r):
+    """Vägen till skrivbordet, bara för den som är inloggad. Får aldrig sparas i en cache som besökare delar."""
+    if r.status_code == 404:
+        text = r.get_data(as_text=True)
+    else:  # läser filen själv, så att webbläsarens sparade sida utan skylt inte används
+        with open(safe_join(os.path.realpath(L.DATA / "aktuell"), p if p.endswith(".html") else p + "index.html"), encoding="utf-8") as f:
+            text = f.read()
+    fore = "<body>\n" + L.BANNER if L.TEST else "<body>"
+    ny = Response(text.replace(fore, fore + "\n" + skylt("skrivbordet"), 1), status=404 if r.status_code == 404 else 200, mimetype="text/html")
+    ny.headers["Cache-Control"] = "private, no-store"
+    return ny
+
+
 @app.get("/")
 @app.get("/<path:p>")
 def sajten(p=""):
     r = app.make_response(visa("aktuell", p))
     if r.status_code == 200 and r.mimetype == "text/html" and "Sec-Fetch-Dest" in request.headers and request.headers["Sec-Fetch-Dest"] != "document":
         return r  # visas inuti skrivbordet, räknas inte
+    if g.vem and r.mimetype == "text/html" and r.status_code in (200, 304, 404):
+        r = med_skylt(p, r)
     if r.status_code == 200 and r.mimetype == "text/html":
         rakna()
     return r
