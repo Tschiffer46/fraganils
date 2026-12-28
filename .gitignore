@@ -5,4 +5,4 @@ __pycache__/
 
 # Testversionens databas och hemligheter (innehåller besökares e-post)
 app/data/
-app/.env
+app/.env*
