@@ -12,6 +12,7 @@ else git clone -q --depth 1 --branch "$GREN" "$REPO" "$MAPP"; fi
 UTLAGD=$(git -C "$MAPP" rev-parse HEAD)
 # Mallar, stilar och bilder tas alltid från main, så att Martins senaste ändringar är med.
 git -C "$MAPP" fetch -q --depth 1 origin main && git -C "$MAPP" checkout -q FETCH_HEAD -- kallkod scripts
+UTLAGD="$UTLAGD $(git -C "$MAPP" rev-parse FETCH_HEAD)"
 cd "$MAPP/app"
 [ -f .env ] || { cp env.exempel .env; chmod 600 .env; }
 # Nya inställningar läggs till vid en uppdatering. Värden som redan finns ändras aldrig.
@@ -19,7 +20,12 @@ cd "$MAPP/app"
 while IFS= read -r RAD; do
   [[ "$RAD" =~ ^([A-Z_]+)= ]] && ! grep -q "^${BASH_REMATCH[1]}=" .env && echo "$RAD" >> .env || true
 done < env.exempel
-docker compose up -d --build --quiet-pull 8>&-
+# Den nya versionen provas för sig själv, med tom databas, innan den gamla stängs av.
+docker tag fraganils-test fraganils-test:forra 2>/dev/null || true
+tillbaka() { docker tag fraganils-test:forra fraganils-test 2>/dev/null || true; }
+docker compose build -q 8>&- || { tillbaka; echo "Den nya versionen gick inte att bygga. Den gamla är kvar."; exit 1; }
+docker run --rm --network none -e DATA=/tmp/prov fraganils-test python -c "import app.server" 8>&- || { tillbaka; echo "Den nya versionen fungerar inte. Den gamla är kvar."; exit 1; }
+docker compose up -d --no-build 8>&-
 for _ in $(seq 30); do
   if docker exec fraganils-test python -c "import urllib.request as u;u.urlopen('http://127.0.0.1:8000/halsa')" 2>/dev/null; then
     echo "$UTLAGD" > "$HOME/.fraganils-test.utlagt"
@@ -34,4 +40,6 @@ for _ in $(seq 30); do
     exit 0
   fi; sleep 2
 done
-echo "Testversionen startade inte. Klistra in detta till Claude:"; docker logs --tail 30 fraganils-test; exit 1
+echo "Testversionen startade inte. Klistra in detta till Claude:"; docker logs --tail 30 fraganils-test
+if docker image inspect fraganils-test:forra >/dev/null 2>&1; then tillbaka; docker compose up -d --no-build --force-recreate 8>&-; echo "Den förra versionen är startad igen."; fi
+exit 1
