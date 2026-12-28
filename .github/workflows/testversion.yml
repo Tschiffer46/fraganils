@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: testversion-${{ github.event.pull_request.number }}
@@ -41,3 +42,19 @@ jobs:
 
       - name: Öppna skrivbordet i en webbläsare
         run: python3 -m app.test_skrivbordet
+
+      # GitHubs egen regel om kodägare gäller inte när antalet godkännanden är 0, därför prövas det här.
+      - name: Serverkoden slås ihop av Thomas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMMER: ${{ github.event.pull_request.number }}
+          SKAPARE: ${{ github.event.pull_request.user.login }}
+          SENAST: ${{ github.actor }}
+        run: |
+          if [ "$SKAPARE" = Tschiffer46 ] && [ "$SENAST" = Tschiffer46 ]; then echo "Thomas egen ändring."; exit 0; fi
+          FILER=$(gh api --paginate "repos/$REPO/pulls/$NUMMER/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
+          [ -n "$FILER" ] || { echo "::error::Kunde inte läsa vilka filer som är ändrade."; exit 1; }
+          ANDRA=$(grep -v '^app/admin/' <<< "$FILER" || true)
+          [ -z "$ANDRA" ] || { echo "$ANDRA"; echo "::error::Ändringen rör filer utanför app/admin/ (se listan ovan). Be Thomas titta på den och slå ihop den."; exit 1; }
+          echo "Bara app/admin/ är ändrat."

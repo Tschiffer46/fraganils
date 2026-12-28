@@ -21,7 +21,7 @@ Nils skrivbord ligger **inte** på `main` utan i mappen `app/` på grenen `testv
 3. Öppna pull requesten **mot `testversion-admin`**. Välj den grenen som "base", annars hamnar den fel.
 4. Martin väntar tills `kontrollera-testversionen` är grön och klickar **Merge pull request**. Servern hämtar ändringen själv, och den syns på https://test.fraganils.se inom ungefär fem minuter. Syns den inte då, säg till Thomas. Det finns ingen förhandsvisning före merge.
 
-Övriga filer i `app/` är serverkod (inloggning, mejl, databas, assistenten). De kräver att Thomas godkänner pull requesten. Skyltarna, mejltexterna och assistentens instruktion ligger också där. Blanda inte sådant med ändringar i `app/admin/`, för då måste hela pull requesten vänta på Thomas.
+Övriga filer i `app/` är serverkod (inloggning, mejl, databas, assistenten). Ändras någon av dem blir kontrollen röd, och då är det Thomas som tittar på pull requesten och slår ihop den. Skyltarna, mejltexterna och assistentens instruktion ligger också där. Blanda inte sådant med ändringar i `app/admin/`, för då måste hela pull requesten vänta på Thomas.
 
 ## Så samarbetar Thomas och Martin
 
