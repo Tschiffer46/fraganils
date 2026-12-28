@@ -84,7 +84,7 @@ const felruta = t => el("div", { className: "fel", role: "alert" }, el("p", {}, 
 const lank = (text, till, klass) => el("a", { href: till, className: klass || "knapp" }, text);
 const datum = s => { const d = new Date(s.replace(" ", "T")); return isNaN(d) ? s : d.toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" }); };
 const kort = (t, n) => t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + " …" : t;
-const hem = () => el("p", { className: "hem mitt" }, lank("Till start", "#/", "knapp ljus"));
+const hem = () => el("p", { className: "hem mitt" }, lank("← Till start", "#/", "knapp flytt"));
 function rita(...barn) { vy.replaceChildren(...[location.hash.replace(/^#\/?/, "") && hem(), ...barn.flat()].filter(Boolean)); }
 // Kursiv (*så här*) och asterisk (\\*kuvl-) i assistentens svar. Allt annat visas som vanlig text.
 function markerad(t) {
@@ -273,10 +273,10 @@ function klarvy(text, r, tillbaka) {
   const ruta = el("div", { className: "klart", role: "status" }, el("h1", {}, "Klart!"), el("p", {}, text));
   const angra = el("button", { className: "ljus", klick: async () => {
     angra.disabled = true;
-    try { await api("angra/" + r.id, "POST"); rita(el("div", { className: "klart", role: "status" }, el("h1", {}, "Ångrat"), el("p", {}, "Sidan är som den var innan.")), el("div", { className: "rad" }, lank("Tillbaka", tillbaka))); }
+    try { await api("angra/" + r.id, "POST"); rita(el("div", { className: "klart", role: "status" }, el("h1", {}, "Ångrat"), el("p", {}, "Sidan är som den var innan.")), el("div", { className: "rad" }, lank("← Tillbaka", tillbaka, "knapp flytt"))); }
     catch (e) { ruta.after(felruta(e.message)); }
   } }, "Ångra");
-  rita(ruta, el("div", { className: "rad" }, lank("Visa sidan", "#/sidan/" + encodeURIComponent(r.url)), lank("Tillbaka", tillbaka, "knapp ljus"), angra));
+  rita(ruta, el("div", { className: "rad" }, lank("Visa sidan", "#/sidan/" + encodeURIComponent(r.url)), lank("← Tillbaka", tillbaka, "knapp flytt"), angra));
   window.scrollTo(0, 0);
 }
 function tabort(vad, gor, rubrik = "Ta bort", ja = "Ja, ta bort " + vad, nej = "Nej, behåll", klass = "fara") { // två steg, så att inget försvinner av misstag
@@ -465,11 +465,11 @@ const vyer = {
     const nytt = !id, nu = nytt ? [] : alla.get(+id) || [], pagar = nu.some(x => x.status === "pågår"), nyckel = "assistent" + (id || "");
     const ruta = el("textarea", { id: "f-as", rows: 5, value: minne.las(nyckel) || "" }), fel = el("div");
     ruta.addEventListener("input", () => minne.spara(nyckel, ruta.value));
-    const b = el("button", { klick: async () => { b.disabled = true; try { const r = await api("assistent", "POST", { text: ruta.value, samtal: nytt ? null : +id }); minne.bort(nyckel); if (nytt) location.hash = "#/assistent/" + r.samtal; else visa(); } catch (e) { fel.replaceChildren(felruta(e.message)); b.disabled = false; } } }, "Skicka");
+    const b = el("button", { klick: async () => { b.disabled = true; try { const r = await api("assistent", "POST", { text: ruta.value, samtal: nytt ? null : +id }); minne.bort(nyckel); if (nytt) location.hash = "#/assistent/" + r.samtal; else visa(); } catch (e) { fel.replaceChildren(felruta(e.message)); b.disabled = false; } } }, "Skicka till Assistenten");
     const vantan = pagar && arbetar(+id, () => visa()), visaSvar = x => [el("div", { className: "du" }, x.fraga), x.status === "pågår" ? vantan : svaret(x)];
     const tidigare = [...alla.values()].reverse().filter(s => s[0].samtal !== +id);
-    rita(!pagar && figur(), el("h1", {}, "Din forskningsassistent"), el("p", { className: "mitt" }, "Bara du ser samtalen. Assistenten kan ha fel, så kontrollera källorna."), nu.map(visaSvar).flat(),
-      !pagar && [el("label", { htmlFor: "f-as" }, nytt ? "Vad vill du veta?" : "Ditt svar"), ruta, el("div", { className: "rad" }, b, !nytt && lank("Nytt samtal", "#/assistent", "knapp ljus"))].filter(Boolean), fel,
+    rita(!pagar && figur(), el("h1", {}, "Din forskningsassistent"), el("p", { className: "mitt" }, "Här frågar du Assistenten fritt. Inget publiceras och inget skickas till någon annan. Assistenten kan ha fel, så kontrollera källorna."), nu.map(visaSvar).flat(),
+      !pagar && [el("label", { htmlFor: "f-as" }, nytt ? "Vad vill du veta?" : "Skriv till Assistenten"), ruta, el("div", { className: "rad" }, b, !nytt && lank("Fråga om något annat", "#/assistent", "knapp ljus"))].filter(Boolean), fel,
       nytt && tidigare.length ? [el("h2", {}, "Tidigare samtal"), ...topp15(tidigare.map(s => kortlank("#/assistent/" + s[0].samtal, kort(s[0].fraga, 90), datum(s[0].nar))))] : null);
     if (pagar) vantan.scrollIntoView({ block: "center" });
   },
@@ -631,7 +631,7 @@ async function ettOrtnamn(slug) {
 }
 
 function skickaLanken(x, f) {
-  return tabort("", async () => { await api(`fragor/${x.id}/lank`, "POST", { slug: f.slug }); rita(el("div", { className: "klart", role: "status" }, el("h1", {}, "Klart!"), el("p", {}, !x.epost ? "Frågan är markerad som besvarad." : info.test ? `${x.fran || "Den som frågade"} skulle ha fått ett mejl med länken. I testversionen skickas inget.` : `${x.fran || "Den som frågade"} får ett mejl med länken.`)), el("div", { className: "rad" }, lank("Till inkorgen", "#/fragor"))); window.scrollTo(0, 0); },
+  return tabort("", async () => { await api(`fragor/${x.id}/lank`, "POST", { slug: f.slug }); rita(el("div", { className: "klart", role: "status" }, el("h1", {}, "Klart!"), el("p", {}, !x.epost ? "Frågan är markerad som besvarad." : info.test ? `${x.fran || "Den som frågade"} skulle ha fått ett mejl med länken. I testversionen skickas inget.` : `${x.fran || "Den som frågade"} får ett mejl med länken.`)), el("div", { className: "rad" }, lank("← Till inkorgen", "#/fragor", "knapp flytt"))); window.scrollTo(0, 0); },
     x.epost ? "Skicka länken" : "Redan besvarad", x.epost ? `Ja, skicka länken till ${x.fran || "den som frågade"}` : "Ja, markera som besvarad", "Nej", "");
 }
 
@@ -640,7 +640,7 @@ let karta = null;
 async function platserna(slug) {
   const d = await api(`ortnamn/${slug}/platser`), sida = "#/ortnamn/" + slug;
   karta = karta || await (await fetch("/admin/filer/sverige.json")).json();
-  if (!d.rader.length) return rita(el("h1", {}, "Platser som heter " + d.namn), el("p", { className: "mitt" }, `Lantmäteriets register har ingen plats som heter ${d.namn}.`), el("div", { className: "rad" }, lank("Tillbaka", sida)));
+  if (!d.rader.length) return rita(el("h1", {}, "Platser som heter " + d.namn), el("p", { className: "mitt" }, `Lantmäteriets register har ingen plats som heter ${d.namn}.`), el("div", { className: "rad" }, lank("← Tillbaka", sida, "knapp flytt")));
   const NS = "http://www.w3.org/2000/svg", s = (typ, egen) => { const e = document.createElementNS(NS, typ); for (const k in egen) e.setAttribute(k, egen[k]); return e; };
   const svg = s("svg", { viewBox: karta.ruta, class: "karta", role: "img", "aria-label": `Karta över Sverige med ${d.rader.length} platser` });
   svg.append(s("path", { d: karta.vag, class: "land" }));
@@ -682,20 +682,20 @@ async function platserna(slug) {
 }
 
 // ---------- uppåt och ner ----------
-// Raden längst ner visar att sidan fortsätter. Ett tryck flyttar knappt en skärm, eller till nästa steg om det ligger närmare.
+// Knapparna visar att sidan fortsätter. De står i högra marginalen, eller i en rad längst ner när marginalen är för smal. Ett tryck flyttar knappt en skärm, eller till nästa steg om det ligger närmare.
 const pil = Object.fromEntries(["pilar", "upp", "ner"].map(i => [i, document.getElementById(i)]));
-const pilmatt = () => { const t = vy.querySelector(".topp"), topp = t && getComputedStyle(t).position === "sticky" ? t.offsetHeight : 0, rad = pil.pilar.offsetHeight || 104; return { topp, rad, yta: innerHeight - topp - rad }; };
+const imarginal = matchMedia("(min-width:1260px)"); // samma gräns som i admin.css
+const pilmatt = () => { const t = vy.querySelector(".topp"), topp = t && getComputedStyle(t).position === "sticky" ? t.offsetHeight : 0, rad = imarginal.matches ? 0 : pil.pilar.offsetHeight || 104; return { topp, rad, yta: innerHeight - topp - rad }; };
 function nastaMal(m) {
   const e = [...vy.querySelectorAll("[data-mal]")].find(x => x.offsetParent && x.getBoundingClientRect().top > m.topp + 90);
   return e && e.getBoundingClientRect().top - m.topp < m.yta * .95 ? e : null;
 }
 function pilar() {
-  const rot = document.documentElement, m = pilmatt(), mal = nastaMal(m);
-  pil.upp.hidden = scrollY < 8;
-  pil.ner.hidden = scrollY + innerHeight >= rot.scrollHeight - 8;
-  pil.pilar.hidden = pil.upp.hidden && pil.ner.hidden;
-  const text = "↓ Ner" + (mal ? " till " + mal.dataset.mal : "");
-  if (pil.ner.textContent !== text) pil.ner.textContent = text;
+  const rot = document.documentElement, m = pilmatt(), overst = scrollY < 8, nederst = scrollY + innerHeight >= rot.scrollHeight - 8;
+  // Den som inte behövs göms men behåller sin plats, så att den andra står stilla.
+  pil.upp.classList.toggle("borta", overst);
+  pil.ner.classList.toggle("borta", nederst);
+  pil.pilar.hidden = overst && nederst;
   rot.style.scrollPadding = `${m.topp + 20}px 0 ${m.rad + 20}px`;
 }
 const rulla = top => window.scrollBy({ top, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth" });
@@ -713,7 +713,7 @@ let tur = 0;
 async function visa() {
   const jag = ++tur, [namn, ...arg] = location.hash.replace(/^#\/?/, "").split("/");
   try { if (info) await utkast.spola().catch(() => { }); await hamtaInfo(); if (jag === tur) await (vyer[namn] || vyer[""])(...arg.filter(Boolean)); }
-  catch (e) { rita(el("h1", {}, "Det gick inte"), felruta(e.message), lank("Till start", "#/")); }
+  catch (e) { rita(el("h1", {}, "Det gick inte"), felruta(e.message), lank("← Till start", "#/", "knapp flytt")); }
 }
 window.addEventListener("hashchange", () => { window.scrollTo(0, 0); visa().then(() => vy.focus({ preventScroll: true })); });
 // En knapp till sidan man redan är på ger ingen "hashchange", så den ritas om här.
