@@ -1,0 +1,43 @@
+# Körs på varje pull request mot testversion-admin (skrivbordet på https://test.fraganils.se).
+# Servern hämtar själv det som är sammanslaget, se app/uppdatera.sh. Därför behövs inga nycklar här.
+name: Kontroll av testversionen
+
+on:
+  pull_request:
+    branches: [testversion-admin]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testversion-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  kontrollera-testversionen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Hämta mallar och bilder från main, precis som servern gör
+        run: |
+          git fetch -q --depth 1 origin main
+          git checkout -q FETCH_HEAD -- kallkod scripts
+
+      - name: Installera
+        run: pip install -r app/requirements.txt playwright
+
+      - name: Inga genvägar till andra filer
+        run: |
+          if find app -type l | grep .; then echo "::error::Mappen app får inte innehålla genvägar (symboliska länkar)."; exit 1; fi
+
+      - name: Tester
+        run: python3 -m unittest app.test_app
+
+      - name: Öppna skrivbordet i en webbläsare
+        run: python3 -m app.test_skrivbordet

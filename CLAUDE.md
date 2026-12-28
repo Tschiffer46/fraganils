@@ -8,9 +8,20 @@ Servern, domänerna och publiceringsflödet sköts av **Thomas** (@Tschiffer46).
 
 1. **Arbeta aldrig direkt på `main`.** Skapa en ny gren för varje ändring, med ett kort beskrivande namn, t.ex. `ny-limerick-ystad` eller `byt-bild-om-nils`.
 2. Gör ändringen, bygg och kontrollera (se nedan), och committa med ett tydligt meddelande på svenska.
-3. **Öppna en pull request mot `main`.** Skriv i beskrivningen på svenska: vad som ändrats, varför och var på sidan det syns, med länk till rätt sida på https://preview.fraganils.se.
+3. **Öppna en pull request mot `main`** (gäller det skrivbordet, se nästa avsnitt). Skriv i beskrivningen på svenska: vad som ändrats, varför och var på sidan det syns, med länk till rätt sida på https://preview.fraganils.se.
 4. Tala om för Martin att han ska öppna pull requesten, vänta tills kontrollerna är gröna, titta på förhandsvisningen och sedan klicka **Merge pull request**. Merga aldrig själv.
 5. Om Martin vill ha fler ändringar i samma sak: fortsätt på **samma gren** så att samma pull request uppdateras. Öppna inte en ny.
+
+## Skrivbordet (test.fraganils.se)
+
+Nils skrivbord ligger **inte** på `main` utan i mappen `app/` på grenen `testversion-admin`. Martin får ändra utseende och texter där själv.
+
+1. Utgå från `testversion-admin`, inte från `main`: `git fetch origin testversion-admin && git checkout -b kort-namn origin/testversion-admin`.
+2. Ändra bara i `app/admin/`: `admin.css` (utseende), `admin.js` (sidor och texter) och `index.html`.
+3. Öppna pull requesten **mot `testversion-admin`**. Välj den grenen som "base", annars hamnar den fel.
+4. Martin väntar tills `kontrollera-testversionen` är grön och klickar **Merge pull request**. Servern hämtar ändringen själv, och den syns på https://test.fraganils.se inom ungefär fem minuter. Syns den inte då, säg till Thomas. Det finns ingen förhandsvisning före merge.
+
+Övriga filer i `app/` är serverkod (inloggning, mejl, databas, assistenten). De kräver att Thomas godkänner pull requesten. Skyltarna, mejltexterna och assistentens instruktion ligger också där. Blanda inte sådant med ändringar i `app/admin/`, för då måste hela pull requesten vänta på Thomas.
 
 ## Så samarbetar Thomas och Martin
 
