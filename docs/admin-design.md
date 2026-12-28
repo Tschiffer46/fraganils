@@ -92,6 +92,8 @@ Assistenten presenterar sig i fem steg. Den visar direkt att den har läst hans 
   4. **Hypoteser**, härledda ur steg 1–3.
 - **Assistentens egna tankar** ligger i en egen ruta efter de fyra stegen, tydligt märkt FÖRSLAG, så att de inte blandas ihop med beläggen.
 - **Varje steg ligger i en egen numrerad ruta**, och nedåtknappen säger vart den går, till exempel "↓ Ner till steg 3". "Assistentens egna tankar" har ingen siffra. Skissen `admin-design/steg.jpg` visar hur (kartan i den är påhittad).
+- **Frågan ligger kvar överst** medan man scrollar, både hos assistenten och på svarssidan.
+- **Det är alltid tydligt vem Nils skriver till.** Rutan hos assistenten heter "Diskutera ditt svar med Assistenten", och knappen "Ställ en fråga till Assistenten". Knappen "Publicera och skicka svaret till [namn]" visar först hur svaret blir, och Nils godkänner innan det publiceras.
 - **Skrivrutan för Nils tolkning finns på samma sida**, så att han kan se stavningar och karta medan han skriver.
 - "Starkaste invändningen mot din tolkning" och olika ålder för olika hypoteser.
 - **Det är ett samtal.** Under underlaget finns en ruta där Nils kan fråga vidare eller pröva en idé ("Vad tror du om att efterleden kommer från …?"). Assistenten svarar i samma tråd och minns den, och tråden sparas med namnet så att han kan fortsätta en annan dag (se Pågående arbete). Snabbknappar: Ge mig den starkaste invändningen · Finns det fler tolkningar? · Leta parallella namn i trakten · Slå upp ett ord i Rietz eller Söderwall.
