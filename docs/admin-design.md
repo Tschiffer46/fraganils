@@ -26,6 +26,7 @@ Nils är 92 år. Han är kärnfysiker och har forskat på ortnamn i årtionden. 
 | **Hög kontrast.** Ingen ljusgrå text på ljus bakgrund. | Samma skäl. |
 | **En spalt, mitt på skärmen.** Inga sidospalter med viktiga saker. | Allt ska synas där blicken redan är. |
 | **Inga flikar.** Visa i stället saker under varandra, eller med en stor knapp "Visa alla". | Flikar döljer saker. |
+| **Det syns när sidan fortsätter.** En fast rad längst ner med stora knappar, ↑ Uppåt och ↓ Ner. Nästa del sticker upp en bit, och längst ner står "Här slutar sidan". | Annars ser skärmen färdig ut fast det finns mer. |
 | **Stora knappar** med ikon och tydlig text. Inget som bara syns när man håller musen över. | Lätt att träffa och förstå. |
 | **All kommunikation i text på skärmen.** Assistenten pratar aldrig med ljud. Nils kan prata (tal blir text i anteckningsblocket) eller skriva. | Krav från Nils. |
 | **Inget raderas.** Allt sparas som en ny version, och "Ångra" finns alltid. Ortnamn och platser tas aldrig bort, de markeras. | Inget ska kunna försvinna av misstag. |
@@ -90,6 +91,7 @@ Assistenten presenterar sig i fem steg. Den visar direkt att den har läst hans 
   3. **Vad källorna säger.** Nils slår av och på steget med knappen **Visa vad källorna säger**. Det är en hjälp, inte ett prov. Valet sparas tills han ändrar det.
   4. **Hypoteser**, härledda ur steg 1–3.
 - **Assistentens egna tankar** ligger i en egen ruta efter de fyra stegen, tydligt märkt FÖRSLAG, så att de inte blandas ihop med beläggen.
+- **Varje steg ligger i en egen numrerad ruta**, och nedåtknappen säger vart den går, till exempel "↓ Ner till steg 3". "Assistentens egna tankar" har ingen siffra. Skissen `admin-design/steg.jpg` visar hur (kartan i den är påhittad).
 - **Skrivrutan för Nils tolkning finns på samma sida**, så att han kan se stavningar och karta medan han skriver.
 - "Starkaste invändningen mot din tolkning" och olika ålder för olika hypoteser.
 - **Det är ett samtal.** Under underlaget finns en ruta där Nils kan fråga vidare eller pröva en idé ("Vad tror du om att efterleden kommer från …?"). Assistenten svarar i samma tråd och minns den, och tråden sparas med namnet så att han kan fortsätta en annan dag (se Pågående arbete). Snabbknappar: Ge mig den starkaste invändningen · Finns det fler tolkningar? · Leta parallella namn i trakten · Slå upp ett ord i Rietz eller Söderwall.
