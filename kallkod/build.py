@@ -87,17 +87,20 @@ def paragraphs(raw):
 def region_events(n):
     forms = [f for f in n.get("old_forms", []) if re.fullmatch(r"1\d{3}", f["year"])]
     # only the first group of spellings in Nils' text belongs to the place itself
-    g = re.search(r"\(([^()]*\b1\d{3}\b[^()]*)\)", n["sections"][0]["text"])
+    g = next((m for m in re.finditer(r"\(([^()]*1\d{3}\b[^()]*)\)", n["sections"][0]["text"])
+              if any(f["form"] in m.group(1) for f in forms)), None)
     if g:
         forms = [f for f in forms if f["form"] in g.group(1)]
     clean = []
     for f in forms:
         form = re.sub(r"^.*\b(?:skrevs|skrivs|benempd|benämnd)\s+", "", f["form"]).strip(" -")
-        if not form or not form[0].isupper() or re.search(r"\b[a-zåäö]{4,}\b", form) or form.upper() == n["name"].upper() and len(form) > 3 and form.isupper():
+        # "sokn" (socken) hör till skrivningen, andra ord med små bokstäver är inte namn
+        if not form or re.search(r"\s(?!sokn\b)[a-zåäö]{4,}\b", form) or form.upper() == n["name"].upper() and len(form) > 3 and form.isupper():
             continue
         clean.append({"form": form, "year": f["year"]})
     forms = clean
-    fold = lambda x: unicodedata.normalize("NFKD", x.lower()).encode("ascii", "ignore").decode()
+    # gammal stavning: w = v, ø = ö, æ = ä
+    fold = lambda x: unicodedata.normalize("NFKD", x.lower().translate(str.maketrans("wøæð", "voad"))).encode("ascii", "ignore").decode()
     if len(forms) < 2 or not any(fold(f["form"])[:1] == fold(n["name"])[:1] for f in forms):
         return None
     lo, hi = min(int(f["year"]) for f in forms), max(int(f["year"]) for f in forms)
