@@ -2,6 +2,16 @@
 
 Den här filen kompletterar `CLAUDE.md` i roten. Den gäller allt du gör i `kallkod/`: texter, ortnamn, mini-fakta, bilder och mallar. Reglerna har Martin och Nils kommit överens om. Bryt inte mot dem, inte ens om en ändring "bara" är städning.
 
+## Texterna ändras på skrivbordet, inte här
+
+Sedan bytet till skrivbordet ligger alla texter i en databas på servern. Nils och Martin ändrar dem på **https://fraganils.se/admin**, och ändringen syns direkt på sidan.
+
+- **Ändra inte texterna i `kallkod/content/`.** Det som ändras där kommer inte ut på sidan. Det gäller ortnamn, limerickar, fundror, mini-fakta och de långa texterna.
+- **Ber Martin om en textändring:** hjälp till med texten i chatten, enligt reglerna nedan, och be honom lägga in den på skrivbordet.
+- **Vill du läsa de senaste texterna:** hämta grenen `innehall`. Den uppdateras varje natt när något har ändrats. Ändra aldrig något på den.
+- **Stora ändringar i många texter på en gång:** ta upp det med Martin och Thomas i en issue först.
+- **Det här ändras fortfarande med pull requests:** mallar, utseende, bilder i `static/` och `build.py`.
+
 ## Vem det handlar om
 
 Nils Hörnqvist är 92 år, kärnfysiker och tidigare forskningschef inom försvarsforskningen (FOA), före detta fotbollsspelare i Friska Viljor och ortnamnsforskare på fritiden. Han skriver ortnamnsförklaringar, limerickar, fundror och mini-fakta. Hans motto är **Tänk själv!** Webbplatsen är hans. Vi bygger den åt honom.
@@ -21,16 +31,14 @@ Nils Hörnqvist är 92 år, kärnfysiker och tidigare forskningschef inom försv
   - äldre former och belägg (*Kyflinge*, *Kiøfflingh*), dialektord och gammal stavning;
   - Nils egna konventioner, till exempel ortnamn i VERSALER och hans egen kommatering;
   - allt där du är osäker. Fråga Martin i stället.
-- Lista alltid varje rättning i pull requesten, med före och efter.
+- Lista alltid varje rättning för Martin, med före och efter.
 - Skriv aldrig ny text som om Nils skrivit den: inga påhittade citat, inga "Nils menar att …" och ingen ny limerick i hans namn.
 - Bildtexter, beskrivningar och sammanfattningar ska bygga på det Martin har skrivit. Hitta inte på årtal, platser, namn eller resultat.
-- Om en text verkar innehålla ett sakfel eller är inaktuell (till exempel "i år" i en text skriven för länge sedan): **ändra inte**. Skriv det till Martin i pull requesten, så tar han det med Nils.
+- Om en text verkar innehålla ett sakfel eller är inaktuell (till exempel "i år" i en text skriven för länge sedan): **ändra inte**. Säg det till Martin, så tar han det med Nils.
 
 ## 2. Frågeställarnas namn
 
 Personer som skickat in frågor visas **så som de själva skrev sitt namn**. Det beslutade Nils den 20 december 2026. Filtret `fornamn` i `build.py` finns kvar men används inte med flit. Koppla inte på det igen och korta inte namn själv.
-
-> Obs: raden om "bara förnamn" i rot-`CLAUDE.md` är inaktuell. Thomas uppdaterar den. Tills dess gäller den här regeln.
 
 ## 3. Skrivregler för ortnamn (fackets konvention)
 
@@ -75,5 +83,5 @@ Många läsare är äldre, Nils själv också. Gör aldrig text mindre eller ble
 
 ## 8. Innehåll eller kod?
 
-- **Innehåll** (ortnamn, limerickar, fundror, mini-fakta, bilder) sköter Nils på sikt själv i ett enkelt administrationsgränssnitt (version 2.0). Det skriver till samma filer i `content/`. Ändra därför inte filformatet i `content/` utan att Martin och Thomas vet om det.
-- **Kod och utseende** (mallar, `build.py`, `site.css`) ändrar Martin via pull requests. Beskriv sådana ändringar extra tydligt.
+- **Innehåll** (ortnamn, limerickar, fundror, mini-fakta) sköter Nils själv på skrivbordet. Skrivbordet använder samma format som filerna i `content/`. Ändra därför inte formatet, och inte hur `build.py` läser det, utan att Martin och Thomas vet om det.
+- **Kod och utseende** (mallar, `build.py`, `site.css`, bilder) ändrar Martin via pull requests. Beskriv sådana ändringar extra tydligt.

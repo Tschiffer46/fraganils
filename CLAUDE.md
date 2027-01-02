@@ -12,14 +12,14 @@ Servern, domänerna och publiceringsflödet sköts av **Thomas** (@Tschiffer46).
 4. Tala om för Martin att han ska öppna pull requesten, vänta tills kontrollerna är gröna, titta på förhandsvisningen och sedan klicka **Merge pull request**. Merga aldrig själv.
 5. Om Martin vill ha fler ändringar i samma sak: fortsätt på **samma gren** så att samma pull request uppdateras. Öppna inte en ny.
 
-## Skrivbordet (test.fraganils.se)
+## Skrivbordet (fraganils.se/admin)
 
-Nils skrivbord ligger **inte** på `main` utan i mappen `app/` på grenen `testversion-admin`. Martin får ändra utseende och texter där själv.
+Nils skrivbord ligger **inte** på `main` utan i mappen `app/` på grenen `testversion-admin`. Martin får ändra utseende och texter där själv. **Det som slås ihop går direkt ut på den riktiga sidan, som Nils använder.** Det finns ingen testversion, så ändra lite i taget och kontrollera noga.
 
 1. Utgå från `testversion-admin`, inte från `main`: `git fetch origin testversion-admin && git checkout -b kort-namn origin/testversion-admin`.
 2. Ändra bara i `app/admin/`: `admin.css` (utseende), `admin.js` (sidor och texter) och `index.html`.
 3. Öppna pull requesten **mot `testversion-admin`**. Välj den grenen som "base", annars hamnar den fel.
-4. Martin väntar tills `kontrollera-testversionen` är grön och klickar **Merge pull request**. Servern hämtar ändringen själv, och den syns på https://test.fraganils.se inom ungefär fem minuter. Syns den inte då, säg till Thomas. Det finns ingen förhandsvisning före merge.
+4. Martin väntar tills `kontrollera-testversionen` är grön och klickar **Merge pull request**. Servern hämtar ändringen själv, och den syns på https://fraganils.se/admin inom ungefär fem minuter. Sidan är borta i några sekunder medan den uppdateras. Syns ändringen inte, säg till Thomas. Fungerar en ny version inte ligger den förra kvar. Det finns ingen förhandsvisning före merge.
 
 Övriga filer i `app/` är serverkod (inloggning, mejl, databas, assistenten). Ändras någon av dem blir kontrollen röd, och då är det Thomas som tittar på pull requesten och slår ihop den. Skyltarna, mejltexterna och assistentens instruktion ligger också där. Blanda inte sådant med ändringar i `app/admin/`, för då måste hela pull requesten vänta på Thomas.
 
@@ -42,7 +42,9 @@ Thomas och Martin har varsin Claude som arbetar i samma repo. Vi pratar med vara
 
 ## Hur webbplatsen är byggd
 
-Sajten är statisk. Den byggs av `kallkod/build.py` från innehåll och mallar till mappen `kallkod/dist/`, som **inte** checkas in. GitHub bygger den själv.
+**Texterna ändras på skrivbordet, inte i repot** (se `kallkod/CLAUDE.md`). De ligger i en databas på servern. Filerna i `kallkod/content/` används inte längre på den riktiga sidan, bara i förhandsvisningen. De senaste texterna finns på grenen `innehall`.
+
+Servern bygger sidorna med `kallkod/build.py`, från texterna i databasen och mallar, utseende och bilder från `main`. Den hämtar själv det som slås ihop i `main`, inom ungefär fem minuter. Mappen `kallkod/dist/` checkas **inte** in.
 
 | Vad | Var |
 | --- | --- |
@@ -71,7 +73,3 @@ Båda måste gå igenom utan fel. Annars blir pull requesten röd.
 - **Bilder:** förminska till högst 1600 px på längsta sidan och under 600 kB (JPEG, kvalitet ca 80) innan du lägger in dem i `kallkod/static/`. Använd filnamn med små bokstäver, utan å/ä/ö och mellanslag, t.ex. `nils-ystad-1972.jpg`. Skriv alltid en bildtext och en alt-text. Fråga Martin vem som tagit bilden om det är oklart.
 - Alla interna länkar ska vara relativa, som i befintliga mallar.
 - Ändra inte adresserna (sökvägarna) till befintliga sidor. Gamla länkar från qvistig.se måste fortsätta fungera.
-
-## Inte än
-
-Formuläret på `/fraga/` öppnar besökarens e-postprogram (`data-mode="mailto"`). Mottagning på servern, inloggning för Nils och AI-assistenten är "fas 2" (se `docs/LASMIG-v1.md`) och görs tillsammans med Thomas.
